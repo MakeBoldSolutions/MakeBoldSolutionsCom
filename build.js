@@ -1777,6 +1777,7 @@ const courseCss = `
 
 const quizKey = (lesson) => `mbs-claude-cpas-quiz-${lesson.slug}`;
 const doneKey = (lesson) => `mbs-claude-cpas-done-${lesson.slug}`;
+const NAME_KEY = 'mbs-claude-cpas-name';
 // Progress map for client scripts: one entry per lesson, in order.
 const progressData = () => JSON.stringify(course.lessons.map(l => ({ done: doneKey(l), quiz: l.type === 'handsOn' ? quizKey(l) : null, href: lessonFile(l) })));
 const progressFn = `
@@ -1848,11 +1849,38 @@ function buildCourseHome() {
     });
     document.getElementById('progress-text').textContent = count + ' of ' + lessons.length + ' lessons complete';
     document.getElementById('progress-bar').style.width = (100 * count / lessons.length) + '%';
-    ['progress-continue', 'hero-continue'].forEach(function (id) {
-      var btn = document.getElementById(id);
-      if (count === lessons.length) { btn.textContent = 'Review the Course'; btn.href = lessons[0].href; }
-      else if (count > 0) { btn.textContent = 'Continue with Lesson ' + (next + 1); btn.href = lessons[next].href; }
+    var NAME_KEY = '${NAME_KEY}';
+    var form = document.getElementById('name-form'), input = document.getElementById('learner-name');
+    function getName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+    function render() {
+      var name = getName();
+      form.hidden = !!name;
+      document.getElementById('progress-area').hidden = !name;
+      document.getElementById('learner-name-out').textContent = name;
+      ['progress-continue', 'hero-continue'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (!name) { btn.textContent = 'Start the Course'; btn.href = '#progress'; }
+        else if (count === lessons.length) { btn.textContent = 'Review the Course'; btn.href = lessons[0].href; }
+        else if (count > 0) { btn.textContent = 'Continue with Lesson ' + (next + 1); btn.href = lessons[next].href; }
+        else { btn.textContent = 'Start Lesson 1'; btn.href = lessons[0].href; }
+      });
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
+      if (count === 0) { window.location.href = lessons[0].href; return; }
+      render();
     });
+    document.getElementById('name-change').addEventListener('click', function () {
+      input.value = getName();
+      form.hidden = false;
+      document.getElementById('progress-area').hidden = true;
+      input.focus();
+    });
+    document.getElementById('hero-continue').addEventListener('click', function () { if (!getName()) setTimeout(function () { input.focus(); }, 0); });
+    render();
   })();
   </script>`;
 
@@ -1873,14 +1901,25 @@ function buildCourseHome() {
       <p class="text-xs text-muted" style="margin-top:1rem">Content last verified ${escapeHtml(c.verifiedOn)}.</p>
 
       <section class="cc-step cc-box" id="progress">
+        <form id="name-form">
+          <h2 class="text-2xl font-heading font-bold mb-2">Start the Course</h2>
+          <label for="learner-name" class="text-muted" style="display:block;margin-bottom:0.75rem">Enter your name as it should appear on your completion certificate.</label>
+          <div class="flex flex-col sm-flex-row gap-4">
+            <input id="learner-name" class="cc-input" type="text" autocomplete="name" maxlength="80" required>
+            <button type="submit" class="btn-primary">Save and Start</button>
+          </div>
+        </form>
+        <div id="progress-area" hidden>
         <h2 class="text-2xl font-heading font-bold mb-2">Your Progress</h2>
+        <p class="text-sm" style="margin-bottom:0.5rem">Certificate name: <strong id="learner-name-out"></strong> <button type="button" id="name-change" class="card-link text-sm" style="background:none;border:0;cursor:pointer;text-decoration:underline">Change</button></p>
         <p class="text-muted" id="progress-text">0 of ${c.lessons.length} lessons complete</p>
         <div class="cc-bar" aria-hidden="true"><span id="progress-bar"></span></div>
         <div class="flex flex-col sm-flex-row gap-4" style="flex-wrap:wrap">
           <a href="${lessonFile(c.lessons[0])}" id="progress-continue" class="btn-primary">Start Lesson 1</a>
           <a href="${lessonFile(c.lessons[c.lessons.length - 1])}#course-complete" class="btn-outline">Get Your Certificate</a>
         </div>
-        <p class="text-xs text-muted" style="margin-top:1rem">Progress and quiz results are saved in this browser only. Switching browsers or devices, or clearing site data, starts you over.</p>
+        </div>
+        <p class="text-xs text-muted" style="margin-top:1rem">Your name, progress, and quiz results are saved in this browser only. Switching browsers or devices, or clearing site data, starts you over.</p>
       </section>
 
       <section class="cc-step cc-box" id="readiness">
@@ -2095,14 +2134,20 @@ function completionSection() {
     document.getElementById('cert-locked').hidden = all;
     document.getElementById('cert-area').hidden = !all;
     var area = document.getElementById('cert-area');
-    document.getElementById('cert-make').addEventListener('click', function () {
+    var NAME_KEY = '${NAME_KEY}';
+    var saved = ''; try { saved = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+    document.getElementById('cert-name').value = saved;
+    function makeCert() {
       var name = document.getElementById('cert-name').value.trim();
       if (!name) { document.getElementById('cert-name').focus(); return; }
+      try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
       document.getElementById('cert-out-name').textContent = name;
       document.getElementById('cert-out-date').textContent = 'Completed ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
       document.getElementById('certificate').classList.add('show');
       document.getElementById('cert-print').hidden = false;
-    });
+    }
+    document.getElementById('cert-make').addEventListener('click', makeCert);
+    if (all && saved) makeCert();
     document.getElementById('cert-print').addEventListener('click', function () {
       var parent = area.parentNode, marker = document.createComment('cert');
       parent.replaceChild(marker, area);

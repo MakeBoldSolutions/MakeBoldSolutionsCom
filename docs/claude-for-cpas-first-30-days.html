@@ -332,14 +332,20 @@
     document.getElementById('cert-locked').hidden = all;
     document.getElementById('cert-area').hidden = !all;
     var area = document.getElementById('cert-area');
-    document.getElementById('cert-make').addEventListener('click', function () {
+    var NAME_KEY = 'mbs-claude-cpas-name';
+    var saved = ''; try { saved = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+    document.getElementById('cert-name').value = saved;
+    function makeCert() {
       var name = document.getElementById('cert-name').value.trim();
       if (!name) { document.getElementById('cert-name').focus(); return; }
+      try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
       document.getElementById('cert-out-name').textContent = name;
       document.getElementById('cert-out-date').textContent = 'Completed ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
       document.getElementById('certificate').classList.add('show');
       document.getElementById('cert-print').hidden = false;
-    });
+    }
+    document.getElementById('cert-make').addEventListener('click', makeCert);
+    if (all && saved) makeCert();
     document.getElementById('cert-print').addEventListener('click', function () {
       var parent = area.parentNode, marker = document.createComment('cert');
       parent.replaceChild(marker, area);
