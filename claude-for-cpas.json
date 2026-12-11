@@ -40,12 +40,16 @@
       {
         "name": "Lesley Hazleton, CPA",
         "initials": "LH",
+        "photo": "contacts/lesley-hazleton.jpg",
+        "profile": "lesleyhazleton/card/",
         "role": "Professional standards and practice",
         "bio": "Over 30 years in public accounting, consulting, and CFO roles. PricewaterhouseCoopers alumna and Wichita Business Journal CFO of the Year, 2023."
       },
       {
         "name": "Mark Hazleton",
         "initials": "MH",
+        "photo": "contacts/mark-hazleton.jpg",
+        "profile": "markhazleton/card/",
         "role": "AI, data, and security",
         "bio": "Over 30 years of software architecture and technology leadership, and creator of DevSpark, an open-source framework for AI-assisted development."
       }

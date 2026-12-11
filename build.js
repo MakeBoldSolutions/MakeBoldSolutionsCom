@@ -1817,14 +1817,15 @@ function buildCourseHome() {
       </div>`).join('');
 
   const people = c.instructors.people.map(p => `
-          <div class="card" style="display:flex;gap:1.25rem;align-items:flex-start">
-            <div style="flex-shrink:0;width:3.5rem;height:3.5rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">${escapeHtml(p.initials)}</div>
+          <a href="${escapeAttr(p.profile)}" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+            <img src="${escapeAttr(p.photo)}" alt="${escapeAttr(p.name)}" class="leader-avatar" style="width:5.5rem;height:5.5rem;flex-shrink:0">
             <div>
               <h3 class="text-xl font-heading font-bold">${escapeHtml(p.name)}</h3>
               <p class="text-xs font-bold uppercase tracking-wider text-primary" style="margin:0.35rem 0 0.75rem">${escapeHtml(p.role)}</p>
               <p class="text-sm text-muted">${escapeHtml(p.bio)}</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary" style="display:inline-block;margin-top:0.75rem">View profile &rarr;</span>
             </div>
-          </div>`).join('');
+          </a>`).join('');
 
   const script = `
   <script>
