@@ -1120,14 +1120,14 @@ function htmlHead(title, description, slug = '', options = {}) {
       {
         "@type": "Person",
         "name": "Lesley Hazleton, CPA",
-        "jobTitle": "Co-Founder & Managing Partner",
+        "jobTitle": "Owner",
         "award": "2023 Wichita Business Journal CFO of the Year",
         "sameAs": ["https://www.linkedin.com/in/lesleyhazleton/"]
       },
       {
         "@type": "Person",
         "name": "Mark Hazleton",
-        "jobTitle": "Co-Founder & CTO",
+        "jobTitle": "Owner",
         "sameAs": ["https://www.linkedin.com/in/markhazleton/"]
       }
     ],
@@ -2554,7 +2554,7 @@ const cards = [
     name: 'Mark W. Hazleton',
     firstName: 'Mark',
     lastName: 'Hazleton',
-    role: 'Chief Technology Officer',
+    role: 'Owner',
     tagline: 'Solutions architect turning technology into tangible business results.',
     email: 'mark.hazleton@makeboldsolutions.com',
     phone: '+1-972-322-1066',
@@ -2570,7 +2570,7 @@ const cards = [
     name: 'Lesley B. Hazleton',
     firstName: 'Lesley',
     lastName: 'Hazleton',
-    role: 'Chief Executive Officer',
+    role: 'Owner',
     tagline: 'Finance executive driving strategic growth, risk management, and operational excellence.',
     email: 'lesley.hazleton@makeboldsolutions.com',
     phone: '+1-972-322-1065',

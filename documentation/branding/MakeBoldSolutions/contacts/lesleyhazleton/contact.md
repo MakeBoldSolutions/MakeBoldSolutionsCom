@@ -8,7 +8,7 @@
 |---|---|
 | Full Name | Lesley B. Hazleton |
 | Display Name (on card) | Lesley B. Hazleton |
-| Title | Chief Executive Officer |
+| Title | Owner |
 | Company | Make Bold Solutions |
 
 ## Contact
@@ -52,7 +52,7 @@ As an adaptable, candid, and empowering self-starter, strategically focuses on t
 N: Hazleton;Lesley;B.;;
 FN: Lesley B. Hazleton
 ORG: Make Bold Solutions
-TITLE: Chief Executive Officer
+TITLE: Owner
 TEL;TYPE=cell: +1-972-322-1065
 EMAIL;TYPE=work: lesley.hazleton@makeboldsolutions.com
 URL: https://lesleyhazleton.com
@@ -64,8 +64,8 @@ PHOTO: [embed final headshot as base64 once approved]
 
 | Field | Value |
 |---|---|
-| OG Title | Lesley B. Hazleton — Chief Executive Officer, Make Bold Solutions |
-| OG Description | "Connect with Lesley B. Hazleton, Chief Executive Officer of Make Bold Solutions and finance transformation executive." |
+| OG Title | Lesley B. Hazleton — Owner, Make Bold Solutions |
+| OG Description | "Connect with Lesley B. Hazleton, Owner of Make Bold Solutions and finance transformation executive." |
 | OG Image | Final square headshot (or Make Bold Solutions logo as fallback) |
 
 ## Theme
@@ -82,6 +82,7 @@ PHOTO: [embed final headshot as base64 once approved]
 - [X] Confirm or revise the suggested short tagline (full executive bio provided — see "Full Bio (About)" section; too long for the card itself).
 - [X] Confirm phone number should be included in the vCard (no tap-to-call button on the page per current spec, but number can still be embedded in the downloaded contact).
 - [X] Title corrected to "Chief Executive Officer" to match the official printed business card (was "Co-Founder").
+- [x] Title changed to "Owner" on 2026-12-11, the title chosen for the business cards.
 
 ## Sign-off
 
