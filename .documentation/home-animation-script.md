@@ -1,6 +1,6 @@
 # Home Page Animation — Script & Storyboard
 
-**Working title:** *Big Firm Expertise. Small Firm Heart.*
+**Working title:** *Strong Foundations. Bold Decisions.*
 **Runtime:** ~75 seconds
 **Format:** Motion-graphics / kinetic-typography brand summary for the home page hero
 **Voice:** Warm, confident, plain-spoken. One narrator (Lesley's voice or a close match).
@@ -12,8 +12,8 @@
 ## SCENE 1 — The Hook (0:00–0:09)
 
 **On screen:** Charcoal (`#1E1E1E`). A single cursor-blink of light, then bold kinetic type fades up, one line replacing the next.
-> *Big Firm Expertise.*
-> *Small Firm Heart.*
+> *Strong Foundations.*
+> *Bold Decisions.*
 
 **Motion:** Words scale in with weight; the two lines settle side by side, Brand Red underlining "Bold."
 
@@ -67,12 +67,12 @@
 ## SCENE 5 — Why Us / The Proof (0:50–1:03)
 
 **On screen:** Proof stats count up rapidly, one after another:
-`30+ Years` · `CPA` · `PwC Alumni` · **`2023 CFO of the Year`** (Brand Red highlight, small award ribbon)
+**`30+ Years`** (Brand Red highlight) · `CPA` · `PwC Alumni` · `2023 WBJ CFO Award`
 
-**Motion:** The award ribbon presses in with a subtle shine sweep.
+**Motion:** "30+ Years" counts up first and holds in Brand Red; the other three land in quick succession in Off-White.
 
 **VO:**
-"Behind the work: over thirty years of experience. A licensed CPA and PwC alumni. And Lesley Hazleton — the Wichita Business Journal's 2023 CFO of the Year. Big-firm rigor. Owner-level care. Outcomes you can see — not billable hours."
+"Behind the work: over thirty years of experience. A licensed CPA and PwC alumni. And Lesley Hazleton — CFO and senior finance leader for organizations from eleven-million-dollar start-ups to seven-hundred-million-dollar global divisions. Big-firm rigor. Owner-level care. Outcomes you can see — not billable hours."
 
 **On-screen text:** *Direct senior-level access. Every time.*
 
@@ -103,11 +103,11 @@
 **On screen:** Everything clears to Brand Red (`#982407`). The white logo animates in (white on red is an approved pairing in the brand guide). Tagline underneath, then the CTA button pulses once.
 
 > **Make Bold Solutions**
-> *Bold decisions. Rooted in strategy.*
+> *Strong foundations. Bold decisions.*
 > **[ Get in Touch ]**
 
 **VO:**
-"Make Bold Solutions. Bold decisions, rooted in strategy. The first step is a conversation — no obligation, no pressure."
+"Make Bold Solutions. Strong foundations, bold decisions. The first step is a conversation — no obligation, no pressure."
 
 **Music:** Resolves on final chord as the logo locks.
 
