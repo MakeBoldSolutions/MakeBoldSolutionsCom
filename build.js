@@ -2486,22 +2486,27 @@ function buildContact() {
 
   const profileCards = c.profiles.map(p => `
     <div style="background:#fff;border:1px solid #e5e7eb;border-radius:0.75rem;padding:2rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.06)">
-      <div style="display:flex;align-items:center;gap:0.75rem">
-        <div style="width:2.5rem;height:2.5rem;background:var(--primary);border-radius:0.5rem;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0">
+      <div style="display:flex;align-items:center;gap:${p.photo ? '1.25rem' : '0.75rem'}">
+        ${p.photo
+          ? `<img src="${escapeAttr(p.photo)}" alt="${escapeAttr(p.name)}" class="leader-avatar" style="width:5rem;height:5rem;flex-shrink:0">`
+          : `<div style="width:2.5rem;height:2.5rem;background:var(--primary);border-radius:0.5rem;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0">
           ${p.type === 'company' ? icon('briefcase', 18) : icon('user', 18)}
-        </div>
+        </div>`}
         <div>
           <div style="font-weight:700;font-size:1.0625rem;color:var(--dark)">${escapeHtml(p.name)}</div>
           <div style="font-size:0.8125rem;color:var(--muted-fg);font-weight:500">${escapeHtml(p.title)}</div>
         </div>
       </div>
       <p style="font-size:0.9375rem;color:var(--muted-fg);line-height:1.6;margin:0">${escapeHtml(p.description)}</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem">
       <a href="${escapeAttr(p.href)}" target="_blank" rel="noopener noreferrer"
-         style="display:inline-flex;align-items:center;gap:0.625rem;background:#0A66C2;color:#fff;font-weight:600;font-size:0.875rem;padding:0.625rem 1.25rem;border-radius:0.375rem;text-decoration:none;align-self:flex-start;transition:opacity 0.2s"
+         style="display:inline-flex;align-items:center;gap:0.625rem;background:#0A66C2;color:#fff;font-weight:600;font-size:0.875rem;padding:0.625rem 1.25rem;border-radius:0.375rem;text-decoration:none;transition:opacity 0.2s"
          onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'">
         ${linkedinIcon}
         ${escapeHtml(p.label)}
       </a>
+      ${p.card ? `<a href="${escapeAttr(p.card)}" class="btn-outline text-sm">View Contact Card</a>` : ''}
+      </div>
     </div>`).join('\n');
 
   return htmlHead(

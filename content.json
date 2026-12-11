@@ -853,7 +853,9 @@
         "title": "Co-Founder & Managing Partner",
         "description": "30+ years across PwC, Fortune 500 divisions, and growing businesses. Connect to start a conversation about your financial strategy.",
         "href": "https://www.linkedin.com/in/lesleyhazleton",
-        "label": "Connect with Lesley"
+        "label": "Connect with Lesley",
+        "photo": "contacts/lesley-hazleton.jpg",
+        "card": "lesleyhazleton/card/"
       },
       {
         "type": "person",
@@ -861,7 +863,9 @@
         "title": "Co-Founder & CTO",
         "description": "PwC consulting alumnus. Bridges financial strategy and the technology that supports it — from systems evaluation to data-driven decision-making.",
         "href": "https://www.linkedin.com/in/markhazleton/",
-        "label": "Connect with Mark"
+        "label": "Connect with Mark",
+        "photo": "contacts/mark-hazleton.jpg",
+        "card": "markhazleton/card/"
       }
     ]
   },
