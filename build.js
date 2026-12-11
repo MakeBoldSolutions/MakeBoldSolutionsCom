@@ -1687,6 +1687,55 @@ ${page.video ? `
 const coursePageFile = () => `${course.slug}.html`;
 const lessonFile = (lesson) => `${course.slug}-${lesson.slug}.html`;
 
+// Shared-password screen for every course page. This keeps out casual
+// visitors only: the content is still in the page source. To change the
+// password, put the SHA-256 hex of the new one in claude-for-cpas.json
+// (accessPasswordSha256), e.g.
+//   node -e "console.log(require('crypto').createHash('sha256').update('NEW').digest('hex'))"
+function courseGate() {
+  return `
+  <style>
+    #course-gate { display:none }
+    html.course-locked body > *:not(#course-gate) { display:none !important }
+    html.course-locked #course-gate { display:flex; min-height:100vh; align-items:center; justify-content:center; padding:2rem; background:var(--bg) }
+  </style>
+  <div id="course-gate">
+    <form id="course-gate-form" class="section-white" style="max-width:26rem;width:100%;padding:2.5rem;box-shadow:0 10px 25px rgba(0,0,0,0.1);border-top:4px solid var(--primary);text-align:center">
+      <img src="${escapeAttr(content.site.logoNav)}" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
+      <h1 class="text-2xl font-heading font-bold mb-2">Claude for CPAs</h1>
+      <p class="text-sm text-muted mb-6">This course is private. Enter the password you were given.</p>
+      <label for="course-gate-pw" class="text-sm font-bold" style="display:block;text-align:left;margin-bottom:0.4rem">Password</label>
+      <input id="course-gate-pw" type="password" autocomplete="current-password" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);font-size:1rem;margin-bottom:1rem">
+      <button type="submit" class="btn-primary" style="width:100%">Open the Course</button>
+      <p id="course-gate-err" class="text-sm" style="color:var(--primary);margin-top:0.75rem" hidden>That password isn't right. Try again.</p>
+      <p class="text-xs text-muted" style="margin-top:1.5rem">Need access? <a href="mailto:${escapeAttr(content.site.email)}?subject=Claude%20for%20CPAs%20access" class="card-link">Email us</a>.</p>
+    </form>
+  </div>
+  <script>
+  (function () {
+    var KEY = 'mbs-claude-cpas-access', HASH = '${course.accessPasswordSha256}';
+    try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
+    document.documentElement.classList.add('course-locked');
+    var form = document.getElementById('course-gate-form');
+    var pw = document.getElementById('course-gate-pw');
+    pw.focus();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw.value)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hex === HASH) {
+          try { localStorage.setItem(KEY, HASH); } catch (e) {}
+          document.documentElement.classList.remove('course-locked');
+        } else {
+          document.getElementById('course-gate-err').hidden = false;
+          pw.select();
+        }
+      });
+    });
+  })();
+  </script>`;
+}
+
 function courseHeader(kicker, heading, subtitle, meta = '') {
   return `
   <div class="section-dark header-accent page-header">
@@ -1728,7 +1777,7 @@ function buildCourseHome() {
           </div>`).join('');
 
   return htmlHead(c.seoTitle, c.seoDescription, coursePageFile(), { robots: 'noindex, nofollow' })
-    + navigation('')
+    + navigation('') + courseGate()
     + courseHeader(escapeHtml(c.header.kicker), c.header.heading, c.header.subtitle, `
       <div style="margin-top:2rem">
         <a href="${moduleFile(c.modules[0])}" class="btn-primary btn-large">Start Module 1</a>
@@ -1840,7 +1889,7 @@ function buildLesson(lesson, index) {
     lesson.summary,
     lessonFile(lesson),
     { robots: 'noindex, nofollow' }
-  ) + navigation('')
+  ) + navigation('') + courseGate()
     + courseHeader(
       `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Lesson ${index + 1} of ${total}`,
       lesson.title,
@@ -2098,7 +2147,7 @@ function buildModule(m) {
 
   return htmlHead(m.title + ' | Claude for CPAs', m.summary, moduleFile(m), { robots: 'noindex, nofollow' })
     + moduleCss
-    + navigation('')
+    + navigation('') + courseGate()
     + courseHeader(
       `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Module ${m.number}`,
       moduleShortTitle(m),
@@ -2134,7 +2183,7 @@ function buildModuleHandout(m) {
   const prompts = m.steps.items.filter(it => it.prompt);
   return htmlHead(h.title + ' | Claude for CPAs', `Prompts and a checklist from Module ${m.number} of the Claude for CPAs course.`, handoutFile(m), { robots: 'noindex, nofollow' })
     + moduleCss
-    + navigation('') + `
+    + navigation('') + courseGate() + `
 
   <div class="container section">
     <article class="max-w-3xl mx-auto">

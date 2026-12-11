@@ -99,6 +99,46 @@
       </div>
     </div>
   </nav>
+  <style>
+    #course-gate { display:none }
+    html.course-locked body > *:not(#course-gate) { display:none !important }
+    html.course-locked #course-gate { display:flex; min-height:100vh; align-items:center; justify-content:center; padding:2rem; background:var(--bg) }
+  </style>
+  <div id="course-gate">
+    <form id="course-gate-form" class="section-white" style="max-width:26rem;width:100%;padding:2.5rem;box-shadow:0 10px 25px rgba(0,0,0,0.1);border-top:4px solid var(--primary);text-align:center">
+      <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
+      <h1 class="text-2xl font-heading font-bold mb-2">Claude for CPAs</h1>
+      <p class="text-sm text-muted mb-6">This course is private. Enter the password you were given.</p>
+      <label for="course-gate-pw" class="text-sm font-bold" style="display:block;text-align:left;margin-bottom:0.4rem">Password</label>
+      <input id="course-gate-pw" type="password" autocomplete="current-password" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);font-size:1rem;margin-bottom:1rem">
+      <button type="submit" class="btn-primary" style="width:100%">Open the Course</button>
+      <p id="course-gate-err" class="text-sm" style="color:var(--primary);margin-top:0.75rem" hidden>That password isn't right. Try again.</p>
+      <p class="text-xs text-muted" style="margin-top:1.5rem">Need access? <a href="mailto:contact@makeboldsolutions.com?subject=Claude%20for%20CPAs%20access" class="card-link">Email us</a>.</p>
+    </form>
+  </div>
+  <script>
+  (function () {
+    var KEY = 'mbs-claude-cpas-access', HASH = '71f7e2255169a4f4e4abbdd3c509a552d935a8c90315c72ea14e60d715c7a2a0';
+    try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
+    document.documentElement.classList.add('course-locked');
+    var form = document.getElementById('course-gate-form');
+    var pw = document.getElementById('course-gate-pw');
+    pw.focus();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw.value)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hex === HASH) {
+          try { localStorage.setItem(KEY, HASH); } catch (e) {}
+          document.documentElement.classList.remove('course-locked');
+        } else {
+          document.getElementById('course-gate-err').hidden = false;
+          pw.select();
+        }
+      });
+    });
+  })();
+  </script>
   <div class="section-dark header-accent page-header">
     <div class="container" style="position:relative;z-index:1">
       <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Module 1</span>
