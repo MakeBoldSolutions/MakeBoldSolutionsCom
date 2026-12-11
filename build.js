@@ -1353,8 +1353,8 @@ function buildHome() {
           </h1>
           <p class="text-lg text-white-80 mb-6" style="max-width:36rem;line-height:1.75">${escapeHtml(h.hero.description)}</p>
           <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:2rem;font-size:0.875rem;color:rgba(255,255,255,0.7)">
-            ${icon('award', 16)}
-            <span>${escapeHtml(h.hero.awardText)}</span>
+            ${icon('briefcase', 16)}
+            <span>${escapeHtml(h.hero.credentialText)}</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:1rem">
             <a href="${h.hero.ctaPrimary.href}" class="btn-primary btn-large">${escapeHtml(h.hero.ctaPrimary.label)}</a>
