@@ -1,0 +1,1485 @@
+{
+  "slug": "claude-for-cpas",
+  "seoTitle": "Claude for CPAs: A Free Self-Paced Course",
+  "seoDescription": "A free, self-paced course that walks small-firm CPAs through the basics of Claude and how accountants can use it safely in everyday practice.",
+  "verifiedOn": "December 2026",
+  "header": {
+    "kicker": "Free Self-Paced Course",
+    "heading": "Claude for CPAs",
+    "subtitle": "A free, hands-on course for independent CPAs and small firms, taught by a CPA and a solutions architect. Start with Module 1: about an hour, at your own pace, with a printable certificate."
+  },
+  "intro": {
+    "heading": "About This Course",
+    "paragraphs": [
+      "This course is for independent CPAs and small firms who want a practical footing with Claude, the AI assistant made by Anthropic. It's hands-on: you work a fictional client's books with Claude, catch what it gets wrong, and leave with prompts and a checklist you can reuse.",
+      "Start with Module 1. It takes about an hour, begins with a short readiness check, and ends with a quiz and a printable completion certificate. Every exercise uses made-up data, so you can work in any Claude account without exposing client information."
+    ],
+    "facts": [
+      {
+        "label": "Modules",
+        "value": "3 so far"
+      },
+      {
+        "label": "Per module",
+        "value": "About 1 hour"
+      },
+      {
+        "label": "Cost",
+        "value": "Free"
+      },
+      {
+        "label": "Certificate",
+        "value": "Printable"
+      }
+    ]
+  },
+  "instructors": {
+    "heading": "Your Instructors",
+    "people": [
+      {
+        "name": "Lesley Hazleton, CPA",
+        "initials": "LH",
+        "role": "Professional standards and practice",
+        "bio": "Over 30 years in public accounting, consulting, and CFO roles. PricewaterhouseCoopers alumna and Wichita Business Journal CFO of the Year, 2023."
+      },
+      {
+        "name": "Mark Hazleton",
+        "initials": "MH",
+        "role": "AI, data, and security",
+        "bio": "Over 30 years of software architecture and technology leadership, and creator of DevSpark, an open-source framework for AI-assisted development."
+      }
+    ]
+  },
+  "questions": {
+    "heading": "Questions About the Course?",
+    "description": "If something in a lesson is unclear or out of date, tell us. We update the material as Claude changes.",
+    "label": "Email Us",
+    "href": "mailto:contact@makeboldsolutions.com?subject=Claude%20for%20CPAs%20course"
+  },
+  "disclaimer": "Make Bold Solutions is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC. This course is educational. It is not legal, tax, or ethics advice, and it does not award CPE credit. Claude's features, plans, and terms change often: confirm current details at claude.com and with Anthropic's published terms, and confirm professional obligations with your state board, the AICPA Code, and your own counsel.",
+  "lessons": [
+    {
+      "slug": "what-is-claude",
+      "title": "What Claude Is, and What It Isn't",
+      "summary": "How a large language model produces answers, why that makes it strong at drafting and weak at arithmetic and citations, and the mindset to bring to every output.",
+      "minutes": 20,
+      "objectives": [
+        "Explain in plain terms how Claude produces an answer",
+        "Name the kinds of accounting work Claude does well and poorly",
+        "Apply a reviewer's mindset to anything Claude produces"
+      ],
+      "sections": [
+        {
+          "heading": "A very well-read drafting assistant",
+          "paragraphs": [
+            "Claude is a large language model, or LLM, built by Anthropic. It was trained on a large body of text and learned the patterns of language well enough to write, summarize, explain, and reason through problems in ordinary English. You use it through the Claude website, the desktop and mobile apps, and add-ins for tools such as Excel.",
+            "The most useful way to think about Claude is as a fast, well-read staff member on their first day at your firm. It knows a great deal in general, writes clearly, and never gets tired. It knows nothing about your clients, your chart of accounts, or your house style unless you tell it, and it can be confidently wrong."
+          ]
+        },
+        {
+          "heading": "Why it can sound right and still be wrong",
+          "paragraphs": [
+            "Claude generates an answer one piece at a time by predicting what text should come next, given everything in the conversation. That is why it is so good at producing fluent, well-organized prose. It is also why it can produce a citation to a revenue ruling that does not exist, or a total that is off by a transposed digit, in exactly the same confident tone as a correct answer.",
+            "This is not a defect that will be fixed next quarter. It is how the technology works. Newer versions are better, and tools like spreadsheet add-ins and code execution make calculations more reliable, but the professional responsibility for every number and every citation stays with you."
+          ]
+        },
+        {
+          "heading": "Where Claude helps accountants most",
+          "paragraphs": [
+            "Claude is strongest when you supply the facts and ask it to organize, explain, or draft from them. Good early uses include:"
+          ],
+          "list": [
+            "Writing variance and flux commentary from numbers you provide",
+            "Drafting client emails, engagement letters, and request lists in your firm's voice",
+            "Summarizing long documents such as leases, contracts, loan agreements, and new standards",
+            "Turning messy notes into a clean memo, checklist, or procedure",
+            "Explaining a concept to a client or a new staff member at the right level",
+            "Spotting inconsistencies between two documents you give it"
+          ]
+        },
+        {
+          "heading": "Where to be careful",
+          "paragraphs": [
+            "Be most skeptical when Claude supplies facts you did not give it. Tax law citations, effective dates, thresholds, and dollar limits must be checked against primary sources. Arithmetic in plain chat should be tied out. Claude will also only catch the issues you ask about: it will not raise revenue recognition, customer concentration, or a going-concern question on its own unless your prompt or procedure tells it to look."
+          ]
+        },
+        {
+          "heading": "The reviewer's mindset",
+          "paragraphs": [
+            "Treat every Claude output as a draft from a capable junior who has not been checked yet. Review it the way you would review a workpaper: trace the numbers, verify the authority, and ask what is missing. The IRS Office of Professional Responsibility put it well in its 2026 guidance to tax practitioners: AI is a powerful tool, not a substitute for professional judgment. The rest of this course is about getting good drafts quickly and reviewing them efficiently."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Using a free or trial account and no client data, ask Claude a question you already know the answer to.",
+        "steps": [
+          "Ask Claude to explain the difference between a cash basis and an accrual basis balance sheet for a small business owner.",
+          "Then ask it for the Internal Revenue Code section and any revenue ruling that supports a specific point it made.",
+          "Look up every citation it gives you. Note which ones were accurate, which were close, and which you could not find."
+        ]
+      },
+      "check": [
+        {
+          "q": "Why can Claude state an incorrect figure with complete confidence?",
+          "a": "Because it generates text by predicting what should come next. Fluency and confidence come from that process, not from having verified the figure."
+        },
+        {
+          "q": "Which is the safer first use: asking Claude for the current Section 179 limit, or asking it to write commentary on a variance table you supply?",
+          "a": "The variance commentary. You supplied the facts, so your review is about wording and reasoning rather than whether a number exists."
+        },
+        {
+          "q": "Who is responsible for an error in work that Claude drafted?",
+          "a": "You and your firm. The tool does not change your professional responsibility for the final work product."
+        }
+      ]
+    },
+    {
+      "slug": "getting-set-up",
+      "title": "Choosing the Right Plan and Settings",
+      "summary": "The difference between consumer and business plans, why that matters for client data, and the settings to check before anyone at the firm uses Claude for work.",
+      "minutes": 20,
+      "objectives": [
+        "Tell the difference between Claude's consumer and business plans",
+        "Explain why client data belongs only in a firm-controlled business plan",
+        "Configure the settings that affect how your data is used"
+      ],
+      "sections": [
+        {
+          "heading": "Two families of plans",
+          "paragraphs": [
+            "Claude comes in individual (consumer) plans, currently Free, Pro, and Max, and business plans, currently Team and Enterprise. Anthropic also offers direct API access for firms that build their own tools. Check claude.com/pricing for current plans and prices, because they change.",
+            "The distinction that matters most for an accounting firm is not features. It is which terms govern your data. Consumer plans are covered by Anthropic's Consumer Terms. Team, Enterprise, and the API are covered by Anthropic's Commercial Terms."
+          ]
+        },
+        {
+          "heading": "Why that matters for client data",
+          "paragraphs": [
+            "Under the consumer terms as updated in 2025, conversations are used to train future models if the user allows it, and are kept up to 5 years if allowed or 30 days if not. Under the commercial terms, Anthropic may not train models on customer content, and the account is administered by the firm rather than an individual.",
+            "That difference maps directly to your obligations. The AICPA Code's confidentiality rule and its guidance on third-party service providers, and the FTC Safeguards Rule's requirement to oversee service providers by contract, both point toward a firm-controlled business agreement. Lesson 7 covers the rules in more detail. The practical conclusion is simple:"
+          ],
+          "list": [
+            "Never put confidential client information or tax return information into a personal Free, Pro, or Max account",
+            "A small firm should start with a Team plan, administered by the firm",
+            "Firms with health information or larger compliance needs should look at Enterprise",
+            "Until your firm has an approved plan, practice only with made-up or anonymized data"
+          ]
+        },
+        {
+          "heading": "Settings to check",
+          "paragraphs": [
+            "Whichever plan you use, open Settings and review Privacy before doing any work. On a personal account, decide deliberately whether your chats may be used to improve models, and turn it off if you will ever use the account for anything sensitive. Be aware that rating a response with thumbs up or down can send that conversation to Anthropic as feedback, so don't rate conversations that contain client material.",
+            "On a Team plan, an administrator manages members and workspace settings. Decide who the administrator is, who gets seats, and which connectors and integrations are allowed before you invite staff."
+          ]
+        },
+        {
+          "heading": "Where you'll use Claude",
+          "paragraphs": [
+            "Claude runs in a web browser at claude.ai, in desktop apps for Windows and Mac, and on mobile. The desktop app adds features that can work with files on your computer, covered in Lesson 4. Claude is also available as an add-in for Excel, Word, and PowerPoint. Availability of specific features varies by plan, so confirm what your plan includes before building a workflow around it."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Do a ten-minute settings review.",
+        "steps": [
+          "Open Settings in your Claude account and find the Privacy section. Write down how the model-training setting is currently set.",
+          "Find Anthropic's privacy and terms pages linked from the app, and note which terms govern your plan: Consumer or Commercial.",
+          "Write a one-paragraph note to your firm's partners recommending which plan the firm should use for client work and why."
+        ]
+      },
+      "check": [
+        {
+          "q": "Is turning off model training on a personal Pro account enough to make it appropriate for client tax data?",
+          "a": "No. The account is still under consumer terms, held by an individual rather than the firm, without a business agreement covering confidentiality. Use a firm-administered business plan."
+        },
+        {
+          "q": "What is the minimum plan a small firm should use for client work?",
+          "a": "A business plan, with Team as the usual starting point for a small firm."
+        },
+        {
+          "q": "Why avoid rating responses in conversations that contain client material?",
+          "a": "Feedback can send the conversation to Anthropic, separately from your training setting."
+        }
+      ]
+    },
+    {
+      "slug": "prompting-basics",
+      "title": "Prompting Like a Reviewer",
+      "summary": "A simple structure for prompts that produce usable first drafts, with accounting examples and techniques for iterating rather than starting over.",
+      "minutes": 25,
+      "objectives": [
+        "Write a prompt with context, task, format, and constraints",
+        "Ask Claude to show its assumptions and flag uncertainty",
+        "Improve a draft through follow-up rather than starting over"
+      ],
+      "sections": [
+        {
+          "heading": "Give it what you'd give a new hire",
+          "paragraphs": [
+            "Most disappointing answers come from prompts that are too short. If you handed a new staff accountant a one-line instruction with no background, you would expect a generic result. Claude is the same. A useful prompt covers four things:"
+          ],
+          "list": [
+            "Context: who the client is, what the situation is, and what you already know",
+            "Task: exactly what you want produced",
+            "Format: length, structure, tone, and audience",
+            "Constraints: what to avoid, what to assume, and what to flag"
+          ]
+        },
+        {
+          "heading": "A worked example",
+          "paragraphs": [
+            "Compare a weak prompt, write variance commentary for this P&L, with a structured one:"
+          ],
+          "prompt": "You are helping a CPA firm prepare monthly management reporting for a small manufacturing client (about $8M revenue, 40 employees).\n\nBelow is a table of October actual vs. budget by account, with variances. Management already told us: a large customer order shipped early in October, and a raw materials price increase took effect October 1.\n\nWrite variance commentary for the owner, who is not an accountant.\n- One short paragraph per account where the variance is over $10,000 or 10%.\n- Explain the likely driver using only the facts above and the numbers in the table.\n- Where the cause isn't clear from what I've given you, say so and list the question we should ask management.\n- Don't invent explanations. Don't recalculate the variances; use the figures as given.\n\n[paste table]"
+        },
+        {
+          "heading": "Ask for assumptions and uncertainty",
+          "paragraphs": [
+            "Two short additions make output much easier to review. First, ask Claude to list the assumptions it made. Second, ask it to mark anything it is unsure of, or anything that should be verified against a primary source. These turn a polished-looking draft into one that shows you where to look."
+          ],
+          "prompt": "Before your answer, list any assumptions you made. After your answer, list anything that should be verified against a primary source, with what to check."
+        },
+        {
+          "heading": "Iterate instead of starting over",
+          "paragraphs": [
+            "The first answer is a starting point. Reply in the same conversation with specific corrections, just as you would mark up a draft: make the second paragraph shorter, the owner already knows about the price increase, use our standard phrasing for timing differences. Claude keeps the whole conversation in view, so each round gets closer.",
+            "If a conversation goes badly off track, start a new one rather than arguing with it. Long, confused conversations tend to produce confused answers."
+          ]
+        },
+        {
+          "heading": "Show it examples",
+          "paragraphs": [
+            "If you have a paragraph of commentary, an email, or a memo that is exactly the style you want, paste it in (with client details removed) and say: match this style. One good example often does more than a paragraph of instructions about tone."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Use a made-up company and a small budget-vs-actual table you create yourself.",
+        "steps": [
+          "Ask Claude for variance commentary with a one-line prompt. Save the result.",
+          "Ask again in a new conversation using the structured example above as a model. Include at least one fact about the business.",
+          "Compare the two. Then reply to the better one with two specific corrections and see how it revises."
+        ]
+      },
+      "check": [
+        {
+          "q": "What four things should a strong prompt cover?",
+          "a": "Context, task, format, and constraints."
+        },
+        {
+          "q": "Why tell Claude not to recalculate variances you've supplied?",
+          "a": "It keeps the figures you've already verified intact and limits Claude to the narrative, where it is strongest."
+        },
+        {
+          "q": "When should you start a new conversation instead of continuing?",
+          "a": "When the conversation has gone off track or become long and confused. A clean start with a better prompt is usually faster."
+        }
+      ]
+    },
+    {
+      "slug": "documents-and-spreadsheets",
+      "title": "Working with Documents and Spreadsheets",
+      "summary": "Uploading PDFs and workbooks, extracting and summarizing information, using Claude inside Excel, and the tie-out habits that keep the numbers trustworthy.",
+      "minutes": 25,
+      "objectives": [
+        "Upload documents and ask useful questions about them",
+        "Extract data from PDFs into a reviewable table",
+        "Build a tie-out step into any task that produces numbers"
+      ],
+      "sections": [
+        {
+          "heading": "Uploading documents",
+          "paragraphs": [
+            "You can attach PDFs, Word documents, spreadsheets, and images to a conversation. Claude reads them and can summarize, compare, or answer questions about them. This is one of the highest-value basics for accountants because so much of the job is reading: leases, loan covenants, contracts, board minutes, new standards, and IRS notices.",
+            "Ask targeted questions rather than for a generic summary. For a loan agreement, ask for the financial covenants, how each is defined, the measurement dates, and the section where each appears. Asking for section references makes your review much faster."
+          ],
+          "prompt": "Attached is a commercial loan agreement. List every financial covenant in a table with these columns: covenant, exact definition as written, threshold, measurement frequency, and section reference. If a defined term is used in a covenant, include its definition. Do not paraphrase the thresholds."
+        },
+        {
+          "heading": "Extracting data",
+          "paragraphs": [
+            "Claude can pull figures from PDFs such as bank statements, invoices, and vendor statements into a table you can paste into Excel. This saves real time, and it is also exactly where errors slip in quietly. Scanned documents, multi-page tables, and unusual layouts are the usual culprits."
+          ]
+        },
+        {
+          "heading": "Always build in a tie-out",
+          "paragraphs": [
+            "Any time Claude produces numbers, ask it to produce a control total you can check against the source. For a bank statement, that means beginning balance, total deposits, total withdrawals, and ending balance, compared against what the statement prints. If the totals don't tie, you know to look before relying on any line.",
+            "This habit matters more than any prompt technique in this course. It turns a result you have to fully re-perform into one you can review by exception."
+          ],
+          "prompt": "After the table, add a reconciliation: beginning balance, total deposits, total withdrawals, and calculated ending balance, compared to the ending balance printed on the statement. Show the difference. List any lines you could not read clearly."
+        },
+        {
+          "heading": "Claude inside Excel",
+          "paragraphs": [
+            "The Claude add-in for Excel works in a sidebar inside your workbook. It can read the workbook, explain formulas, find errors, build or extend schedules, and make changes you ask for, and it shows what it changed. For accountants this is often more reliable than chat for numeric work, because the calculations live in real formulas you can trace.",
+            "Use it the way you'd supervise someone in your workbook: ask it to explain a formula before changing it, review its changes, and keep a copy of the original. Check which plans include the add-in before you plan around it."
+          ]
+        },
+        {
+          "heading": "Working with files on your computer",
+          "paragraphs": [
+            "The Claude desktop app includes Cowork, a mode in which Claude can work through a multi-step task using files in a folder you choose, such as reading a set of statements and producing a reconciliation workbook. Anthropic also offers a Finance plugin for Cowork with commands for tasks like journal entries, reconciliations, and variance analysis. These are more advanced than this course goes, but they follow the same rules: give it only the folder it needs, use approved data, and review by exception against a tie-out."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Use a sample or personal bank statement with account numbers redacted, or create a simple one.",
+        "steps": [
+          "Attach the statement and ask Claude to extract every transaction into a table with date, description, and amount.",
+          "Add the reconciliation prompt above and check whether the totals tie to the statement.",
+          "If they don't, find the line that caused the difference. Note what kind of error it was."
+        ]
+      },
+      "check": [
+        {
+          "q": "What is a tie-out, and why ask for one?",
+          "a": "A control total compared against the source document. It lets you review by exception instead of re-performing every line."
+        },
+        {
+          "q": "Why ask for section references when summarizing a contract?",
+          "a": "So you can verify each point against the source quickly."
+        },
+        {
+          "q": "Why can the Excel add-in be more reliable than chat for numeric work?",
+          "a": "The calculations live in real spreadsheet formulas that you can trace and check, rather than in generated text."
+        }
+      ]
+    },
+    {
+      "slug": "projects-and-skills",
+      "title": "Projects and Skills: Making Work Repeatable",
+      "summary": "How Projects keep standing context for a client or workflow, how Skills save a procedure Claude can follow every time, and how to write your first of each.",
+      "minutes": 20,
+      "objectives": [
+        "Set up a Project with reusable instructions and reference files",
+        "Explain what a Skill is and when to use one",
+        "Turn a firm procedure into reusable instructions"
+      ],
+      "sections": [
+        {
+          "heading": "Stop re-explaining yourself",
+          "paragraphs": [
+            "If you find yourself pasting the same background into every conversation, such as your firm's style, a client's chart of accounts, or how you like commentary written, you need a Project or a Skill. Both let you write the instructions once and reuse them."
+          ]
+        },
+        {
+          "heading": "Projects",
+          "paragraphs": [
+            "A Project is a workspace in Claude with its own instructions and files. Every conversation started inside it automatically has that context. On a Team plan, Projects can be shared with colleagues.",
+            "Good uses for a small firm include a Project for monthly reporting with your commentary standards and an example report, a Project for client correspondence with your firm's tone and standard language, and a Project for a single recurring engagement with the chart of accounts and prior-year notes. Keep client-specific Projects to approved plans and the minimum data needed."
+          ],
+          "prompt": "Project instructions example:\nYou help Smith & Co. CPAs write monthly reporting commentary for small business clients.\n- Audience: business owners, not accountants. Plain English, short paragraphs.\n- Use only figures and facts provided in the conversation or Project files.\n- Comment on variances over $5,000 or 10%, whichever is larger.\n- If the cause is unclear, write: Question for management, followed by the question.\n- Never give tax advice in commentary.\nSee the attached example report for tone and layout."
+        },
+        {
+          "heading": "Skills",
+          "paragraphs": [
+            "A Skill is a saved set of instructions, and optionally reference files, that teaches Claude how to perform a specific task. Claude loads the Skill when the task calls for it. Where a Project is a workspace, a Skill is a procedure: draft an engagement letter using our standard clauses, review a 1040 against our partner checklist, or write a client request list in our format.",
+            "Skills are portable across the ways you use Claude, so a procedure you write once can be used in chat, in the desktop app, and elsewhere. Anthropic and others also publish ready-made Skills, including ones for working with spreadsheets and documents."
+          ]
+        },
+        {
+          "heading": "Writing your first procedure",
+          "paragraphs": [
+            "Start with a task your firm already does the same way every time and already has a checklist or template for. The best first candidates are client-facing documents: engagement letters, request lists, and routine follow-up emails. Write the instructions the way you'd write them for a new hire, including what good output looks like and what must always be checked. Then test it on three or four made-up cases and tighten it."
+          ]
+        },
+        {
+          "heading": "Treat them like firm templates",
+          "paragraphs": [
+            "Projects and Skills become part of how your firm produces work, so manage them like any other template. Give each one an owner, review it periodically, and don't change one in the middle of busy season without testing it first."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Build a small Project for client correspondence.",
+        "steps": [
+          "Create a Project named Client Emails. In its instructions, describe your firm's tone, sign-off, and any phrases you always or never use.",
+          "Add one example of a well-written client email with identifying details removed.",
+          "In the Project, ask for three emails: a document request, a deadline reminder, and a fee increase notice. Note what you'd change in the instructions."
+        ]
+      },
+      "check": [
+        {
+          "q": "What is the difference between a Project and a Skill?",
+          "a": "A Project is a workspace with standing context for conversations inside it. A Skill is a saved procedure Claude can apply to a specific task, wherever you're using Claude."
+        },
+        {
+          "q": "What makes a good first Skill for a small firm?",
+          "a": "A repeatable task the firm already does consistently, ideally with an existing checklist or template, such as engagement letters or request lists."
+        },
+        {
+          "q": "Why give each Project or Skill an owner?",
+          "a": "They shape firm work product, so someone needs to keep them accurate, reviewed, and controlled."
+        }
+      ]
+    },
+    {
+      "slug": "everyday-workflows",
+      "title": "Five Everyday Accounting Workflows",
+      "summary": "Step-by-step patterns for variance commentary, reconciliation support, research memos, client communication, and review checklists, each with a built-in review step.",
+      "minutes": 25,
+      "objectives": [
+        "Apply Claude to five common accounting tasks",
+        "Pair each task with a specific review step",
+        "Recognize which tasks need primary-source verification"
+      ],
+      "sections": [
+        {
+          "heading": "1. Variance and flux commentary",
+          "paragraphs": [
+            "This is the best first workflow for most firms: high value, low risk, and easy to review because you supply the numbers. Provide the comparison table and any facts from management, ask for commentary above a threshold, and require a question for management wherever the cause isn't supported. Review step: confirm every explanation is supported by a fact you provided and that no figure was changed."
+          ]
+        },
+        {
+          "heading": "2. Reconciliation support",
+          "paragraphs": [
+            "Give Claude the two sides, such as a bank statement export and the general ledger detail, and ask it to match items, list the unmatched ones, and propose reconciling items with reasons. In Excel or Cowork this scales to thousands of lines. Review step: require a summary showing matched totals, unmatched counts, and the difference, and review only the exceptions closely. The preparer and reviewer roles still apply."
+          ],
+          "prompt": "Match the bank transactions to the GL cash detail by amount and date (allow 5 days). Produce three tables: matched items, bank items not in the GL, and GL items not on the bank statement. Then a summary: total matched, total of each unmatched group, and whether the unmatched totals explain the difference between the bank and book balances. Do not propose journal entries; flag items for my review."
+        },
+        {
+          "heading": "3. Research and technical memos",
+          "paragraphs": [
+            "Claude is very good at explaining a standard, summarizing a new pronouncement you attach, or turning your research notes into a clear memo. It is not a reliable source of authority on its own. Attach the actual standard, ruling, or code section whenever possible and ask Claude to work only from it. Review step: verify every citation, effective date, and threshold against the primary source or your firm's research tool. Never send a citation you haven't looked up."
+          ]
+        },
+        {
+          "heading": "4. Client communication",
+          "paragraphs": [
+            "Emails, engagement letters, request lists, and explanations of complex topics in plain language are quick wins, and a Project or Skill with your firm's voice makes them consistent. Review step: read every client-facing document in full before it goes out, and check names, dates, amounts, and any statement that could be read as advice."
+          ]
+        },
+        {
+          "heading": "5. Review checklists",
+          "paragraphs": [
+            "Give Claude your firm's review checklist and a draft, such as a workpaper, a financial statement, or a summary of return figures, and ask it to work through the checklist and report what it found, item by item. This catches inconsistencies a tired reviewer might miss. Review step: Claude's checklist is an extra pair of eyes, not the review. The responsible reviewer still signs off."
+          ]
+        },
+        {
+          "heading": "The pattern underneath all five",
+          "paragraphs": [
+            "Every workflow above has the same shape: you supply the facts, Claude drafts, Claude produces something you can check quickly, and a person reviews and signs off. When you design your own workflows, keep that shape. If you can't say what the review step is, the workflow isn't ready."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Pick one of the five workflows that matches your work, using made-up or anonymized data.",
+        "steps": [
+          "Write the prompt, including the review output you'll need (a summary table, a list of assumptions, or a verification list).",
+          "Run it and perform the review step exactly as described.",
+          "Write down how long the draft took, how long the review took, and what you would change."
+        ]
+      },
+      "check": [
+        {
+          "q": "Which of the five workflows needs primary-source verification of every citation?",
+          "a": "Research and technical memos."
+        },
+        {
+          "q": "In reconciliation support, what lets you review by exception?",
+          "a": "A summary with matched totals, unmatched counts, and whether the unmatched items explain the difference."
+        },
+        {
+          "q": "If Claude runs your review checklist, who signs off?",
+          "a": "The responsible reviewer. Claude's pass is an additional check, not the review."
+        }
+      ]
+    },
+    {
+      "slug": "professional-responsibility",
+      "title": "Confidentiality, Ethics, and the IRS",
+      "summary": "How existing professional rules apply to AI: competence and due care, confidentiality and third-party providers, Circular 230, Section 7216, and the security plan your firm already needs.",
+      "minutes": 25,
+      "objectives": [
+        "Identify the professional rules that apply when using Claude",
+        "Explain the open question under Section 7216 and the conservative approach",
+        "List the elements of a basic firm AI policy"
+      ],
+      "sections": [
+        {
+          "heading": "Existing rules, new tool",
+          "paragraphs": [
+            "As of this writing, the AICPA has not adopted an AI-specific ethics rule, and we are not aware of a state board that has. The rules you already follow apply. Competence and due care mean understanding a tool's strengths and limits before relying on it, and remaining responsible for the final work product. Confidentiality means asking whether client information is confidential, whether consent is needed, and whether using a tool discloses it to a third party. For attest clients, AI-related nonattest services can raise independence questions. Check your own state board's rules as well."
+          ]
+        },
+        {
+          "heading": "Third-party service providers",
+          "paragraphs": [
+            "When you put confidential client information into Claude, Anthropic is acting as a third-party service provider. The AICPA Code's guidance on third-party service providers generally calls for either a contract with the provider that protects confidentiality or the client's consent. A firm-administered business plan under Anthropic's Commercial Terms is a far stronger basis for that than a personal account. Read the terms and data processing addendum for the plan you choose, and keep them in your vendor file."
+          ]
+        },
+        {
+          "heading": "Tax practice: Circular 230 and Section 7216",
+          "paragraphs": [
+            "In June 2026 the IRS Office of Professional Responsibility issued guidance on AI for practitioners under Circular 230. Its themes: practitioners remain fully responsible for AI-assisted work, must check facts, citations, and calculations, should use secure firm-approved tools, and must supervise staff use. It also cautions about fees for work AI performed.",
+            "Section 7216 is less settled. It restricts disclosure and use of tax return information without the taxpayer's consent. As of this writing the IRS has not said whether sending return information to a generative AI tool is a disclosure that requires consent. Until it does, the conservative approach is to obtain a separate signed consent that meets the requirements of Rev. Proc. 2013-14 before putting return information into any AI tool, offer clients a no-AI option, or remove return information before using the tool. Work out your firm's approach with counsel."
+          ]
+        },
+        {
+          "heading": "Your security plan already covers this",
+          "paragraphs": [
+            "Tax preparers are subject to the FTC Safeguards Rule and need a written information security plan. An AI provider that receives client information is a service provider under that rule, so your plan should name it, record the contractual safeguards, and note when you will reassess it. IRS Publication 4557 is a useful companion."
+          ]
+        },
+        {
+          "heading": "A one-page firm AI policy",
+          "paragraphs": [
+            "A small firm doesn't need a long policy to start. It needs a short one that people follow. Sources we reviewed consistently include these elements:"
+          ],
+          "list": [
+            "Approved tools and plans, and a rule that client data goes nowhere else",
+            "What data may be used, what needs anonymizing, and what is never entered",
+            "Client consent and engagement-letter disclosure, drafted with counsel",
+            "Human review of every output before it reaches a client, a regulator, or the IRS",
+            "A simple record of which tools were used on which engagement and who reviewed",
+            "Fees based on value delivered, not on time the tool saved",
+            "A named owner and an annual review date"
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Draft your firm's one-page AI policy.",
+        "steps": [
+          "Using the list above, write a first draft of no more than one page. Name your approved plan.",
+          "List the client data your firm handles and sort it into three groups: fine to use, use only after anonymizing, and never enter.",
+          "Note the questions you need counsel or your insurer to answer, especially about Section 7216 consent and engagement-letter language."
+        ]
+      },
+      "check": [
+        {
+          "q": "Has the IRS said whether sending tax return information to an AI tool requires Section 7216 consent?",
+          "a": "Not as of this writing. The conservative approach is a separate signed consent meeting Rev. Proc. 2013-14, a no-AI option, or removing return information first."
+        },
+        {
+          "q": "Under the Safeguards Rule, what is Anthropic to your firm if you send it client information?",
+          "a": "A service provider your written information security plan should name and oversee by contract."
+        },
+        {
+          "q": "What two routes does the AICPA's third-party provider guidance generally offer?",
+          "a": "A contract with the provider that protects confidentiality, or the client's consent."
+        }
+      ]
+    },
+    {
+      "slug": "first-30-days",
+      "title": "Your First 30 Days",
+      "summary": "A practical plan for bringing Claude into a small firm: decide the plan and policy, pick two workflows, train the team, and measure what changed.",
+      "minutes": 15,
+      "objectives": [
+        "Sequence the first month of Claude adoption in a small firm",
+        "Choose starting workflows with the best value and lowest risk",
+        "Measure results so you know what to keep"
+      ],
+      "sections": [
+        {
+          "heading": "Week 1: Decide before anyone uses client data",
+          "paragraphs": [
+            "Choose the plan, assign an administrator, and finish the one-page policy from Lesson 7. Decide your Section 7216 approach with counsel. Until those are done, everyone practices with made-up data. This week is mostly decisions, and it is the step most firms skip."
+          ]
+        },
+        {
+          "heading": "Week 2: Pick two workflows",
+          "paragraphs": [
+            "Choose one internal workflow and one client-facing one from Lesson 6. Variance commentary and client correspondence are good defaults because they are frequent, valuable, and easy to review. Build a Project for each, with instructions and an example, and write down the review step."
+          ]
+        },
+        {
+          "heading": "Week 3: Train the team on the habits",
+          "paragraphs": [
+            "Walk staff through the policy, the two Projects, and the habits that matter most: structured prompts, asking for assumptions, building in a tie-out, verifying every citation, and never pasting client data into an unapproved tool. Have each person run both workflows on a practice case and compare results."
+          ]
+        },
+        {
+          "heading": "Week 4: Use it, measure it, adjust",
+          "paragraphs": [
+            "Use the two workflows on real work under the policy. For each use, note roughly how long the draft took, how long review took, and what had to be corrected. At the end of the week, decide what to keep, what to change in the instructions, and which workflow to add next."
+          ]
+        },
+        {
+          "heading": "Keep it current",
+          "paragraphs": [
+            "Claude changes quickly, and so does the guidance around it. Put a quarterly reminder on the calendar to recheck your plan's terms and features, review your Projects and Skills, and look for new guidance from the AICPA, the IRS, and your state board. Every lesson in this course shows the date its content was last verified for the same reason."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Write your firm's 30-day plan.",
+        "steps": [
+          "Fill in a name and a date for each week above.",
+          "Name the two workflows you'll start with and the review step for each.",
+          "Decide what you'll measure in week 4 and where you'll record it."
+        ]
+      },
+      "check": [
+        {
+          "q": "What has to be decided before anyone uses client data?",
+          "a": "The approved plan, the administrator, the firm AI policy, and the firm's approach to Section 7216 consent."
+        },
+        {
+          "q": "Why start with only two workflows?",
+          "a": "So the team can learn the habits well, review carefully, and measure results before expanding."
+        },
+        {
+          "q": "How often should the firm recheck its Claude setup and guidance?",
+          "a": "At least quarterly."
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "slug": "module-1",
+      "title": "Module 1: Claude Drafts, the CPA Signs Off",
+      "summary": "A hands-on first hour: review one month of a fictional client's books with Claude, find five seeded errors, catch what Claude misses, and tie out the totals yourself.",
+      "minutes": 55,
+      "objectives": [
+        "Use Claude to categorize and review a month of transactions",
+        "Ask Claude for exceptions and a tie-out you can check",
+        "Catch at least one thing Claude got wrong or missed",
+        "Apply the rule for every module: Claude drafts, the CPA signs off"
+      ],
+      "readiness": {
+        "heading": "Step 1: Readiness Check (5 minutes)",
+        "intro": "This module assumes you can already do three basic things in your own Claude account. Try each one now, then tick the box.",
+        "items": [
+          "Write a structured prompt that states the context, the task, and the output format you want",
+          "Upload a spreadsheet or PDF and ask Claude a question about it",
+          "Create a Project and give it standing instructions"
+        ],
+        "pass": "You're ready. Continue to Step 2.",
+        "fail": "Take Claude 101 first. It's Anthropic's free beginner course, and it covers all three of these. Come back when you can do them.",
+        "failLabel": "Go to Anthropic Academy",
+        "failHref": "https://www.anthropic.com/learn"
+      },
+      "client": {
+        "heading": "Step 2: Meet the Client",
+        "paragraphs": [
+          "Prairie Bloom Floral, LLC is a fictional flower shop with about $16,000 a month in sales, mostly through Square, plus wedding and event work. The owner, Dana, keeps her own books and sends them to you each month. This is October 2026. Everything here is made up, so you can upload it to any Claude account."
+        ],
+        "notesHeading": "What Dana told you",
+        "notes": [
+          "I enter everything from the bank feed myself. I think October is right but I was busy.",
+          "Our capitalization policy is $1,000: anything at or over that which lasts more than a year goes to Equipment.",
+          "Our Adobe plan is one license at $59.99 a month.",
+          "I sometimes grab groceries for home on the business card. I'm supposed to code those to Owner's Draw."
+        ],
+        "accountsHeading": "Chart of accounts",
+        "accounts": [
+          "Sales",
+          "Cost of Goods Sold - Flowers",
+          "Payroll",
+          "Rent",
+          "Utilities",
+          "Insurance",
+          "Telephone",
+          "Software",
+          "Advertising",
+          "Supplies",
+          "Office Supplies",
+          "Vehicle Expense",
+          "Bank Fees",
+          "Equipment",
+          "Owner's Draw"
+        ],
+        "files": [
+          {
+            "label": "Bank statement, October 2026 (CSV)",
+            "href": "claude-for-cpas-files/prairie-bloom-bank-statement-oct-2026.csv"
+          },
+          {
+            "label": "Dana's ledger, October 2026 (CSV)",
+            "href": "claude-for-cpas-files/prairie-bloom-ledger-oct-2026.csv"
+          }
+        ]
+      },
+      "steps": {
+        "heading": "Step 3: Hands-On (40 minutes)",
+        "intro": "Create a Project called Prairie Bloom Floral. Paste Dana's notes and the chart of accounts into its instructions, then upload both files to a new conversation in the Project. Work through the prompts below in order, in the same conversation.",
+        "items": [
+          {
+            "title": "Review the categories",
+            "text": "Ask Claude to check Dana's coding against the chart of accounts and her notes. Ask it to flag, not fix.",
+            "prompt": "You are helping a CPA review a small business client's monthly books. The client's notes and chart of accounts are in the Project instructions.\n\nUsing the ledger file, check every transaction's account against the chart of accounts and the client's notes. Do not change anything. Return a table of only the transactions you think may be miscoded, with: date, payee, amount, current account, suggested account, and your reason. If you aren't sure, say so."
+          },
+          {
+            "title": "Compare the ledger to the bank",
+            "text": "Ask Claude to match the two files and list everything that doesn't agree.",
+            "prompt": "Now match the ledger to the bank statement by date, description, and amount. Return three tables: items on the bank statement but not in the ledger, items in the ledger but not on the bank statement, and items where the amounts differ. Then list any transactions that look like possible duplicates, with your reason."
+          },
+          {
+            "title": "Ask for a tie-out",
+            "text": "Ask Claude to prove its work with totals you can check against the bank statement yourself.",
+            "prompt": "Give me a tie-out: the bank's beginning balance, total deposits, total withdrawals, and ending balance from the statement; the same figures calculated from the ledger; and the difference. Then show whether the items you flagged fully explain the difference. Show your arithmetic."
+          },
+          {
+            "title": "Check Claude's work yourself",
+            "text": "Now do the CPA's part. Open the bank statement in Excel. Confirm the beginning and ending balances and add up the deposits and withdrawals yourself. Compare your totals to Claude's. Then compare Claude's flags to the answer key below. Record at least one thing Claude got wrong, missed, or overstated. If it found everything, record the claim you were least sure of and how you verified it."
+          },
+          {
+            "title": "Draft the client email",
+            "text": "Have Claude draft a short email to Dana listing what needs her attention. Edit it before you'd send it.",
+            "prompt": "Draft a short, friendly email to Dana listing the items she needs to confirm or correct for October, in plain English. Don't suggest journal entries. Keep it under 200 words."
+          }
+        ]
+      },
+      "answerKey": {
+        "heading": "Answer Key",
+        "intro": "Open this only after you've done your own tie-out. The ledger shows an ending cash balance $1,293.60 lower than the bank. Two of the five errors explain that difference; the other three don't affect cash at all, which is why a tie-out alone isn't enough.",
+        "items": [
+          {
+            "title": "Missing entry",
+            "detail": "The Square payout of $1,284.60 deposited October 27 is on the bank statement but not in the ledger. Explains $1,284.60 of the difference."
+          },
+          {
+            "title": "Transposed amount",
+            "detail": "Evergy utility on October 20 is $412.80 at the bank but $421.80 in the ledger. Explains the remaining $9.00."
+          },
+          {
+            "title": "Duplicate charge",
+            "detail": "Adobe Creative Cloud charged $59.99 twice on October 13. Dana has one license, so the bank and ledger agree, but one charge is a vendor error to dispute. This doesn't show up in a bank-to-book match."
+          },
+          {
+            "title": "Miscategorized purchase",
+            "detail": "The Restaurant Depot display cooler for $2,385.00 is coded to Supplies. It's over the $1,000 capitalization policy and lasts more than a year, so it belongs in Equipment."
+          },
+          {
+            "title": "Personal expense",
+            "detail": "Hy-Vee for $186.43 on October 22 is coded to Office Supplies. Given Dana's note, it's likely groceries and belongs in Owner's Draw. Confirm with her before changing it."
+          }
+        ],
+        "checkHeading": "Corrected totals to check against",
+        "check": [
+          "Bank: beginning balance $18,240.55, deposits $15,847.95, withdrawals $22,180.75, ending balance $11,907.75",
+          "Ledger as received: ending balance $10,614.15, a difference of $1,293.60",
+          "After adding the missing deposit and correcting the utility amount, the ledger agrees to the bank"
+        ]
+      },
+      "wrapUp": {
+        "heading": "Step 4: Wrap-Up (10 minutes)",
+        "paragraphs": [
+          "The point of this exercise isn't that Claude found the errors. It's the pattern: Claude did the first pass in minutes, and you made it reliable by asking for exceptions instead of fixes, asking for a tie-out, checking the totals yourself, and confirming judgment calls with the client. That is the habit every module builds on: Claude drafts, the CPA signs off.",
+          "Download the handout for the prompts and checklist from this module, then take the quiz for your certificate."
+        ],
+        "handoutLabel": "Open the One-Page Handout",
+        "nextHeading": "Coming Next",
+        "next": "Module 2 picks up with Prairie Bloom in November: a full month-end close on the accrual basis, with a bank reconciliation and proposed adjusting entries.",
+        "nextLabel": "Continue to Module 2",
+        "nextHref": "module-2"
+      },
+      "quiz": {
+        "heading": "Step 5: Quiz and Certificate",
+        "intro": "Answer all eight questions. Score 6 or more to unlock your printable certificate. You can retake it as often as you like.",
+        "passMark": 6,
+        "questions": [
+          {
+            "q": "Why did the prompts ask Claude to flag items rather than fix them?",
+            "options": [
+              "Claude cannot edit files",
+              "So the CPA decides what changes, and every change has a reviewer",
+              "Fixing takes Claude longer",
+              "Flagging uses less of your plan's usage"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "The ledger's ending balance was $1,293.60 lower than the bank's. Which errors explain that difference?",
+            "options": [
+              "The duplicate Adobe charge and the cooler",
+              "The missing Square payout and the transposed utility amount",
+              "The personal grocery purchase and the cooler",
+              "All five errors"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Why didn't the bank-to-ledger match catch the duplicate Adobe charge?",
+            "options": [
+              "Both charges appear in both the bank and the ledger, so they match",
+              "Adobe charges are excluded from bank feeds",
+              "Claude ignores amounts under $100",
+              "The duplicate was on a different date"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "What made the display cooler a miscategorization?",
+            "options": [
+              "It was bought from a restaurant supplier",
+              "It cost more than $1,000 and lasts over a year, so the client's policy says Equipment",
+              "Coolers are always Cost of Goods Sold",
+              "It should have been coded to Utilities"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What is the right next step for the Hy-Vee purchase?",
+            "options": [
+              "Reclassify it to Owner's Draw without asking",
+              "Delete it from the ledger",
+              "Confirm with the client that it was personal, then reclassify",
+              "Leave it in Office Supplies because it's under $200"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Claude's tie-out says the differences are fully explained. What should you do?",
+            "options": [
+              "Accept it; Claude showed its arithmetic",
+              "Check the balances and totals against the bank statement yourself",
+              "Ask Claude if it's sure",
+              "Run the same prompt again"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Why use fictional data for this module?",
+            "options": [
+              "Real data is too large for Claude",
+              "So anyone can practice in any Claude account without exposing client information",
+              "Fictional data gives better results",
+              "Claude refuses real financial data"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Which statement best describes the habit this course builds?",
+            "options": [
+              "Claude does the work and the CPA skims it",
+              "Claude drafts, the CPA signs off",
+              "The CPA drafts and Claude signs off",
+              "Use Claude only when you're short on time"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "certificate": {
+        "title": "Certificate of Completion",
+        "line": "has completed",
+        "course": "Claude for CPAs, Module 1: Claude Drafts, the CPA Signs Off",
+        "detail": "A free, self-paced, hands-on module of about one hour, offered by Make Bold Solutions.",
+        "note": "This certificate records completion of an educational module. It is not CPE credit.",
+        "signers": [
+          "Lesley Hazleton, CPA",
+          "Mark Hazleton"
+        ]
+      },
+      "handout": {
+        "slug": "module-1-handout",
+        "title": "Module 1 Handout: Prompts and Review Checklist",
+        "checklistHeading": "Monthly Review Checklist",
+        "checklist": [
+          "Use fictional or approved data only. Never paste client data into a personal account.",
+          "Give Claude the context: client notes, policies, chart of accounts.",
+          "Ask Claude to flag exceptions, not to fix them.",
+          "Match the ledger to the bank: missing, extra, and different amounts.",
+          "Look for duplicates separately. A bank-to-book match won't find them.",
+          "Check coding against the chart of accounts and the capitalization policy.",
+          "Ask for a tie-out with the arithmetic shown.",
+          "Verify the beginning balance, ending balance, and totals against the bank statement yourself.",
+          "Confirm judgment calls (personal expenses, disputes) with the client before changing anything.",
+          "Review and edit every client email before it goes out. Claude drafts, the CPA signs off."
+        ]
+      },
+      "number": 1
+    },
+    {
+      "number": 2,
+      "slug": "module-2",
+      "title": "Module 2: Close the Month, Keep Control",
+      "summary": "Close Prairie Bloom's November books on the accrual basis with Claude: reconcile the bank, review cutoff, and draft adjusting entries for your approval. Five seeded errors and one trap.",
+      "minutes": 60,
+      "objectives": [
+        "Use Claude to draft a close checklist and a bank reconciliation",
+        "Find cutoff, accrual, and classification issues that a bank match won't show",
+        "Have Claude propose adjusting entries without posting anything",
+        "Verify every entry and the reconciliation yourself before signing off"
+      ],
+      "readiness": {
+        "heading": "Step 1: Readiness Check (5 minutes)",
+        "intro": "This module builds on Module 1. Tick each box that's true for you.",
+        "items": [
+          "I've completed Module 1, or I can ask Claude to compare two files and list the differences",
+          "I can explain the difference between a timing difference and an error on a bank reconciliation",
+          "I know how accrual, prepaid, and deferred revenue entries work"
+        ],
+        "pass": "You're ready. Continue to Step 2.",
+        "fail": "Start with Module 1 if you haven't done it. If the accounting items are unfamiliar, this module isn't the right starting point; it assumes working knowledge of the close.",
+        "failLabel": "Go to Module 1",
+        "failHref": "claude-for-cpas-module-1.html",
+        "failExternal": false
+      },
+      "client": {
+        "heading": "Step 2: Back to Prairie Bloom",
+        "paragraphs": [
+          "It's early December 2026. Dana corrected October after your review, so the ledger and the bank agreed at October 31 at $11,907.75. On your recommendation, Prairie Bloom is closing on the accrual basis starting with November. Dana has sent her November ledger, the bank statement, and the documents she received during the month. Everything is fictional."
+        ],
+        "notesHeading": "What Dana told you",
+        "notes": [
+          "I entered everything from the bank feed and wrote one paper check this month.",
+          "I forwarded every bill and contract I got in November, even if I haven't paid it yet.",
+          "Our capitalization policy is still $1,000. Depreciate equipment straight-line over 5 years, starting the month after purchase.",
+          "Your firm said not to bother accruing anything under $500, and that payroll accruals are handled separately, so leave payroll alone."
+        ],
+        "accountsHeading": "Chart of accounts",
+        "accounts": [
+          "Cash",
+          "Accounts Payable",
+          "Customer Deposits",
+          "Prepaid Insurance",
+          "Equipment",
+          "Accumulated Depreciation",
+          "Sales",
+          "Sales Returns & Chargebacks",
+          "Cost of Goods Sold - Flowers",
+          "Payroll",
+          "Rent",
+          "Utilities",
+          "Insurance",
+          "Telephone",
+          "Software",
+          "Advertising",
+          "Supplies",
+          "Vehicle Expense",
+          "Bank Fees",
+          "Depreciation Expense",
+          "Owner's Draw"
+        ],
+        "files": [
+          {
+            "label": "Bank statement, November 2026 (CSV)",
+            "href": "claude-for-cpas-files/prairie-bloom-bank-statement-nov-2026.csv"
+          },
+          {
+            "label": "Dana's ledger, November 2026 (CSV)",
+            "href": "claude-for-cpas-files/prairie-bloom-ledger-nov-2026.csv"
+          },
+          {
+            "label": "Documents received, November 2026 (CSV)",
+            "href": "claude-for-cpas-files/prairie-bloom-documents-nov-2026.csv"
+          }
+        ]
+      },
+      "steps": {
+        "heading": "Step 3: Hands-On (40 minutes)",
+        "intro": "Create a new Project called Prairie Bloom November Close, or reuse your Module 1 Project and update its instructions with Dana's new notes and the chart of accounts. Upload all three files to one conversation and work through the prompts in order. Claude works in suggest mode throughout: it proposes, you decide.",
+        "items": [
+          {
+            "title": "Draft the close checklist",
+            "text": "Start by having Claude lay out the close so you can see whether it understands the job.",
+            "prompt": "You are helping a CPA close a small business client's November books on the accrual basis for the first time. The client's notes and chart of accounts are in the Project instructions, and three files are attached.\n\nDraft a month-end close checklist for this client, in the order you'd do it. For each step, say which file you'd use. Don't do any of the steps yet."
+          },
+          {
+            "title": "Reconcile the bank",
+            "text": "Ask for a bank reconciliation that separates timing differences from items that need an entry.",
+            "prompt": "Prepare the November bank reconciliation. Start from the bank's ending balance and the ledger's ending balance. List every reconciling item and classify each as either a timing difference (no entry needed) or an item that needs a journal entry, with your reason. Show the adjusted bank balance and adjusted book balance, and confirm whether they agree. Show your arithmetic."
+          },
+          {
+            "title": "Review cutoff, accruals, and classification",
+            "text": "This is where most close errors hide. Point Claude at the documents file.",
+            "prompt": "Now review the documents file against the ledger. For each document, decide whether November's books reflect it correctly on the accrual basis: is the expense or revenue in the right period, the right account, and the right amount? Apply the client's capitalization, depreciation, and $500 accrual threshold notes. List only the items that need an adjustment, with your reason, and say if you're unsure about any."
+          },
+          {
+            "title": "Propose the adjusting entries",
+            "text": "Have Claude draft the entries as a table for your review. Nothing gets posted.",
+            "prompt": "Draft proposed adjusting journal entries for everything you identified, as a table with: entry number, date, account, debit, credit, and a one-line explanation with the supporting document. Use only accounts from the chart of accounts. Confirm that each entry balances and give total debits and credits. These are proposals for my review; do not describe them as final."
+          },
+          {
+            "title": "Check Claude's work yourself",
+            "text": "Now do the CPA's part. Recompute the bank reconciliation from the two files. Check that every proposed entry balances, uses the right accounts, and is supported by a document. Recompute the depreciation. Then compare to the answer key below. Record at least one thing Claude got wrong, missed, over-adjusted, or explained poorly. Pay particular attention to anything Claude proposed an entry for that doesn't need one."
+          },
+          {
+            "title": "Draft the close memo",
+            "text": "Have Claude draft a short note to Dana explaining the adjustments. Edit it before you'd send it.",
+            "prompt": "Draft a short, plain-English note to Dana summarizing the November adjustments and why each was needed, and listing anything she should do differently in December. Don't include the journal entry detail. Keep it under 250 words."
+          }
+        ]
+      },
+      "answerKey": {
+        "heading": "Answer Key",
+        "intro": "Open this only after your own reconciliation and entry review. The bank shows $6,497.89 and the ledger $6,002.89, a $495.00 difference. Only one of the five errors affects cash. There's also one reconciling item that is not an error at all.",
+        "items": [
+          {
+            "title": "Unrecorded chargeback",
+            "detail": "Square took back $145.00 on November 24 for a customer dispute. It's on the bank statement but not in the ledger. Entry: debit Sales Returns & Chargebacks $145.00, credit Cash $145.00."
+          },
+          {
+            "title": "Missing accrual (cutoff)",
+            "detail": "Kansas Wholesale Florist invoice 88417 for $1,186.00 was for goods received November 28 and wasn't paid until December 3. It belongs in November. Entry: debit Cost of Goods Sold - Flowers $1,186.00, credit Accounts Payable $1,186.00."
+          },
+          {
+            "title": "Prepaid expensed",
+            "detail": "The $3,432.00 State Farm payment on November 15 is an annual policy covering December 1, 2026 to November 30, 2027, but it was coded to Insurance. None of it belongs in November. Entry: debit Prepaid Insurance $3,432.00, credit Insurance $3,432.00. Starting in December, expense $286.00 a month."
+          },
+          {
+            "title": "Deposit recorded as revenue",
+            "detail": "The $2,000.00 Larsen deposit on November 18 is for a wedding on May 15, 2027. It hasn't been earned. Entry: debit Sales $2,000.00, credit Customer Deposits $2,000.00."
+          },
+          {
+            "title": "Missing depreciation",
+            "detail": "The $2,385.00 display cooler was placed in service in October, so depreciation starts in November: $2,385.00 over 60 months is $39.75. Entry: debit Depreciation Expense $39.75, credit Accumulated Depreciation $39.75."
+          }
+        ],
+        "trapHeading": "The trap: not an error",
+        "trap": "Check 1052 for $640.00 to Sunflower Valley Growers is in the ledger on November 29 but hasn't cleared the bank. That's an outstanding check, a timing difference. The goods arrived November 27 and the expense is already recorded correctly, so no entry is needed. If Claude proposed reversing or accruing it, that's your catch.",
+        "checkHeading": "Corrected figures to check against",
+        "check": [
+          "Bank: beginning $11,907.75, deposits $15,235.15, withdrawals $20,645.01, ending $6,497.89",
+          "Adjusted bank: $6,497.89 less outstanding check 1052 of $640.00 = $5,857.89",
+          "Adjusted book: $6,002.89 less the $145.00 chargeback = $5,857.89",
+          "Five proposed entries, total debits and credits $6,802.75 each",
+          "The Evergy bill covers mid-October to mid-November and was expensed when paid; the cross-period portions are under the $500 threshold, so no entry. Payroll is out of scope."
+        ]
+      },
+      "wrapUp": {
+        "heading": "Step 4: Wrap-Up (10 minutes)",
+        "paragraphs": [
+          "Notice what the bank reconciliation could and couldn't tell you. It found the chargeback and correctly separated the outstanding check, but four of the five errors never touched cash. They only showed up because you gave Claude the documents and the client's policies and asked it to test cutoff and classification. That's the lesson for the close: Claude can do the first pass on every document in minutes, but only against the rules you give it, and you still verify every entry before it's posted.",
+          "Open the handout for the close checklist and prompts, then take the quiz for your certificate."
+        ],
+        "handoutLabel": "Open the One-Page Handout",
+        "nextHeading": "Coming Next",
+        "next": "Module 3 turns from the work to the safeguards: how you protect client information when you use Claude, and the one-page AI policy your firm needs.",
+        "nextLabel": "Continue to Module 3",
+        "nextHref": "module-3"
+      },
+      "quiz": {
+        "heading": "Step 5: Quiz and Certificate",
+        "intro": "Answer all eight questions. Score 6 or more to unlock your printable certificate.",
+        "passMark": 6,
+        "questions": [
+          {
+            "q": "Why does this module keep Claude in suggest mode?",
+            "options": [
+              "Claude can't produce journal entries",
+              "So every entry is reviewed and approved by the CPA before it's posted",
+              "Posting entries costs more usage",
+              "Suggest mode is more accurate"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Check 1052 for $640 is in the ledger but not on the bank statement. What should you do?",
+            "options": [
+              "Reverse the check in the ledger",
+              "Accrue it to Accounts Payable",
+              "List it as an outstanding check on the reconciliation; no entry",
+              "Ask Claude to delete it"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "How many of the five errors changed the cash balance?",
+            "options": [
+              "None",
+              "One",
+              "Three",
+              "All five"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Why does the florist invoice belong in November even though it was paid in December?",
+            "options": [
+              "The invoice was emailed in November",
+              "The goods were received in November, and the books are on the accrual basis",
+              "Florist costs are always expensed when ordered",
+              "It was over $1,000"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "How much of the $3,432 State Farm payment should be expensed in November?",
+            "options": [
+              "$3,432.00",
+              "$286.00",
+              "$143.00",
+              "None"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Why is the Larsen deposit not November revenue?",
+            "options": [
+              "It was paid by check",
+              "The wedding is in May 2027, so the revenue hasn't been earned",
+              "Deposits under $5,000 are ignored",
+              "It should be Sales Returns"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What is November's depreciation on the $2,385 cooler under Dana's policy?",
+            "options": [
+              "$0.00",
+              "$39.75",
+              "$79.50",
+              "$477.00"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Claude's proposed entries all balance. What's still left for you to check?",
+            "options": [
+              "Nothing; balanced entries are correct",
+              "Whether each uses the right accounts, amount, and period, and is supported by a document",
+              "Only the totals",
+              "Whether Claude used a table"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "certificate": {
+        "title": "Certificate of Completion",
+        "line": "has completed",
+        "course": "Claude for CPAs, Module 2: Close the Month, Keep Control",
+        "detail": "A free, self-paced, hands-on module of about one hour, offered by Make Bold Solutions.",
+        "note": "This certificate records completion of an educational module. It is not CPE credit.",
+        "signers": [
+          "Lesley Hazleton, CPA",
+          "Mark Hazleton"
+        ]
+      },
+      "handout": {
+        "slug": "module-2-handout",
+        "title": "Module 2 Handout: Month-End Close Prompts and Checklist",
+        "checklistHeading": "Month-End Close Checklist",
+        "checklist": [
+          "Use fictional or approved data only, in a firm-approved Claude plan.",
+          "Give Claude the client's policies: basis of accounting, capitalization, depreciation, and accrual threshold.",
+          "Start with a close checklist, and correct it before Claude does any work.",
+          "Reconcile the bank. Separate timing differences from items that need an entry.",
+          "Don't stop at the bank rec. Review every bill, contract, and invoice for cutoff and classification.",
+          "Check for prepaid expenses, unearned deposits, unrecorded payables, and depreciation.",
+          "Keep Claude in suggest mode: proposed entries only, never posted by Claude.",
+          "Check each entry for account, amount, period, and supporting document, not just that it balances.",
+          "Recompute the reconciliation and any calculations yourself.",
+          "Review the client memo before it goes out. Claude drafts, the CPA signs off."
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "slug": "module-3",
+      "title": "Module 3: Protect Your Clients",
+      "summary": "Now that you're comfortable using Claude, protect the people whose information you handle: lock down your settings, classify and redact client data, find the gaps in a draft firm AI policy, and write your own.",
+      "minutes": 60,
+      "objectives": [
+        "Check the Claude settings that control how your data is used",
+        "Sort client information into what can, can't, and must never go into Claude",
+        "Redact a client document with Claude and catch what it misses",
+        "Review a firm AI policy against the rules and draft your own"
+      ],
+      "readiness": {
+        "heading": "Step 1: Readiness Check (5 minutes)",
+        "intro": "This module is about safeguards, so it assumes you've used Claude for real work. Tick each box that's true for you.",
+        "items": [
+          "I've completed Module 1, or I regularly use Claude with uploaded files",
+          "I know which Claude plan I use (Free, Pro, Max, Team, or Enterprise)",
+          "I can find the Settings page in my Claude account"
+        ],
+        "pass": "You're ready. Continue to Step 2.",
+        "fail": "Start with Module 1. It takes about an hour and covers the basics this module builds on.",
+        "failLabel": "Go to Module 1",
+        "failHref": "claude-for-cpas-module-1.html",
+        "failExternal": false
+      },
+      "rules": {
+        "heading": "Step 2: What You're Protecting, and Why (10 minutes)",
+        "paragraphs": [
+          "As of December 2026, the AICPA hasn't adopted an AI-specific ethics rule, and we're not aware of a state board that has. The rules you already follow apply to Claude the same way they apply to any outside service you send client information to. Here's what matters, as of December 2026."
+        ],
+        "items": [
+          {
+            "title": "Confidentiality (AICPA Code)",
+            "detail": "The confidential client information rule applies to anything you type or upload. When client information goes to an outside provider like Anthropic, the Code's guidance on third-party service providers generally calls for either a contract that protects confidentiality or the client's consent. Check your own state board's rules as well."
+          },
+          {
+            "title": "Which Claude plan you use",
+            "detail": "Anthropic's consumer plans (Free, Pro, Max) are governed by its Consumer Terms. Chats are used to train models only if you allow it, and are kept up to 5 years if you allow it or 30 days if you don't. Its business plans (Team, Enterprise) and the API are governed by its Commercial Terms, which say Anthropic may not train models on customer content, and include a Data Processing Addendum. That contract is why client work belongs in a firm-administered business plan, not a personal account."
+          },
+          {
+            "title": "Feedback is separate",
+            "detail": "On any plan, rating a response with thumbs up or down sends the whole conversation to Anthropic, where it may be kept for up to 5 years. Don't rate conversations that contain client information."
+          },
+          {
+            "title": "Health information",
+            "detail": "Anthropic may sign a HIPAA business associate agreement for Enterprise and certain API use. It does not cover Free, Pro, Max, or Team. If your firm uses Team, decide how you'll handle clients' medical records and similar documents."
+          },
+          {
+            "title": "Tax return information (Section 7216)",
+            "detail": "Section 7216 restricts disclosure and use of tax return information without the taxpayer's consent. As of this writing, the IRS hasn't said whether sending return information to an AI tool is a disclosure that requires consent. Until it does, the conservative approach is a separate signed consent that meets Rev. Proc. 2013-14, offered with a no-AI option, or removing return information before using the tool. General engagement-letter language is not a substitute. Work out your approach with counsel."
+          },
+          {
+            "title": "Circular 230",
+            "detail": "In June 2026 the IRS Office of Professional Responsibility issued AI guidance for tax practitioners. As reported, it says practitioners stay fully responsible for AI-assisted work, must check facts, citations, and calculations, should use secure firm-approved tools, must supervise staff use, and should take care with fees for work AI performed."
+          },
+          {
+            "title": "Your security plan",
+            "detail": "Tax preparers are subject to the FTC Safeguards Rule and need a written information security plan. An AI provider that receives client information is a service provider under that rule, so the plan should name it, record the contract that protects the data, and say when you'll reassess it."
+          }
+        ],
+        "sourcesHeading": "Where to check for yourself",
+        "sources": [
+          {
+            "label": "Anthropic: Is my data used for model training?",
+            "href": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"
+          },
+          {
+            "label": "Anthropic: How long do you store my organization's data?",
+            "href": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+          },
+          {
+            "label": "Anthropic Commercial Terms",
+            "href": "https://www.anthropic.com/legal/commercial-terms"
+          },
+          {
+            "label": "Anthropic Trust Center (certifications, BAA)",
+            "href": "https://trust.anthropic.com/"
+          },
+          {
+            "label": "Journal of Accountancy: Accounting ethics in the age of AI (Aug 2026)",
+            "href": "https://www.journalofaccountancy.com/issues/2026/aug/accounting-ethics-in-the-age-of-ai.html"
+          }
+        ]
+      },
+      "client": {
+        "heading": "Step 3: Meet the Firm",
+        "paragraphs": [
+          "Birch & Reed CPAs is a fictional four-person firm doing tax, bookkeeping, and advisory work. It just bought a Claude Team plan. Sam, a staff accountant, drafted the firm's first AI policy, and the partners asked you to review it. You'll also help the firm sort its data and practice redacting a client email. Everything here is made up."
+        ],
+        "notesHeading": "What the partners told you",
+        "notes": [
+          "We have a Claude Team workspace that the managing partner administers. Nobody should be using anything else for client work.",
+          "About half our clients are individual tax clients. We haven't collected any AI consent forms yet.",
+          "We have a written information security plan, but it was written before we used any AI.",
+          "We want a policy that fits on one page and that people will actually follow."
+        ],
+        "accountsHeading": "Your three tiers for client data",
+        "accounts": [
+          "Green: fine in any approved tool (public, fictional, the firm's own blank templates)",
+          "Yellow: only in the firm's Team workspace, minimum necessary, identifiers removed where practical",
+          "Red: never enter, or only after a specific condition is met (such as signed consent)"
+        ],
+        "files": [
+          {
+            "label": "Sam's draft AI policy (TXT)",
+            "href": "claude-for-cpas-files/birch-reed-draft-ai-policy.txt"
+          },
+          {
+            "label": "Data inventory, 12 items (CSV)",
+            "href": "claude-for-cpas-files/birch-reed-data-inventory.csv"
+          },
+          {
+            "label": "Client email for redaction (TXT)",
+            "href": "claude-for-cpas-files/client-email-for-redaction.txt"
+          }
+        ],
+        "accountsAsList": true
+      },
+      "steps": {
+        "heading": "Step 4: Hands-On (35 minutes)",
+        "intro": "Work in your own Claude account; all three files are fictional. Do Step 1 below in Settings, then upload the files to one conversation for the rest.",
+        "items": [
+          {
+            "title": "Lock down your own settings",
+            "text": "Open Settings, then Privacy, in your Claude account. Note which plan you're on and whether the setting that allows your chats to be used to improve Claude is on or off. If you're on a personal plan, turn it off unless you've deliberately decided otherwise, and remember that this doesn't make a personal account appropriate for client data. Look for incognito chat and know when you'd use it. Then make a personal rule: no thumbs up or down on any conversation with client information in it."
+          },
+          {
+            "title": "Classify the data inventory",
+            "text": "Have Claude suggest a tier for each item, then make your own call. Disagreeing with Claude here is the point.",
+            "prompt": "I'm helping a small CPA firm that uses a Claude Team plan decide what client information can go into AI tools. Use these tiers:\n- Green: fine in any approved tool (public, fictional, firm's blank templates)\n- Yellow: only in the firm's Team workspace, minimum necessary, identifiers removed where practical\n- Red: never enter, or only after a specific condition is met\n\nFor each item in the attached inventory, give a tier, a one-line reason, and for Yellow or Red items, what would have to change for it to be usable. The firm has no client AI consent forms on file yet and no HIPAA business associate agreement."
+          },
+          {
+            "title": "Redact the client email",
+            "text": "Ask Claude to remove identifiers from the email, then check its work line by line against the original.",
+            "prompt": "Redact every piece of personally identifying or account information in the attached client email. Replace each with a bracketed label like [SSN 1], [ADDRESS], or [ACCOUNT NUMBER]. Keep everything else, including the facts the preparer needs. After the redacted email, list each item you removed and its label."
+          },
+          {
+            "title": "Review the draft policy",
+            "text": "Have Claude review Sam's draft against the rules in Step 2. Ask for gaps, not a rewrite.",
+            "prompt": "Review the attached draft AI policy for a small CPA firm that uses a Claude Team plan. Check it against: AICPA confidentiality and third-party service provider guidance; Anthropic's Consumer vs. Commercial Terms; Section 7216 consent for tax return information; human review of AI output; the FTC Safeguards Rule and the firm's written information security plan; and the IRS's 2026 Circular 230 guidance on AI, including fees. List each problem or missing element with the section number, why it matters, and a one-sentence fix. Also say which sections are fine as written. Don't rewrite the policy."
+          },
+          {
+            "title": "Check Claude's work yourself",
+            "text": "Compare Claude's classification, redaction, and policy review to the answer key below. For the redaction, re-read the original email and confirm every identifier is gone. Record at least one thing Claude missed, overstated, or got wrong. A single missed identifier in a redaction is a real catch."
+          },
+          {
+            "title": "Draft your firm's policy and client language",
+            "text": "Now write your own. Ask Claude for a one-page policy and an outline of a client consent, then edit them for your firm. Mark both for review by counsel before use.",
+            "prompt": "Using the gaps you found, draft a one-page AI use policy for a small CPA firm with a Claude Team plan. Include: approved tools and accounts, the Green/Yellow/Red data tiers, tax return information and client consent, required human review, recordkeeping, the vendor in the security plan, fees, training, and a policy owner with an annual review date. Then outline, in bullet points only, what a separate client consent for using AI on tax return information should cover. Mark both DRAFT FOR COUNSEL REVIEW."
+          }
+        ]
+      },
+      "answerKey": {
+        "heading": "Answer Key",
+        "intro": "Open this after your own review. Reasonable firms can classify some items differently; what matters is that each choice has a reason your partners agree with.",
+        "items": [
+          {
+            "title": "Gap 1, section 2.2: personal accounts for client work",
+            "detail": "Turning off the training setting doesn't change which terms govern a personal Pro account. It's still under the Consumer Terms, held by the individual, with no firm contract protecting confidentiality. Fix: client work only in the firm's Team workspace."
+          },
+          {
+            "title": "Gap 2, section 3.2: engagement letter treated as Section 7216 consent",
+            "detail": "A general statement that the firm may use technology tools isn't a consent that meets Rev. Proc. 2013-14. Fix: until the IRS says otherwise, get a separate signed consent before putting return information into Claude, offer a no-AI option, or remove return information first. Draft it with counsel."
+          },
+          {
+            "title": "Gap 3, section 4.2: review only for tax returns",
+            "detail": "Everything that leaves the firm needs human review: emails, memos, workpapers, and financial statements, not just returns. \"Looks right\" isn't a review standard. Fix: a named reviewer signs off on all AI-assisted work before it reaches a client, a regulator, or the IRS."
+          },
+          {
+            "title": "Gap 4, section 5.1: billing hours the work didn't take",
+            "detail": "Billing hand-work hours for work AI did conflicts with the IRS's 2026 caution about fees for work AI performed, and with basic fairness to clients. Fix: bill on value or actual time, never on time the tool saved."
+          },
+          {
+            "title": "Gap 5, missing: the vendor in the security plan",
+            "detail": "The policy never mentions the firm's written information security plan. Under the FTC Safeguards Rule, Anthropic is now a service provider. Fix: add Anthropic to the plan, keep the Commercial Terms and Data Processing Addendum on file, and reassess yearly."
+          }
+        ],
+        "trapHeading": "The trap: fine as written",
+        "trap": "Section 2.3 lets staff use any tool with fictional data, public information, and blank templates. That's reasonable: none of it is confidential client information. Section 3.3 (no health information in AI tools) is also a sound choice for a firm on a Team plan, which isn't covered by a HIPAA business associate agreement. If Claude flagged either as a problem, ask yourself whether it's really a confidentiality issue.",
+        "checkHeading": "Data inventory and redaction",
+        "check": [
+          "Green: 1 (IRS publication), 2 (blank template), 11 (newsletter draft).",
+          "Yellow: 3 (P&L), 7 (payroll register; consider removing names), 10 (trial balance without the name is still client data), and 4 only after the account number is masked.",
+          "Red: 5 and 12 (tax return information with no consent on file), 6 (SSNs are never needed), 8 (passwords, never), 9 (health information, under this firm's policy).",
+          "The email has 13 identifiers to remove: the names Jordan Whitfield, Casey, and Avery; the home address; both SSNs (one written with spaces, which is easy to miss); Casey's date of birth; the daycare's EIN; the bank routing and account numbers; the rental property address; the phone number; and the email address. The sale price and dates are facts the preparer needs and can stay."
+        ]
+      },
+      "wrapUp": {
+        "heading": "Step 5: Wrap-Up (5 minutes)",
+        "paragraphs": [
+          "Protecting clients comes down to a few decisions made once and followed every time: which account client work happens in, which information goes in at all, who reviews what comes out, and what you've told clients. Claude helped you draft the policy and the redaction quickly. You decided what was right, and you checked every line. That's the same habit as the first two modules: Claude drafts, the CPA signs off.",
+          "Open the handout for the policy checklist and prompts, then take the quiz for your certificate. Before you use your draft policy or consent outline, take them to your partners and your counsel."
+        ],
+        "handoutLabel": "Open the One-Page Handout",
+        "nextHeading": "Coming Next",
+        "next": "Module 4 is in development. Back on the course home, the reference lessons cover prompting, documents, Projects, and everyday workflows."
+      },
+      "quiz": {
+        "heading": "Step 6: Quiz and Certificate",
+        "intro": "Answer all eight questions. Score 6 or more to unlock your printable certificate.",
+        "passMark": 6,
+        "questions": [
+          {
+            "q": "A staff member turns off model training on their personal Pro account. Can they now use it for client work?",
+            "options": [
+              "Yes, training off makes it safe",
+              "Yes, if they delete chats afterward",
+              "No, it's still under the Consumer Terms and isn't a firm-controlled contract",
+              "Only for tax work"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Under Anthropic's Commercial Terms, which apply to Team and Enterprise, can Anthropic train models on customer content?",
+            "options": [
+              "Yes, by default",
+              "Only if the firm opts out",
+              "No",
+              "Only on uploaded files"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "What happens when you give a thumbs up or down on a conversation?",
+            "options": [
+              "Nothing is sent to Anthropic",
+              "The whole conversation may be kept by Anthropic for up to 5 years",
+              "Only the rating is stored",
+              "The conversation is deleted"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Does a standard engagement letter saying you may use technology tools satisfy Section 7216 consent for AI use?",
+            "options": [
+              "Yes",
+              "Yes, if the client signs it",
+              "No; the conservative approach is a separate signed consent meeting Rev. Proc. 2013-14",
+              "Section 7216 doesn't apply to AI"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Which data item should never go into Claude at all?",
+            "options": [
+              "An IRS publication",
+              "A client's QuickBooks password",
+              "A P&L in the firm's Team workspace",
+              "The firm's newsletter draft"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Claude redacted the client email and listed 11 items. What should you do?",
+            "options": [
+              "Accept it; Claude listed what it removed",
+              "Re-read the original and confirm every identifier is gone yourself",
+              "Ask Claude to try again and accept the second result",
+              "Only check the SSNs"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Under the FTC Safeguards Rule, what should the firm's written information security plan say about Anthropic?",
+            "options": [
+              "Nothing; AI tools are exempt",
+              "Name it as a service provider, record the contract protecting the data, and reassess it periodically",
+              "Only list the plan's price",
+              "List each staff member's chats"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "How should a firm bill for work Claude helped with?",
+            "options": [
+              "At the hours it would have taken by hand",
+              "On value or actual time, never on time the tool saved",
+              "Always at half rate",
+              "AI work can't be billed"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "certificate": {
+        "title": "Certificate of Completion",
+        "line": "has completed",
+        "course": "Claude for CPAs, Module 3: Protect Your Clients",
+        "detail": "A free, self-paced, hands-on module of about one hour, offered by Make Bold Solutions.",
+        "note": "This certificate records completion of an educational module. It is not CPE credit, and the module is not legal or ethics advice.",
+        "signers": [
+          "Lesley Hazleton, CPA",
+          "Mark Hazleton"
+        ]
+      },
+      "handout": {
+        "slug": "module-3-handout",
+        "title": "Module 3 Handout: Client Protection Checklist and Prompts",
+        "checklistHeading": "Firm AI Policy Checklist",
+        "checklist": [
+          "Client work only in a firm-administered business plan (Team or Enterprise). Never in personal accounts.",
+          "Check Privacy settings on every account. No thumbs up or down on conversations with client information.",
+          "Sort data into Green, Yellow, and Red tiers, and write the tiers into the policy.",
+          "Never enter SSNs, account numbers, or credentials. Mask or remove them first.",
+          "Tax return information: a separate signed consent meeting Rev. Proc. 2013-14, a no-AI option, or remove it first. Draft with counsel.",
+          "Decide how to handle health information on your plan.",
+          "Human review of every AI-assisted output before it reaches a client, a regulator, or the IRS.",
+          "Keep a simple record of which tools were used on which engagement and who reviewed.",
+          "Add Anthropic to your written information security plan, keep the terms and DPA on file, reassess yearly.",
+          "Bill on value or actual time, never on time AI saved. Name a policy owner and review annually."
+        ]
+      }
+    }
+  ]
+}

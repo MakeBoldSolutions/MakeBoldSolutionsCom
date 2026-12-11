@@ -1,10 +1,11 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import QRCode from 'qrcode';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const content = JSON.parse(readFileSync(join(__dirname, 'content.json'), 'utf-8'));
+const course = JSON.parse(readFileSync(join(__dirname, 'claude-for-cpas.json'), 'utf-8'));
 const docsDir = join(__dirname, 'docs');
 
 // Ensure docs directory exists
@@ -54,6 +55,14 @@ copyFileSync(join(staticDir, '.nojekyll'), join(docsDir, '.nojekyll'));
 const wellKnownDir = join(docsDir, '.well-known');
 mkdirSync(wellKnownDir, { recursive: true });
 copyFileSync(join(staticDir, '.well-known', 'security.txt'), join(wellKnownDir, 'security.txt'));
+
+// Copy Claude for CPAs course data files
+const courseFilesSrc = join(staticDir, 'claude-for-cpas-files');
+const courseFilesDist = join(docsDir, 'claude-for-cpas-files');
+mkdirSync(courseFilesDist, { recursive: true });
+for (const file of readdirSync(courseFilesSrc)) {
+  copyFileSync(join(courseFilesSrc, file), join(courseFilesDist, file));
+}
 
 // Copy digital business card contact assets
 const contactsSrcDir = join(assetsDir, 'contacts');
@@ -1672,6 +1681,479 @@ ${page.video ? `
   </section>` + footer() + closePage();
 }
 
+// ─── Claude for CPAs course ──────────────────────────────────────────────────
+// Unlisted: not in nav, footer, or sitemap, and every page is noindex, nofollow.
+
+const coursePageFile = () => `${course.slug}.html`;
+const lessonFile = (lesson) => `${course.slug}-${lesson.slug}.html`;
+
+function courseHeader(kicker, heading, subtitle, meta = '') {
+  return `
+  <div class="section-dark header-accent page-header">
+    <div class="container" style="position:relative;z-index:1">
+      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block">${kicker}</span>
+      <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">${escapeHtml(heading)}</h1>
+      <p class="text-xl text-white-80 max-w-2xl">${escapeHtml(subtitle)}</p>${meta}
+    </div>
+  </div>`;
+}
+
+function buildCourseHome() {
+  const c = course;
+
+  const facts = c.intro.facts.map(f => `
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">${escapeHtml(f.value)}</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">${escapeHtml(f.label)}</div>
+          </div>`).join('');
+
+  const lessons = c.lessons.map((l, i) => `
+          <a href="${lessonFile(l)}" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">${i + 1}</div>
+            <div style="flex-grow:1">
+              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">${escapeHtml(l.title)}</h3>
+              <p class="text-muted" style="margin-bottom:0.5rem">${escapeHtml(l.summary)}</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary">${l.minutes} min read &rarr;</span>
+            </div>
+          </a>`).join('');
+
+  const people = c.instructors.people.map(p => `
+          <div class="card" style="display:flex;gap:1.25rem;align-items:flex-start">
+            <div style="flex-shrink:0;width:3.5rem;height:3.5rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">${escapeHtml(p.initials)}</div>
+            <div>
+              <h3 class="text-xl font-heading font-bold">${escapeHtml(p.name)}</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-primary" style="margin:0.35rem 0 0.75rem">${escapeHtml(p.role)}</p>
+              <p class="text-sm text-muted">${escapeHtml(p.bio)}</p>
+            </div>
+          </div>`).join('');
+
+  return htmlHead(c.seoTitle, c.seoDescription, coursePageFile(), { robots: 'noindex, nofollow' })
+    + navigation('')
+    + courseHeader(escapeHtml(c.header.kicker), c.header.heading, c.header.subtitle, `
+      <div style="margin-top:2rem">
+        <a href="${moduleFile(c.modules[0])}" class="btn-primary btn-large">Start Module 1</a>
+      </div>`) + `
+
+  <div class="container section">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-heading font-bold mb-6">${escapeHtml(c.intro.heading)}</h2>
+      ${c.intro.paragraphs.map(p => `<p class="text-muted text-lg leading-relaxed mb-6">${escapeHtml(p)}</p>`).join('')}
+      <div class="grid grid-4" style="gap:1rem;margin-top:2rem">${facts}
+      </div>
+      <p class="text-xs text-muted" style="margin-top:1rem">Content last verified ${escapeHtml(c.verifiedOn)}.</p>
+    </div>
+  </div>
+
+  <section class="section-muted section">
+    <div class="container">
+      <h2 class="text-3xl font-heading font-bold mb-4 text-center">Modules</h2>
+      <p class="text-muted text-center max-w-2xl mx-auto mb-8">Start here. Each module is hands-on, about an hour, and ends with a quiz and a printable certificate.</p>
+      <div class="max-w-4xl mx-auto" style="margin-bottom:4rem">
+        ${c.modules.map(m => `
+        <a href="${moduleFile(m)}" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary);margin-bottom:1rem">
+          <div style="flex-shrink:0;width:3.25rem;height:3.25rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1.25rem">M${m.number}</div>
+          <div style="flex-grow:1">
+            <h3 class="text-2xl font-heading font-bold" style="margin-bottom:0.35rem">${escapeHtml(moduleShortTitle(m))}</h3>
+            <p class="text-muted" style="margin-bottom:0.5rem">${escapeHtml(m.summary)}</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">About ${m.minutes} minutes &middot; Hands-on &middot; Certificate &rarr;</span>
+          </div>
+        </a>`).join('')}
+        <p class="text-sm text-muted text-center" style="margin-top:1rem">Module ${c.modules.length + 1} is in development.</p>
+      </div>
+      <h2 class="text-3xl font-heading font-bold mb-4 text-center">Reference Lessons</h2>
+      <p class="text-muted text-center max-w-2xl mx-auto mb-8">Optional reading that goes deeper on the basics. Read them in any order.</p>
+      <div class="max-w-4xl mx-auto" style="display:grid;gap:1rem">${lessons}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-white section">
+    <div class="container">
+      <h2 class="text-3xl font-heading font-bold mb-12 text-center">${escapeHtml(c.instructors.heading)}</h2>
+      <div class="grid grid-2 max-w-5xl mx-auto" style="gap:1.5rem">${people}
+      </div>
+    </div>
+  </section>
+` + courseFooter() + footer() + closePage();
+}
+
+function courseFooter() {
+  const q = course.questions;
+  return `
+  <section class="section-muted section">
+    <div class="container text-center">
+      <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(q.heading)}</h2>
+      <p class="text-muted max-w-2xl mx-auto mb-8">${escapeHtml(q.description)}</p>
+      <a href="${escapeAttr(q.href)}" class="btn-outline btn-large">${escapeHtml(q.label)}</a>
+      <p class="text-xs text-muted max-w-3xl mx-auto" style="margin-top:2.5rem">${escapeHtml(course.disclaimer)}</p>
+    </div>
+  </section>`;
+}
+
+const promptBlock = (text) => `
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">${escapeHtml(text)}</pre>
+        </div>`;
+
+function buildLesson(lesson, index) {
+  const total = course.lessons.length;
+  const prev = course.lessons[index - 1];
+  const next = course.lessons[index + 1];
+
+  const objectives = lesson.objectives.map(o => `
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem">${icon('check-circle', 18)}</span>
+              <span>${escapeHtml(o)}</span>
+            </li>`).join('');
+
+  const sections = lesson.sections.map(s => `
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">${escapeHtml(s.heading)}</h2>
+        ${s.paragraphs.map(p => `<p class="text-lg leading-relaxed mb-6">${escapeHtml(p)}</p>`).join('')}
+        ${s.list ? `<ul style="margin:0 0 1.5rem 1.25rem">${s.list.map(li => `<li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">${escapeHtml(li)}</li>`).join('')}</ul>` : ''}
+        ${s.prompt ? promptBlock(s.prompt) : ''}`).join('');
+
+  const tryIt = `
+        <div class="section-white" style="margin-top:3rem;padding:2rem;box-shadow:0 10px 25px rgba(0,0,0,0.08);border-top:4px solid var(--primary)">
+          <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(lesson.tryIt.heading)}</h2>
+          <p class="text-muted mb-4">${escapeHtml(lesson.tryIt.intro)}</p>
+          <ol style="margin-left:1.25rem">${lesson.tryIt.steps.map(st => `<li class="leading-relaxed" style="margin-bottom:0.6rem">${escapeHtml(st)}</li>`).join('')}</ol>
+        </div>`;
+
+  const check = `
+        <h2 class="text-2xl font-heading font-bold" style="margin:3rem 0 1rem">Check Your Understanding</h2>
+        <p class="text-muted mb-6">Answer each question yourself, then open it to compare.</p>
+        ${lesson.check.map((c, i) => `
+        <details class="card" style="margin-bottom:0.75rem">
+          <summary style="cursor:pointer;font-weight:700">${i + 1}. ${escapeHtml(c.q)}</summary>
+          <p class="text-muted" style="margin-top:0.75rem">${escapeHtml(c.a)}</p>
+        </details>`).join('')}`;
+
+  const pager = `
+        <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
+          ${prev ? `<a href="${lessonFile(prev)}" class="btn-outline">&larr; Lesson ${index}: ${escapeHtml(prev.title)}</a>` : `<a href="${coursePageFile()}" class="btn-outline">&larr; Course home</a>`}
+          ${next ? `<a href="${lessonFile(next)}" class="btn-primary">Lesson ${index + 2}: ${escapeHtml(next.title)} &rarr;</a>` : `<a href="${coursePageFile()}" class="btn-primary">Finish: back to course home &rarr;</a>`}
+        </nav>`;
+
+  return htmlHead(
+    `Lesson ${index + 1}: ${lesson.title} | Claude for CPAs`,
+    lesson.summary,
+    lessonFile(lesson),
+    { robots: 'noindex, nofollow' }
+  ) + navigation('')
+    + courseHeader(
+      `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Lesson ${index + 1} of ${total}`,
+      lesson.title,
+      lesson.summary,
+      `
+      <p class="text-sm text-white-70" style="margin-top:1rem">${lesson.minutes} min read &middot; Last verified ${escapeHtml(course.verifiedOn)}</p>`
+    ) + `
+
+  <div class="container section">
+    <article class="max-w-3xl mx-auto">
+      <div class="section-muted" style="padding:1.5rem 2rem;margin-bottom:1rem">
+        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll learn to</h2>
+        <ul style="list-style:none">${objectives}
+        </ul>
+      </div>
+${sections}
+${tryIt}
+${check}
+${pager}
+    </article>
+  </div>
+` + courseFooter() + footer() + closePage();
+}
+
+// ─── Claude for CPAs: hands-on modules (quiz, certificate) ──────────────────
+
+const moduleFile = (m) => `${course.slug}-${m.slug}.html`;
+const handoutFile = (m) => `${course.slug}-${m.handout.slug}.html`;
+const moduleShortTitle = (m) => m.title.replace(/^Module \d+: /, '');
+
+const moduleCss = `
+  <style>
+    .m1-step { margin-top:3rem }
+    .m1-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .m1-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .m1-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .m1-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .m1-q { margin-bottom:1.5rem }
+    .m1-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .m1-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .m1-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .m1-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .m1-cert.show { display:block }
+    .m1-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    @media print {
+      body.print-cert > *:not(.m1-print-root) { display:none !important }
+      body.print-cert .m1-print-root > *:not(.m1-cert) { display:none !important }
+      body.print-cert .m1-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>`;
+
+function buildModule(m) {
+  const r = m.readiness;
+
+  const readiness = `
+      <section class="m1-step m1-box" id="readiness">
+        <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(r.heading)}</h2>
+        <p class="text-muted mb-4">${escapeHtml(r.intro)}</p>
+        ${r.items.map((it, i) => `
+        <label class="m1-check"><input type="checkbox" data-ready="${i}"><span>${escapeHtml(it)}</span></label>`).join('')}
+        <div class="m1-result" id="ready-pass" hidden>${escapeHtml(r.pass)}</div>
+        <div class="m1-result" id="ready-fail">
+          <p style="margin-bottom:0.75rem">${escapeHtml(r.fail)}</p>
+          ${r.failExternal === false
+            ? `<a href="${escapeAttr(r.failHref)}" class="btn-outline text-sm">${escapeHtml(r.failLabel)}</a>`
+            : `<a href="${escapeAttr(r.failHref)}" target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">${escapeHtml(r.failLabel)} &#8599;</a>`}
+        </div>
+      </section>`;
+
+  const c = m.client;
+  const client = `
+      <section class="m1-step">
+        <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(c.heading)}</h2>
+        ${c.paragraphs.map(p => `<p class="text-lg leading-relaxed mb-6">${escapeHtml(p)}</p>`).join('')}
+        <div class="grid grid-2" style="gap:1.5rem">
+          <div class="card">
+            <h3 class="font-bold mb-3">${escapeHtml(c.notesHeading)}</h3>
+            <ul style="margin-left:1.1rem">${c.notes.map(n => `<li class="text-sm" style="margin-bottom:0.5rem">${escapeHtml(n)}</li>`).join('')}</ul>
+          </div>
+          <div class="card">
+            <h3 class="font-bold mb-3">${escapeHtml(c.accountsHeading)}</h3>
+            ${c.accountsAsList
+              ? `<ul style="margin-left:1.1rem">${c.accounts.map(a => `<li class="text-sm" style="margin-bottom:0.5rem">${escapeHtml(a)}</li>`).join('')}</ul>`
+              : `<p class="text-sm text-muted">${c.accounts.map(escapeHtml).join(' &middot; ')}</p>`}
+          </div>
+        </div>
+        <div class="flex flex-col sm-flex-row gap-4" style="margin-top:1.5rem">
+          ${c.files.map(f => `<a href="${escapeAttr(f.href)}" download class="btn-primary">${escapeHtml(f.label)}</a>`).join('')}
+        </div>
+      </section>`;
+
+  const rules = m.rules ? `
+      <section class="m1-step">
+        <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(m.rules.heading)}</h2>
+        ${m.rules.paragraphs.map(p => `<p class="text-lg leading-relaxed mb-6">${escapeHtml(p)}</p>`).join('')}
+        ${m.rules.items.map(it => `
+        <div class="card" style="margin-bottom:0.75rem">
+          <h3 class="font-bold" style="margin-bottom:0.4rem">${escapeHtml(it.title)}</h3>
+          <p class="text-sm text-muted leading-relaxed">${escapeHtml(it.detail)}</p>
+        </div>`).join('')}
+        <h3 class="font-bold" style="margin:1.5rem 0 0.5rem">${escapeHtml(m.rules.sourcesHeading)}</h3>
+        <ul style="margin-left:1.25rem">${m.rules.sources.map(src => `<li class="text-sm" style="margin-bottom:0.35rem"><a href="${escapeAttr(src.href)}" target="_blank" rel="noopener noreferrer" class="card-link">${escapeHtml(src.label)} &#8599;</a></li>`).join('')}</ul>
+      </section>` : '';
+
+  const s = m.steps;
+  const steps = `
+      <section class="m1-step">
+        <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(s.heading)}</h2>
+        <p class="text-lg leading-relaxed mb-6">${escapeHtml(s.intro)}</p>
+        ${s.items.map((it, i) => `
+        <h3 class="text-xl font-heading font-bold" style="margin:2rem 0 0.75rem">${i + 1}. ${escapeHtml(it.title)}</h3>
+        <p class="text-lg leading-relaxed mb-4">${escapeHtml(it.text)}</p>
+        ${it.prompt ? promptBlock(it.prompt) : ''}`).join('')}
+      </section>`;
+
+  const k = m.answerKey;
+  const answerKey = `
+      <details class="m1-step card">
+        <summary style="cursor:pointer" class="text-xl font-heading font-bold">${escapeHtml(k.heading)} (open after your own tie-out)</summary>
+        <p class="text-muted" style="margin:1rem 0">${escapeHtml(k.intro)}</p>
+        <ol style="margin-left:1.25rem">${k.items.map(it => `<li style="margin-bottom:0.75rem"><strong>${escapeHtml(it.title)}.</strong> ${escapeHtml(it.detail)}</li>`).join('')}</ol>
+        ${k.trap ? `<h3 class="font-bold" style="margin:1.25rem 0 0.5rem">${escapeHtml(k.trapHeading)}</h3><p class="text-sm">${escapeHtml(k.trap)}</p>` : ''}
+        <h3 class="font-bold" style="margin:1.25rem 0 0.5rem">${escapeHtml(k.checkHeading)}</h3>
+        <ul style="margin-left:1.25rem">${k.check.map(x => `<li class="text-sm" style="margin-bottom:0.4rem">${escapeHtml(x)}</li>`).join('')}</ul>
+      </details>`;
+
+  const w = m.wrapUp;
+  const wrapUp = `
+      <section class="m1-step">
+        <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(w.heading)}</h2>
+        ${w.paragraphs.map(p => `<p class="text-lg leading-relaxed mb-6">${escapeHtml(p)}</p>`).join('')}
+        <a href="${handoutFile(m)}" class="btn-outline">${escapeHtml(w.handoutLabel)}</a>
+      </section>`;
+
+  const q = m.quiz;
+  const quiz = `
+      <section class="m1-step m1-box" id="quiz">
+        <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(q.heading)}</h2>
+        <p class="text-muted mb-6">${escapeHtml(q.intro)}</p>
+        <form id="m1-quiz">
+          ${q.questions.map((qq, i) => `
+          <fieldset class="m1-q" data-q="${i}" style="border:0">
+            <legend class="font-bold" style="margin-bottom:0.5rem">${i + 1}. ${escapeHtml(qq.q)}</legend>
+            ${qq.options.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}" style="margin-top:0.3rem;accent-color:var(--primary)"><span>${escapeHtml(o)}</span></label>`).join('')}
+          </fieldset>`).join('')}
+          <button type="submit" class="btn-primary">Check My Answers</button>
+        </form>
+        <div class="m1-result" id="quiz-result" hidden></div>
+      </section>`;
+
+  const cert = m.certificate;
+  const certBlock = `
+      <section id="cert-area" class="m1-print-root" hidden>
+        <div class="m1-step">
+          <h2 class="text-2xl font-heading font-bold mb-4">Your Certificate</h2>
+          <label for="cert-name" class="font-bold" style="display:block;margin-bottom:0.5rem">Name as it should appear</label>
+          <div class="flex flex-col sm-flex-row gap-4">
+            <input id="cert-name" class="m1-input" type="text" autocomplete="name" maxlength="80">
+            <button type="button" id="cert-make" class="btn-primary">Show Certificate</button>
+          </div>
+        </div>
+        <div class="m1-cert" id="certificate">
+          <img src="${escapeAttr(content.site.logoNav)}" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
+          <div class="text-sm uppercase tracking-widest text-primary font-bold">${escapeHtml(cert.title)}</div>
+          <div class="font-heading font-bold" id="cert-out-name" style="font-size:2.25rem;margin:1.5rem 0 0.5rem"></div>
+          <div class="text-muted">${escapeHtml(cert.line)}</div>
+          <div class="text-2xl font-heading font-bold" style="margin:0.75rem 0">${escapeHtml(cert.course)}</div>
+          <p class="text-muted" style="margin-bottom:1.5rem">${escapeHtml(cert.detail)}</p>
+          <div class="text-sm" id="cert-out-date" style="margin-bottom:2rem"></div>
+          <div style="display:flex;justify-content:center;gap:3rem;flex-wrap:wrap">
+            ${cert.signers.map(sg => `<div style="min-width:12rem;border-top:1px solid var(--fg);padding-top:0.5rem" class="text-sm">${escapeHtml(sg)}</div>`).join('')}
+          </div>
+          <p class="text-xs text-muted" style="margin-top:2rem">${escapeHtml(cert.note)}</p>
+        </div>
+        <button type="button" id="cert-print" class="btn-outline" style="margin-top:1rem" hidden>Print or Save as PDF</button>
+      </section>`;
+
+  const next = `
+      <section class="m1-step">
+        <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(w.nextHeading)}</h2>
+        <p class="text-lg leading-relaxed mb-6">${escapeHtml(w.next)}</p>
+        <div class="flex flex-col sm-flex-row gap-4">
+          ${w.nextHref ? `<a href="${course.slug}-${escapeAttr(w.nextHref)}.html" class="btn-primary">${escapeHtml(w.nextLabel)} &rarr;</a>` : ''}
+          <a href="${coursePageFile()}" class="btn-outline">&larr; Back to Course Home</a>
+        </div>
+      </section>`;
+
+  const answers = JSON.stringify(q.questions.map(x => x.answer));
+  const script = `
+  <script>
+  (function () {
+    var KEY = 'mbs-claude-cpas-${m.slug}';
+    var boxes = document.querySelectorAll('[data-ready]');
+    function ready() {
+      var all = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+      document.getElementById('ready-pass').hidden = !all;
+      document.getElementById('ready-fail').hidden = all;
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', ready); });
+    ready();
+
+    var answers = ${answers};
+    var passMark = ${q.passMark};
+    var area = document.getElementById('cert-area');
+    function unlock() { area.hidden = false; }
+    try { if (localStorage.getItem(KEY) === 'passed') unlock(); } catch (e) {}
+
+    document.getElementById('m1-quiz').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var score = 0, unanswered = 0;
+      answers.forEach(function (a, i) {
+        var set = document.querySelector('[data-q="' + i + '"]');
+        var pick = set.querySelector('input:checked');
+        set.classList.remove('correct', 'wrong');
+        if (!pick) { unanswered++; return; }
+        var ok = Number(pick.value) === a;
+        if (ok) score++;
+        set.classList.add(ok ? 'correct' : 'wrong');
+      });
+      var out = document.getElementById('quiz-result');
+      out.hidden = false;
+      if (unanswered) { out.textContent = 'Please answer all ' + answers.length + ' questions.'; return; }
+      if (score >= passMark) {
+        out.textContent = 'You scored ' + score + ' of ' + answers.length + '. You passed. Enter your name below for your certificate.';
+        try { localStorage.setItem(KEY, 'passed'); } catch (e) {}
+        unlock();
+        area.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        out.textContent = 'You scored ' + score + ' of ' + answers.length + '. You need ' + passMark + ' to pass. Questions marked in red need another look.';
+      }
+    });
+
+    document.getElementById('cert-make').addEventListener('click', function () {
+      var name = document.getElementById('cert-name').value.trim();
+      if (!name) { document.getElementById('cert-name').focus(); return; }
+      document.getElementById('cert-out-name').textContent = name;
+      document.getElementById('cert-out-date').textContent = 'Completed ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('certificate').classList.add('show');
+      document.getElementById('cert-print').hidden = false;
+    });
+
+    document.getElementById('cert-print').addEventListener('click', function () {
+      var root = area;
+      var parent = root.parentNode, marker = document.createComment('cert');
+      parent.replaceChild(marker, root);
+      document.body.appendChild(root);
+      document.body.classList.add('print-cert');
+      window.print();
+      document.body.classList.remove('print-cert');
+      marker.parentNode.replaceChild(root, marker);
+    });
+  })();
+  </script>`;
+
+  return htmlHead(m.title + ' | Claude for CPAs', m.summary, moduleFile(m), { robots: 'noindex, nofollow' })
+    + moduleCss
+    + navigation('')
+    + courseHeader(
+      `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Module ${m.number}`,
+      moduleShortTitle(m),
+      m.summary,
+      `
+      <p class="text-sm text-white-70" style="margin-top:1rem">About ${m.minutes} minutes &middot; Hands-on &middot; Fictional data only &middot; Last verified ${escapeHtml(course.verifiedOn)}</p>`
+    ) + `
+
+  <div class="container section">
+    <article class="max-w-3xl mx-auto">
+      <div class="section-muted" style="padding:1.5rem 2rem">
+        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this module you'll</h2>
+        <ul style="list-style:none">${m.objectives.map(o => `
+          <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0"><span style="flex-shrink:0;margin-top:0.15rem">${icon('check-circle', 18)}</span><span>${escapeHtml(o)}</span></li>`).join('')}
+        </ul>
+      </div>
+${readiness}
+${rules}
+${client}
+${steps}
+${answerKey}
+${wrapUp}
+${quiz}
+${certBlock}
+${next}
+    </article>
+  </div>
+` + courseFooter() + footer() + script + closePage();
+}
+
+function buildModuleHandout(m) {
+  const h = m.handout;
+  const prompts = m.steps.items.filter(it => it.prompt);
+  return htmlHead(h.title + ' | Claude for CPAs', `Prompts and a checklist from Module ${m.number} of the Claude for CPAs course.`, handoutFile(m), { robots: 'noindex, nofollow' })
+    + moduleCss
+    + navigation('') + `
+
+  <div class="container section">
+    <article class="max-w-3xl mx-auto">
+      <p class="text-xs uppercase tracking-widest text-primary font-bold">Claude for CPAs &middot; Module ${m.number}</p>
+      <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0 1.5rem">${escapeHtml(h.title)}</h1>
+      <div class="no-print flex gap-4" style="margin-bottom:2rem">
+        <button type="button" class="btn-primary" onclick="document.body.classList.add('print-handout');window.print();document.body.classList.remove('print-handout')">Print or Save as PDF</button>
+        <a href="${moduleFile(m)}" class="btn-outline">&larr; Back to Module ${m.number}</a>
+      </div>
+      <h2 class="text-xl font-heading font-bold mb-4">${escapeHtml(h.checklistHeading)}</h2>
+      <ol style="margin-left:1.25rem;margin-bottom:2rem">${h.checklist.map(x => `<li style="margin-bottom:0.4rem">${escapeHtml(x)}</li>`).join('')}</ol>
+      <h2 class="text-xl font-heading font-bold mb-4">Prompts</h2>
+      ${prompts.map(p => `<h3 class="font-bold" style="margin-top:1rem">${escapeHtml(p.title)}</h3>${promptBlock(p.prompt)}`).join('')}
+      <p class="text-xs text-muted" style="margin-top:2rem">${escapeHtml(course.disclaimer)}</p>
+    </article>
+  </div>
+` + footer() + closePage();
+}
+
 function buildAbout() {
   const a = content.about;
   const cf = a.cofounder;
@@ -2101,6 +2583,12 @@ const pages = [
   { file: 'about.html', builder: buildAbout },
   { file: 'cfo-of-the-year.html', builder: buildCfoOfTheYear },
   { file: 'contact.html', builder: buildContact },
+  { file: coursePageFile(), builder: buildCourseHome },
+  ...course.modules.flatMap(m => [
+    { file: moduleFile(m), builder: () => buildModule(m) },
+    { file: handoutFile(m), builder: () => buildModuleHandout(m) },
+  ]),
+  ...course.lessons.map((lesson, i) => ({ file: lessonFile(lesson), builder: () => buildLesson(lesson, i) })),
   { file: '404.html', builder: buildNotFound },
   ...cards.map(person => ({ file: `${person.slug}/card/index.html`, builder: () => buildCard(person) })),
 ];

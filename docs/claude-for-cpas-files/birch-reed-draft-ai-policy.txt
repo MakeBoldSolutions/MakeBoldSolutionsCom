@@ -1,0 +1,30 @@
+BIRCH & REED CPAs
+ARTIFICIAL INTELLIGENCE (AI) USE POLICY - DRAFT v0.3
+Prepared by: Sam (staff accountant), for partner review
+Date: December 2026
+
+1. PURPOSE
+This policy explains how Birch & Reed staff may use AI tools such as Claude in client work.
+
+2. APPROVED TOOLS
+2.1 The firm's Claude Team workspace, administered by the firm, is approved for client work.
+2.2 Staff may also use their own personal Claude Pro accounts for client work, as long as they turn off the setting that lets Anthropic use chats to improve its models.
+2.3 Staff may use any AI tool, in any account, with fictional data, public information (such as IRS publications), and the firm's own blank templates.
+
+3. CLIENT DATA
+3.1 Use the minimum client information needed for the task. Remove Social Security numbers, bank and card account numbers, and login credentials before uploading anything.
+3.2 Tax return information may be used in the firm's Claude workspace because our standard engagement letter says we may use technology tools to prepare returns.
+3.3 Health information (for example, medical expense receipts) is never entered into AI tools. Enter totals by hand.
+
+4. REVIEW OF AI OUTPUT
+4.1 Partners must review AI-assisted tax returns before filing.
+4.2 Other AI-assisted work (client emails, memos, workpapers, financial statements) may be sent to clients once the preparer is satisfied it looks right.
+
+5. BILLING
+5.1 Bill AI-assisted work at the hours it would have taken to do by hand, so the firm benefits from its investment in AI.
+
+6. TRAINING
+6.1 All staff complete the firm's AI training before using Claude for client work.
+
+7. POLICY OWNER
+7.1 The managing partner owns this policy and reviews it every year.

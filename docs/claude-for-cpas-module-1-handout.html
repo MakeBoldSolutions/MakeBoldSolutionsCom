@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <meta name="description" content="Prompts and a checklist from Module 1 of the Claude for CPAs course.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas-module-1-handout.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Make Bold Solutions">
+  <meta property="og:title" content="Module 1 Handout: Prompts and Review Checklist | Claude for CPAs | Make Bold Solutions">
+  <meta property="og:description" content="Prompts and a checklist from Module 1 of the Claude for CPAs course.">
+  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-module-1-handout.html">
+  <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
+  <meta property="og:image:alt" content="Make Bold Solutions logo">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter/X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Module 1 Handout: Prompts and Review Checklist | Claude for CPAs | Make Bold Solutions">
+  <meta name="twitter:description" content="Prompts and a checklist from Module 1 of the Claude for CPAs course.">
+  <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Make Bold Solutions","description":"Fractional CFO and strategic financial leadership for small businesses, sole proprietors, and nonprofits in Wichita, Kansas.","url":"https://makeboldsolutions.com","email":"contact@makeboldsolutions.com","sameAs":["https://www.linkedin.com/company/makeboldsolutions/"],"address":{"@type":"PostalAddress","addressLocality":"Wichita","addressRegion":"KS","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Wichita"},{"@type":"State","name":"Kansas"}],"founder":[{"@type":"Person","name":"Lesley Hazleton, CPA","jobTitle":"Co-Founder & Managing Partner","award":"2023 Wichita Business Journal CFO of the Year","sameAs":["https://www.linkedin.com/in/lesleyhazleton/"]},{"@type":"Person","name":"Mark Hazleton","jobTitle":"Co-Founder & CTO","sameAs":["https://www.linkedin.com/in/markhazleton/"]}],"knowsAbout":["Fractional CFO","Financial Leadership","Tax Planning","Corporate Controller","Nonprofit Finance"]}</script>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="theme-color" content="#982407">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Module 1 Handout: Prompts and Review Checklist | Claude for CPAs | Make Bold Solutions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <style>
+    .m1-step { margin-top:3rem }
+    .m1-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .m1-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .m1-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .m1-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .m1-q { margin-bottom:1.5rem }
+    .m1-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .m1-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .m1-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .m1-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .m1-cert.show { display:block }
+    .m1-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    @media print {
+      body.print-cert > *:not(.m1-print-root) { display:none !important }
+      body.print-cert .m1-print-root > *:not(.m1-cert) { display:none !important }
+      body.print-cert .m1-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
+  <nav class="nav" id="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="logo-nav.svg" alt="Make Bold Solutions" loading="eager" style="height:3.5rem;width:auto">
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <div class="nav-item">
+              <a href="services-cfo.html" class="nav-link">Services <span class="nav-caret"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
+              <div class="nav-dropdown">
+                <a href="fractional-cfo.html" class="nav-dropdown-link">Fractional CFO</a>
+                <a href="projects.html" class="nav-dropdown-link">Projects</a>
+                <a href="interim-cfo.html" class="nav-dropdown-link">Interim CFO</a>
+                <a href="startup-middle-market.html" class="nav-dropdown-link">Start-up &amp; Middle Market Support</a>
+              </div>
+            </div>
+            <a href="about.html" class="nav-link">Our Firm</a>
+            <a href="contact.html" class="nav-cta">Get in Touch</a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-panel" onclick="
+          var nav = document.getElementById('site-nav');
+          var open = nav.classList.toggle('nav-open');
+          this.setAttribute('aria-expanded', open);
+          this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          this.innerHTML = open ? '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M18 6 6 18&quot;/><path d=&quot;m6 6 12 12&quot;/></svg>' : '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;12&quot; y2=&quot;12&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;6&quot; y2=&quot;6&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;18&quot; y2=&quot;18&quot;/></svg>';
+        "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+      <div class="container">
+        <a href="index.html" class="mobile-nav-link">Home <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="services-cfo.html" class="mobile-nav-link">Services <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="fractional-cfo.html" class="mobile-nav-sublink">Fractional CFO</a>
+              <a href="projects.html" class="mobile-nav-sublink">Projects</a>
+              <a href="interim-cfo.html" class="mobile-nav-sublink">Interim CFO</a>
+              <a href="startup-middle-market.html" class="mobile-nav-sublink">Start-up &amp; Middle Market Support</a>
+              <a href="about.html" class="mobile-nav-link">Our Firm <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="contact.html" class="mobile-nav-cta">Get in Touch &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container section">
+    <article class="max-w-3xl mx-auto">
+      <p class="text-xs uppercase tracking-widest text-primary font-bold">Claude for CPAs &middot; Module 1</p>
+      <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0 1.5rem">Module 1 Handout: Prompts and Review Checklist</h1>
+      <div class="no-print flex gap-4" style="margin-bottom:2rem">
+        <button type="button" class="btn-primary" onclick="document.body.classList.add('print-handout');window.print();document.body.classList.remove('print-handout')">Print or Save as PDF</button>
+        <a href="claude-for-cpas-module-1.html" class="btn-outline">&larr; Back to Module 1</a>
+      </div>
+      <h2 class="text-xl font-heading font-bold mb-4">Monthly Review Checklist</h2>
+      <ol style="margin-left:1.25rem;margin-bottom:2rem"><li style="margin-bottom:0.4rem">Use fictional or approved data only. Never paste client data into a personal account.</li><li style="margin-bottom:0.4rem">Give Claude the context: client notes, policies, chart of accounts.</li><li style="margin-bottom:0.4rem">Ask Claude to flag exceptions, not to fix them.</li><li style="margin-bottom:0.4rem">Match the ledger to the bank: missing, extra, and different amounts.</li><li style="margin-bottom:0.4rem">Look for duplicates separately. A bank-to-book match won't find them.</li><li style="margin-bottom:0.4rem">Check coding against the chart of accounts and the capitalization policy.</li><li style="margin-bottom:0.4rem">Ask for a tie-out with the arithmetic shown.</li><li style="margin-bottom:0.4rem">Verify the beginning balance, ending balance, and totals against the bank statement yourself.</li><li style="margin-bottom:0.4rem">Confirm judgment calls (personal expenses, disputes) with the client before changing anything.</li><li style="margin-bottom:0.4rem">Review and edit every client email before it goes out. Claude drafts, the CPA signs off.</li></ol>
+      <h2 class="text-xl font-heading font-bold mb-4">Prompts</h2>
+      <h3 class="font-bold" style="margin-top:1rem">Review the categories</h3>
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">You are helping a CPA review a small business client's monthly books. The client's notes and chart of accounts are in the Project instructions.
+
+Using the ledger file, check every transaction's account against the chart of accounts and the client's notes. Do not change anything. Return a table of only the transactions you think may be miscoded, with: date, payee, amount, current account, suggested account, and your reason. If you aren't sure, say so.</pre>
+        </div><h3 class="font-bold" style="margin-top:1rem">Compare the ledger to the bank</h3>
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Now match the ledger to the bank statement by date, description, and amount. Return three tables: items on the bank statement but not in the ledger, items in the ledger but not on the bank statement, and items where the amounts differ. Then list any transactions that look like possible duplicates, with your reason.</pre>
+        </div><h3 class="font-bold" style="margin-top:1rem">Ask for a tie-out</h3>
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Give me a tie-out: the bank's beginning balance, total deposits, total withdrawals, and ending balance from the statement; the same figures calculated from the ledger; and the difference. Then show whether the items you flagged fully explain the difference. Show your arithmetic.</pre>
+        </div><h3 class="font-bold" style="margin-top:1rem">Draft the client email</h3>
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Draft a short, friendly email to Dana listing the items she needs to confirm or correct for October, in plain English. Don't suggest journal entries. Keep it under 200 words.</pre>
+        </div>
+      <p class="text-xs text-muted" style="margin-top:2rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC. This course is educational. It is not legal, tax, or ethics advice, and it does not award CPE credit. Claude's features, plans, and terms change often: confirm current details at claude.com and with Anthropic's published terms, and confirm professional obligations with your state board, the AICPA Code, and your own counsel.</p>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="margin-bottom:1rem">
+            <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;width:auto;filter:brightness(0) invert(1)" loading="lazy">
+          </div>
+          <p style="font-size:0.875rem;max-width:20rem;line-height:1.6">Strategic financial leadership for small and midsize businesses, sole proprietors, and nonprofits.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+            <a href="fractional-cfo.html" class="footer-link">Fractional CFO</a>
+            <a href="projects.html" class="footer-link">Projects</a>
+            <a href="interim-cfo.html" class="footer-link">Interim CFO</a>
+            <a href="startup-middle-market.html" class="footer-link">Start-up &amp; Middle Market Support</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="cfo-of-the-year.html" class="footer-link">CFO of the Year</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <div style="display:flex;gap:1rem;margin-bottom:1.5rem">
+            <a href="https://www.linkedin.com/in/lesleyhazleton" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.linkedin.com/company/makeboldsolutions/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Make Bold Solutions on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a>
+          </div>
+          <p class="text-xs" style="color:rgba(245,241,237,0.5);margin-bottom:1.5rem">Wichita, Kansas</p>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.25rem">
+            <p style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--primary);margin-bottom:0.5rem">Our Technical Division</p>
+            <a href="https://makeboldspark.com" target="_blank" rel="noopener noreferrer" class="footer-link" style="color:rgba(245,241,237,0.9);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>&nbsp;Make Bold Spark ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Make Bold Solutions. All rights reserved.</p>
+        <p>Wichita, Kansas &mdash; Serving businesses across the region</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
