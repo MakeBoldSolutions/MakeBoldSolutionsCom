@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
-  <meta name="description" content="Prompts and a checklist from Module 3 of the Claude for CPAs course.">
+  <meta name="description" content="Prompts and a checklist from Lesson 9 of the Claude for CPAs course.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas-module-3-handout.html">
+  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas-protect-your-clients-handout.html">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Make Bold Solutions">
-  <meta property="og:title" content="Module 3 Handout: Client Protection Checklist and Prompts | Claude for CPAs | Make Bold Solutions">
-  <meta property="og:description" content="Prompts and a checklist from Module 3 of the Claude for CPAs course.">
-  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-module-3-handout.html">
+  <meta property="og:title" content="Lesson 9 Handout: Client Protection Checklist and Prompts | Claude for CPAs | Make Bold Solutions">
+  <meta property="og:description" content="Prompts and a checklist from Lesson 9 of the Claude for CPAs course.">
+  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-protect-your-clients-handout.html">
   <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
   <meta property="og:image:alt" content="Make Bold Solutions logo">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter/X -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Module 3 Handout: Client Protection Checklist and Prompts | Claude for CPAs | Make Bold Solutions">
-  <meta name="twitter:description" content="Prompts and a checklist from Module 3 of the Claude for CPAs course.">
+  <meta name="twitter:title" content="Lesson 9 Handout: Client Protection Checklist and Prompts | Claude for CPAs | Make Bold Solutions">
+  <meta name="twitter:description" content="Prompts and a checklist from Lesson 9 of the Claude for CPAs course.">
   <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
 
   <!-- Schema.org LocalBusiness -->
@@ -33,27 +33,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <title>Module 3 Handout: Client Protection Checklist and Prompts | Claude for CPAs | Make Bold Solutions</title>
+  <title>Lesson 9 Handout: Client Protection Checklist and Prompts | Claude for CPAs | Make Bold Solutions</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <style>
-    .m1-step { margin-top:3rem }
-    .m1-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
-    .m1-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
-    .m1-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
-    .m1-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
-    .m1-q { margin-bottom:1.5rem }
-    .m1-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
-    .m1-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
-    .m1-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
-    .m1-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
-    .m1-cert.show { display:block }
-    .m1-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
     @media print {
-      body.print-cert > *:not(.m1-print-root) { display:none !important }
-      body.print-cert .m1-print-root > *:not(.m1-cert) { display:none !important }
-      body.print-cert .m1-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
       body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
     }
   </style>
@@ -142,11 +144,11 @@
 
   <div class="container section">
     <article class="max-w-3xl mx-auto">
-      <p class="text-xs uppercase tracking-widest text-primary font-bold">Claude for CPAs &middot; Module 3</p>
-      <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0 1.5rem">Module 3 Handout: Client Protection Checklist and Prompts</h1>
+      <p class="text-xs uppercase tracking-widest text-primary font-bold">Claude for CPAs &middot; Lesson 9</p>
+      <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0 1.5rem">Lesson 9 Handout: Client Protection Checklist and Prompts</h1>
       <div class="no-print flex gap-4" style="margin-bottom:2rem">
         <button type="button" class="btn-primary" onclick="document.body.classList.add('print-handout');window.print();document.body.classList.remove('print-handout')">Print or Save as PDF</button>
-        <a href="claude-for-cpas-module-3.html" class="btn-outline">&larr; Back to Module 3</a>
+        <a href="claude-for-cpas-protect-your-clients.html" class="btn-outline">&larr; Back to Lesson 9</a>
       </div>
       <h2 class="text-xl font-heading font-bold mb-4">Firm AI Policy Checklist</h2>
       <ol style="margin-left:1.25rem;margin-bottom:2rem"><li style="margin-bottom:0.4rem">Client work only in a firm-administered business plan (Team or Enterprise). Never in personal accounts.</li><li style="margin-bottom:0.4rem">Check Privacy settings on every account. No thumbs up or down on conversations with client information.</li><li style="margin-bottom:0.4rem">Sort data into Green, Yellow, and Red tiers, and write the tiers into the policy.</li><li style="margin-bottom:0.4rem">Never enter SSNs, account numbers, or credentials. Mask or remove them first.</li><li style="margin-bottom:0.4rem">Tax return information: a separate signed consent meeting Rev. Proc. 2013-14, a no-AI option, or remove it first. Draft with counsel.</li><li style="margin-bottom:0.4rem">Decide how to handle health information on your plan.</li><li style="margin-bottom:0.4rem">Human review of every AI-assisted output before it reaches a client, a regulator, or the IRS.</li><li style="margin-bottom:0.4rem">Keep a simple record of which tools were used on which engagement and who reviewed.</li><li style="margin-bottom:0.4rem">Add Anthropic to your written information security plan, keep the terms and DPA on file, reassess yearly.</li><li style="margin-bottom:0.4rem">Bill on value or actual time, never on time AI saved. Name a policy owner and review annually.</li></ol>
@@ -154,7 +156,7 @@
       <h3 class="font-bold" style="margin-top:1rem">Classify the data inventory</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">I'm helping a small CPA firm that uses a Claude Team plan decide what client information can go into AI tools. Use these tiers:
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">I'm helping a small CPA firm that uses a Claude Team plan decide what client information can go into AI tools. Use these tiers:
 - Green: fine in any approved tool (public, fictional, firm's blank templates)
 - Yellow: only in the firm's Team workspace, minimum necessary, identifiers removed where practical
 - Red: never enter, or only after a specific condition is met
@@ -163,15 +165,15 @@ For each item in the attached inventory, give a tier, a one-line reason, and for
         </div><h3 class="font-bold" style="margin-top:1rem">Redact the client email</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Redact every piece of personally identifying or account information in the attached client email. Replace each with a bracketed label like [SSN 1], [ADDRESS], or [ACCOUNT NUMBER]. Keep everything else, including the facts the preparer needs. After the redacted email, list each item you removed and its label.</pre>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Redact every piece of personally identifying or account information in the attached client email. Replace each with a bracketed label like [SSN 1], [ADDRESS], or [ACCOUNT NUMBER]. Keep everything else, including the facts the preparer needs. After the redacted email, list each item you removed and its label.</pre>
         </div><h3 class="font-bold" style="margin-top:1rem">Review the draft policy</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Review the attached draft AI policy for a small CPA firm that uses a Claude Team plan. Check it against: AICPA confidentiality and third-party service provider guidance; Anthropic's Consumer vs. Commercial Terms; Section 7216 consent for tax return information; human review of AI output; the FTC Safeguards Rule and the firm's written information security plan; and the IRS's 2026 Circular 230 guidance on AI, including fees. List each problem or missing element with the section number, why it matters, and a one-sentence fix. Also say which sections are fine as written. Don't rewrite the policy.</pre>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Review the attached draft AI policy for a small CPA firm that uses a Claude Team plan. Check it against: AICPA confidentiality and third-party service provider guidance; Anthropic's Consumer vs. Commercial Terms; Section 7216 consent for tax return information; human review of AI output; the FTC Safeguards Rule and the firm's written information security plan; and the IRS's 2026 Circular 230 guidance on AI, including fees. List each problem or missing element with the section number, why it matters, and a one-sentence fix. Also say which sections are fine as written. Don't rewrite the policy.</pre>
         </div><h3 class="font-bold" style="margin-top:1rem">Draft your firm's policy and client language</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Using the gaps you found, draft a one-page AI use policy for a small CPA firm with a Claude Team plan. Include: approved tools and accounts, the Green/Yellow/Red data tiers, tax return information and client consent, required human review, recordkeeping, the vendor in the security plan, fees, training, and a policy owner with an annual review date. Then outline, in bullet points only, what a separate client consent for using AI on tax return information should cover. Mark both DRAFT FOR COUNSEL REVIEW.</pre>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Using the gaps you found, draft a one-page AI use policy for a small CPA firm with a Claude Team plan. Include: approved tools and accounts, the Green/Yellow/Red data tiers, tax return information and client consent, required human review, recordkeeping, the vendor in the security plan, fees, training, and a policy owner with an annual review date. Then outline, in bullet points only, what a separate client consent for using AI on tax return information should cover. Mark both DRAFT FOR COUNSEL REVIEW.</pre>
         </div>
       <p class="text-xs text-muted" style="margin-top:2rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC. This course is educational. It is not legal, tax, or ethics advice, and it does not award CPE credit. Claude's features, plans, and terms change often: confirm current details at claude.com and with Anthropic's published terms, and confirm professional obligations with your state board, the AICPA Code, and your own counsel.</p>
     </article>

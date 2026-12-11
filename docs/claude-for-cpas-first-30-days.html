@@ -10,7 +10,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Make Bold Solutions">
-  <meta property="og:title" content="Lesson 8: Your First 30 Days | Claude for CPAs | Make Bold Solutions">
+  <meta property="og:title" content="Lesson 10: Your First 30 Days | Claude for CPAs | Make Bold Solutions">
   <meta property="og:description" content="A practical plan for bringing Claude into a small firm: decide the plan and policy, pick two workflows, train the team, and measure what changed.">
   <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-first-30-days.html">
   <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
@@ -19,7 +19,7 @@
 
   <!-- Twitter/X -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Lesson 8: Your First 30 Days | Claude for CPAs | Make Bold Solutions">
+  <meta name="twitter:title" content="Lesson 10: Your First 30 Days | Claude for CPAs | Make Bold Solutions">
   <meta name="twitter:description" content="A practical plan for bringing Claude into a small firm: decide the plan and policy, pick two workflows, train the team, and measure what changed.">
   <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
 
@@ -33,10 +33,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <title>Lesson 8: Your First 30 Days | Claude for CPAs | Make Bold Solutions</title>
+  <title>Lesson 10: Your First 30 Days | Claude for CPAs | Make Bold Solutions</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
   <nav class="nav" id="site-nav">
     <div class="container">
       <div class="nav-inner">
@@ -121,17 +143,17 @@
   </script>
   <div class="section-dark header-accent page-header">
     <div class="container" style="position:relative;z-index:1">
-      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Lesson 8 of 8</span>
+      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Part 3: Protect Your Clients and Get Started &middot; Lesson 10 of 10</span>
       <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">Your First 30 Days</h1>
       <p class="text-xl text-white-80 max-w-2xl">A practical plan for bringing Claude into a small firm: decide the plan and policy, pick two workflows, train the team, and measure what changed.</p>
-      <p class="text-sm text-white-70" style="margin-top:1rem">15 min read &middot; Last verified December 2026</p>
+      <p class="text-sm text-white-70" style="margin-top:1rem">Reading &middot; 15 min &middot; Last verified December 2026</p>
     </div>
   </div>
 
   <div class="container section">
     <article class="max-w-3xl mx-auto">
       <div class="section-muted" style="padding:1.5rem 2rem;margin-bottom:1rem">
-        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll learn to</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll</h2>
         <ul style="list-style:none">
             <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
               <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
@@ -149,11 +171,11 @@
       </div>
 
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Week 1: Decide before anyone uses client data</h2>
-        <p class="text-lg leading-relaxed mb-6">Choose the plan, assign an administrator, and finish the one-page policy from Lesson 7. Decide your Section 7216 approach with counsel. Until those are done, everyone practices with made-up data. This week is mostly decisions, and it is the step most firms skip.</p>
+        <p class="text-lg leading-relaxed mb-6">Choose the plan, assign an administrator, and finish the one-page policy from Lesson 9. Decide your Section 7216 approach with counsel. Until those are done, everyone practices with made-up data. This week is mostly decisions, and it is the step most firms skip.</p>
         
         
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Week 2: Pick two workflows</h2>
-        <p class="text-lg leading-relaxed mb-6">Choose one internal workflow and one client-facing one from Lesson 6. Variance commentary and client correspondence are good defaults because they are frequent, valuable, and easy to review. Build a Project for each, with instructions and an example, and write down the review step.</p>
+        <p class="text-lg leading-relaxed mb-6">Choose one internal workflow and one client-facing one from Lesson 7. Variance commentary and client correspondence are good defaults because they are frequent, valuable, and easy to review. Build a Project for each, with instructions and an example, and write down the review step.</p>
         
         
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Week 3: Train the team on the habits</h2>
@@ -168,13 +190,11 @@
         <p class="text-lg leading-relaxed mb-6">Claude changes quickly, and so does the guidance around it. Put a quarterly reminder on the calendar to recheck your plan's terms and features, review your Projects and Skills, and look for new guidance from the AICPA, the IRS, and your state board. Every lesson in this course shows the date its content was last verified for the same reason.</p>
         
         
-
-        <div class="section-white" style="margin-top:3rem;padding:2rem;box-shadow:0 10px 25px rgba(0,0,0,0.08);border-top:4px solid var(--primary)">
+        <div class="cc-box" style="margin-top:3rem">
           <h2 class="text-2xl font-heading font-bold mb-4">Try It</h2>
           <p class="text-muted mb-4">Write your firm's 30-day plan.</p>
           <ol style="margin-left:1.25rem"><li class="leading-relaxed" style="margin-bottom:0.6rem">Fill in a name and a date for each week above.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Name the two workflows you'll start with and the review step for each.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Decide what you'll measure in week 4 and where you'll record it.</li></ol>
         </div>
-
         <h2 class="text-2xl font-heading font-bold" style="margin:3rem 0 1rem">Check Your Understanding</h2>
         <p class="text-muted mb-6">Answer each question yourself, then open it to compare.</p>
         
@@ -191,9 +211,52 @@
           <p class="text-muted" style="margin-top:0.75rem">At least quarterly.</p>
         </details>
 
+        <section class="cc-step cc-box" id="course-complete">
+          <h2 class="text-2xl font-heading font-bold mb-4">Your Course Certificate</h2>
+          <p class="text-muted mb-4">Pass the quiz in each hands-on lesson to unlock your certificate.</p>
+          <ul style="list-style:none">
+            <li style="display:flex;justify-content:space-between;gap:1rem;padding:0.5rem 0;border-bottom:1px solid var(--border)">
+              <a href="claude-for-cpas-hands-on-bookkeeping-review.html#quiz" class="card-link">Lesson 5: Hands-On: Claude Drafts, the CPA Signs Off</a>
+              <span data-quiz-status="0" class="text-muted">Not yet passed</span>
+            </li>
+            <li style="display:flex;justify-content:space-between;gap:1rem;padding:0.5rem 0;border-bottom:1px solid var(--border)">
+              <a href="claude-for-cpas-hands-on-month-end-close.html#quiz" class="card-link">Lesson 8: Hands-On: Close the Month, Keep Control</a>
+              <span data-quiz-status="1" class="text-muted">Not yet passed</span>
+            </li>
+            <li style="display:flex;justify-content:space-between;gap:1rem;padding:0.5rem 0;border-bottom:1px solid var(--border)">
+              <a href="claude-for-cpas-protect-your-clients.html#quiz" class="card-link">Lesson 9: Protect Your Clients</a>
+              <span data-quiz-status="2" class="text-muted">Not yet passed</span>
+            </li>
+          </ul>
+          <p id="cert-locked" class="text-sm text-muted" style="margin-top:1rem">Finish the quizzes above, then come back here.</p>
+        </section>
+        <section id="cert-area" class="cc-print-root" hidden>
+          <div class="cc-step">
+            <label for="cert-name" class="font-bold" style="display:block;margin-bottom:0.5rem">Name as it should appear on your certificate</label>
+            <div class="flex flex-col sm-flex-row gap-4">
+              <input id="cert-name" class="cc-input" type="text" autocomplete="name" maxlength="80">
+              <button type="button" id="cert-make" class="btn-primary">Show Certificate</button>
+            </div>
+          </div>
+          <div class="cc-cert" id="certificate">
+            <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
+            <div class="text-sm uppercase tracking-widest text-primary font-bold">Certificate of Completion</div>
+            <div class="font-heading font-bold" id="cert-out-name" style="font-size:2.25rem;margin:1.5rem 0 0.5rem"></div>
+            <div class="text-muted">has completed</div>
+            <div class="text-2xl font-heading font-bold" style="margin:0.75rem 0">Claude for CPAs</div>
+            <p class="text-muted" style="margin-bottom:1.5rem">A free, self-paced, hands-on course of about five hours, offered by Make Bold Solutions, including three hands-on exercises.</p>
+            <div class="text-sm" id="cert-out-date" style="margin-bottom:2rem"></div>
+            <div style="display:flex;justify-content:center;gap:3rem;flex-wrap:wrap">
+              <div style="min-width:12rem;border-top:1px solid var(--fg);padding-top:0.5rem" class="text-sm">Lesley Hazleton, CPA</div><div style="min-width:12rem;border-top:1px solid var(--fg);padding-top:0.5rem" class="text-sm">Mark Hazleton</div>
+            </div>
+            <p class="text-xs text-muted" style="margin-top:2rem">This certificate records completion of an educational course. It is not CPE credit, and the course is not legal, tax, or ethics advice.</p>
+          </div>
+          <button type="button" id="cert-print" class="btn-outline" style="margin-top:1rem" hidden>Print or Save as PDF</button>
+        </section>
+
         <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
-          <a href="claude-for-cpas-professional-responsibility.html" class="btn-outline">&larr; Lesson 7: Confidentiality, Ethics, and the IRS</a>
-          <a href="claude-for-cpas.html" class="btn-primary">Finish: back to course home &rarr;</a>
+          <a href="claude-for-cpas-protect-your-clients.html" class="btn-outline">&larr; Lesson 9: Protect Your Clients</a>
+          <a href="claude-for-cpas.html" class="btn-primary">Back to course home &rarr;</a>
         </nav>
     </article>
   </div>
@@ -247,5 +310,37 @@
       </div>
     </div>
   </footer>
+  <script>
+  (function () {
+    var keys = ["mbs-claude-cpas-quiz-hands-on-bookkeeping-review","mbs-claude-cpas-quiz-hands-on-month-end-close","mbs-claude-cpas-quiz-protect-your-clients"];
+    var passed = keys.map(function (k) { try { return localStorage.getItem(k) === 'passed'; } catch (e) { return false; } });
+    passed.forEach(function (p, i) {
+      var el = document.querySelector('[data-quiz-status="' + i + '"]');
+      el.textContent = p ? 'Passed' : 'Not yet passed';
+      el.className = p ? 'cc-done' : 'text-muted';
+    });
+    var all = passed.every(Boolean);
+    document.getElementById('cert-locked').hidden = all;
+    document.getElementById('cert-area').hidden = !all;
+    var area = document.getElementById('cert-area');
+    document.getElementById('cert-make').addEventListener('click', function () {
+      var name = document.getElementById('cert-name').value.trim();
+      if (!name) { document.getElementById('cert-name').focus(); return; }
+      document.getElementById('cert-out-name').textContent = name;
+      document.getElementById('cert-out-date').textContent = 'Completed ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('certificate').classList.add('show');
+      document.getElementById('cert-print').hidden = false;
+    });
+    document.getElementById('cert-print').addEventListener('click', function () {
+      var parent = area.parentNode, marker = document.createComment('cert');
+      parent.replaceChild(marker, area);
+      document.body.appendChild(area);
+      document.body.classList.add('print-cert');
+      window.print();
+      document.body.classList.remove('print-cert');
+      marker.parentNode.replaceChild(area, marker);
+    });
+  })();
+  </script>
 </body>
 </html>

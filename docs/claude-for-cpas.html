@@ -37,6 +37,28 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
   <nav class="nav" id="site-nav">
     <div class="container">
       <div class="nav-inner">
@@ -123,9 +145,9 @@
     <div class="container" style="position:relative;z-index:1">
       <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block">Free Self-Paced Course</span>
       <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">Claude for CPAs</h1>
-      <p class="text-xl text-white-80 max-w-2xl">A free, hands-on course for independent CPAs and small firms, taught by a CPA and a solutions architect. Start with Module 1: about an hour, at your own pace, with a printable certificate.</p>
+      <p class="text-xl text-white-80 max-w-2xl">A free, hands-on course for independent CPAs and small firms, taught by a CPA and a solutions architect. Ten lessons, at your own pace, with a printable certificate.</p>
       <div style="margin-top:2rem">
-        <a href="claude-for-cpas-module-1.html" class="btn-primary btn-large">Start Module 1</a>
+        <a href="claude-for-cpas-what-is-claude.html" class="btn-primary btn-large">Start Lesson 1</a>
       </div>
     </div>
   </div>
@@ -133,15 +155,15 @@
   <div class="container section">
     <div class="max-w-4xl mx-auto">
       <h2 class="text-3xl font-heading font-bold mb-6">About This Course</h2>
-      <p class="text-muted text-lg leading-relaxed mb-6">This course is for independent CPAs and small firms who want a practical footing with Claude, the AI assistant made by Anthropic. It's hands-on: you work a fictional client's books with Claude, catch what it gets wrong, and leave with prompts and a checklist you can reuse.</p><p class="text-muted text-lg leading-relaxed mb-6">Start with Module 1. It takes about an hour, begins with a short readiness check, and ends with a quiz and a printable completion certificate. Every exercise uses made-up data, so you can work in any Claude account without exposing client information.</p>
+      <p class="text-muted text-lg leading-relaxed mb-6">This course is for independent CPAs and small firms who want a practical footing with Claude, the AI assistant made by Anthropic. It's one path of ten lessons: short readings that teach a skill, followed by hands-on lessons where you use it on a fictional client's books and catch what Claude gets wrong.</p><p class="text-muted text-lg leading-relaxed mb-6">Work through the lessons in order; each page links to the next. The three hands-on lessons end with a short quiz. Pass all three and you can print a course certificate at the end. Every exercise uses made-up data, so you can work in any Claude account without exposing client information.</p>
       <div class="grid grid-4" style="gap:1rem;margin-top:2rem">
           <div class="card text-center">
-            <div class="text-2xl font-heading font-bold">3 so far</div>
-            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Modules</div>
+            <div class="text-2xl font-heading font-bold">10</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Lessons</div>
           </div>
           <div class="card text-center">
-            <div class="text-2xl font-heading font-bold">About 1 hour</div>
-            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Per module</div>
+            <div class="text-2xl font-heading font-bold">About 5 hours</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Total time</div>
           </div>
           <div class="card text-center">
             <div class="text-2xl font-heading font-bold">Free</div>
@@ -153,108 +175,116 @@
           </div>
       </div>
       <p class="text-xs text-muted" style="margin-top:1rem">Content last verified December 2026.</p>
+
+      <section class="cc-step cc-box" id="readiness">
+        <h2 class="text-2xl font-heading font-bold mb-4">Before You Start</h2>
+        <p class="text-muted mb-4">This course assumes you can already do three basic things in your own Claude account. Try each one, then tick the box.</p>
+        
+        <label class="cc-check"><input type="checkbox" data-ready="0"><span>Write a structured prompt that states the context, the task, and the output format you want</span></label>
+        <label class="cc-check"><input type="checkbox" data-ready="1"><span>Upload a spreadsheet or PDF and ask Claude a question about it</span></label>
+        <label class="cc-check"><input type="checkbox" data-ready="2"><span>Create a Project and give it standing instructions</span></label>
+        <div class="cc-result" id="ready-pass" hidden>You're ready. Start with Lesson 1.</div>
+        <div class="cc-result" id="ready-fail">
+          <p style="margin-bottom:0.75rem">Take Claude 101 first. It's Anthropic's free beginner course, and it covers all three of these. Come back when you can do them.</p>
+          <a href="https://www.anthropic.com/learn" target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">Go to Anthropic Academy &#8599;</a>
+        </div>
+      </section>
     </div>
   </div>
 
   <section class="section-muted section">
     <div class="container">
-      <h2 class="text-3xl font-heading font-bold mb-4 text-center">Modules</h2>
-      <p class="text-muted text-center max-w-2xl mx-auto mb-8">Start here. Each module is hands-on, about an hour, and ends with a quiz and a printable certificate.</p>
-      <div class="max-w-4xl mx-auto" style="margin-bottom:4rem">
-        
-        <a href="claude-for-cpas-module-1.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary);margin-bottom:1rem">
-          <div style="flex-shrink:0;width:3.25rem;height:3.25rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1.25rem">M1</div>
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-heading font-bold text-center">Lessons</h2>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Part 1: The Basics</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="claude-for-cpas-what-is-claude.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">1</div>
           <div style="flex-grow:1">
-            <h3 class="text-2xl font-heading font-bold" style="margin-bottom:0.35rem">Claude Drafts, the CPA Signs Off</h3>
-            <p class="text-muted" style="margin-bottom:0.5rem">A hands-on first hour: review one month of a fictional client's books with Claude, find five seeded errors, catch what Claude misses, and tie out the totals yourself.</p>
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">About 55 minutes &middot; Hands-on &middot; Certificate &rarr;</span>
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">What Claude Is, and What It Isn't</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">How a large language model produces answers, why that makes it strong at drafting and weak at arithmetic and citations, and the mindset to bring to every output.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 20 min &rarr;</span>
           </div>
         </a>
-        <a href="claude-for-cpas-module-2.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary);margin-bottom:1rem">
-          <div style="flex-shrink:0;width:3.25rem;height:3.25rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1.25rem">M2</div>
+        <a href="claude-for-cpas-getting-set-up.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">2</div>
           <div style="flex-grow:1">
-            <h3 class="text-2xl font-heading font-bold" style="margin-bottom:0.35rem">Close the Month, Keep Control</h3>
-            <p class="text-muted" style="margin-bottom:0.5rem">Close Prairie Bloom's November books on the accrual basis with Claude: reconcile the bank, review cutoff, and draft adjusting entries for your approval. Five seeded errors and one trap.</p>
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">About 60 minutes &middot; Hands-on &middot; Certificate &rarr;</span>
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Choosing the Right Plan and Settings</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">The difference between consumer and business plans, why that matters for client data, and the settings to check before anyone at the firm uses Claude for work.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 20 min &rarr;</span>
           </div>
         </a>
-        <a href="claude-for-cpas-module-3.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary);margin-bottom:1rem">
-          <div style="flex-shrink:0;width:3.25rem;height:3.25rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:1.25rem">M3</div>
+        <a href="claude-for-cpas-prompting-basics.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">3</div>
           <div style="flex-grow:1">
-            <h3 class="text-2xl font-heading font-bold" style="margin-bottom:0.35rem">Protect Your Clients</h3>
-            <p class="text-muted" style="margin-bottom:0.5rem">Now that you're comfortable using Claude, protect the people whose information you handle: lock down your settings, classify and redact client data, find the gaps in a draft firm AI policy, and write your own.</p>
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">About 60 minutes &middot; Hands-on &middot; Certificate &rarr;</span>
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Prompting Like a Reviewer</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">A simple structure for prompts that produce usable first drafts, with accounting examples and techniques for iterating rather than starting over.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 25 min &rarr;</span>
           </div>
         </a>
-        <p class="text-sm text-muted text-center" style="margin-top:1rem">Module 4 is in development.</p>
+        <a href="claude-for-cpas-documents-and-spreadsheets.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">4</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Working with Documents and Spreadsheets</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Uploading PDFs and workbooks, extracting and summarizing information, using Claude inside Excel, and the tie-out habits that keep the numbers trustworthy.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 25 min &rarr;</span>
+          </div>
+        </a>
+        <a href="claude-for-cpas-hands-on-bookkeeping-review.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary)">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">5</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Hands-On: Claude Drafts, the CPA Signs Off</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Put the basics to work: review one month of a fictional client's books with Claude, find five seeded errors, catch what Claude misses, and tie out the totals yourself.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Hands-on &middot; 55 min &middot; Quiz &rarr;</span>
+          </div>
+        </a>
       </div>
-      <h2 class="text-3xl font-heading font-bold mb-4 text-center">Reference Lessons</h2>
-      <p class="text-muted text-center max-w-2xl mx-auto mb-8">Optional reading that goes deeper on the basics. Read them in any order.</p>
-      <div class="max-w-4xl mx-auto" style="display:grid;gap:1rem">
-          <a href="claude-for-cpas-what-is-claude.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
-            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">1</div>
-            <div style="flex-grow:1">
-              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">What Claude Is, and What It Isn't</h3>
-              <p class="text-muted" style="margin-bottom:0.5rem">How a large language model produces answers, why that makes it strong at drafting and weak at arithmetic and citations, and the mindset to bring to every output.</p>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">20 min read &rarr;</span>
-            </div>
-          </a>
-          <a href="claude-for-cpas-getting-set-up.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
-            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">2</div>
-            <div style="flex-grow:1">
-              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Choosing the Right Plan and Settings</h3>
-              <p class="text-muted" style="margin-bottom:0.5rem">The difference between consumer and business plans, why that matters for client data, and the settings to check before anyone at the firm uses Claude for work.</p>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">20 min read &rarr;</span>
-            </div>
-          </a>
-          <a href="claude-for-cpas-prompting-basics.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
-            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">3</div>
-            <div style="flex-grow:1">
-              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Prompting Like a Reviewer</h3>
-              <p class="text-muted" style="margin-bottom:0.5rem">A simple structure for prompts that produce usable first drafts, with accounting examples and techniques for iterating rather than starting over.</p>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">25 min read &rarr;</span>
-            </div>
-          </a>
-          <a href="claude-for-cpas-documents-and-spreadsheets.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
-            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">4</div>
-            <div style="flex-grow:1">
-              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Working with Documents and Spreadsheets</h3>
-              <p class="text-muted" style="margin-bottom:0.5rem">Uploading PDFs and workbooks, extracting and summarizing information, using Claude inside Excel, and the tie-out habits that keep the numbers trustworthy.</p>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">25 min read &rarr;</span>
-            </div>
-          </a>
-          <a href="claude-for-cpas-projects-and-skills.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
-            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">5</div>
-            <div style="flex-grow:1">
-              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Projects and Skills: Making Work Repeatable</h3>
-              <p class="text-muted" style="margin-bottom:0.5rem">How Projects keep standing context for a client or workflow, how Skills save a procedure Claude can follow every time, and how to write your first of each.</p>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">20 min read &rarr;</span>
-            </div>
-          </a>
-          <a href="claude-for-cpas-everyday-workflows.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
-            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">6</div>
-            <div style="flex-grow:1">
-              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Five Everyday Accounting Workflows</h3>
-              <p class="text-muted" style="margin-bottom:0.5rem">Step-by-step patterns for variance commentary, reconciliation support, research memos, client communication, and review checklists, each with a built-in review step.</p>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">25 min read &rarr;</span>
-            </div>
-          </a>
-          <a href="claude-for-cpas-professional-responsibility.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
-            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">7</div>
-            <div style="flex-grow:1">
-              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Confidentiality, Ethics, and the IRS</h3>
-              <p class="text-muted" style="margin-bottom:0.5rem">How existing professional rules apply to AI: competence and due care, confidentiality and third-party providers, Circular 230, Section 7216, and the security plan your firm already needs.</p>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">25 min read &rarr;</span>
-            </div>
-          </a>
-          <a href="claude-for-cpas-first-30-days.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
-            <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">8</div>
-            <div style="flex-grow:1">
-              <h3 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Your First 30 Days</h3>
-              <p class="text-muted" style="margin-bottom:0.5rem">A practical plan for bringing Claude into a small firm: decide the plan and policy, pick two workflows, train the team, and measure what changed.</p>
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">15 min read &rarr;</span>
-            </div>
-          </a>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Part 2: Everyday Work</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="claude-for-cpas-projects-and-skills.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">6</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Projects and Skills: Making Work Repeatable</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">How Projects keep standing context for a client or workflow, how Skills save a procedure Claude can follow every time, and how to write your first of each.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 20 min &rarr;</span>
+          </div>
+        </a>
+        <a href="claude-for-cpas-everyday-workflows.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">7</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Five Everyday Accounting Workflows</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Step-by-step patterns for variance commentary, reconciliation support, research memos, client communication, and review checklists, each with a built-in review step.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 25 min &rarr;</span>
+          </div>
+        </a>
+        <a href="claude-for-cpas-hands-on-month-end-close.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary)">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">8</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Hands-On: Close the Month, Keep Control</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Close Prairie Bloom's November books on the accrual basis with Claude: reconcile the bank, review cutoff, and draft adjusting entries for your approval. Five seeded errors and one trap.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Hands-on &middot; 60 min &middot; Quiz &rarr;</span>
+          </div>
+        </a>
+      </div>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Part 3: Protect Your Clients and Get Started</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="claude-for-cpas-protect-your-clients.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary)">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">9</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Protect Your Clients</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">The rules that apply when client information goes into Claude, then hands-on: lock down your settings, classify and redact client data, find the gaps in a draft firm AI policy, and write your own.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Hands-on &middot; 60 min &middot; Quiz &rarr;</span>
+          </div>
+        </a>
+        <a href="claude-for-cpas-first-30-days.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">10</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Your First 30 Days</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">A practical plan for bringing Claude into a small firm: decide the plan and policy, pick two workflows, train the team, and measure what changed.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 15 min &rarr;</span>
+          </div>
+        </a>
+      </div>
       </div>
     </div>
   </section>
@@ -332,5 +362,17 @@
       </div>
     </div>
   </footer>
+  <script>
+  (function () {
+    var boxes = document.querySelectorAll('[data-ready]');
+    function ready() {
+      var all = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+      document.getElementById('ready-pass').hidden = !all;
+      document.getElementById('ready-fail').hidden = all;
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', ready); });
+    ready();
+  })();
+  </script>
 </body>
 </html>

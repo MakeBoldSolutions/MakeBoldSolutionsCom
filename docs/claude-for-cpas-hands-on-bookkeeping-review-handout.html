@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
-  <meta name="description" content="How existing professional rules apply to AI: competence and due care, confidentiality and third-party providers, Circular 230, Section 7216, and the security plan your firm already needs.">
+  <meta name="description" content="Prompts and a checklist from Lesson 5 of the Claude for CPAs course.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas-professional-responsibility.html">
+  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas-hands-on-bookkeeping-review-handout.html">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Make Bold Solutions">
-  <meta property="og:title" content="Lesson 7: Confidentiality, Ethics, and the IRS | Claude for CPAs | Make Bold Solutions">
-  <meta property="og:description" content="How existing professional rules apply to AI: competence and due care, confidentiality and third-party providers, Circular 230, Section 7216, and the security plan your firm already needs.">
-  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-professional-responsibility.html">
+  <meta property="og:title" content="Lesson 5 Handout: Prompts and Review Checklist | Claude for CPAs | Make Bold Solutions">
+  <meta property="og:description" content="Prompts and a checklist from Lesson 5 of the Claude for CPAs course.">
+  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-hands-on-bookkeeping-review-handout.html">
   <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
   <meta property="og:image:alt" content="Make Bold Solutions logo">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter/X -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Lesson 7: Confidentiality, Ethics, and the IRS | Claude for CPAs | Make Bold Solutions">
-  <meta name="twitter:description" content="How existing professional rules apply to AI: competence and due care, confidentiality and third-party providers, Circular 230, Section 7216, and the security plan your firm already needs.">
+  <meta name="twitter:title" content="Lesson 5 Handout: Prompts and Review Checklist | Claude for CPAs | Make Bold Solutions">
+  <meta name="twitter:description" content="Prompts and a checklist from Lesson 5 of the Claude for CPAs course.">
   <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
 
   <!-- Schema.org LocalBusiness -->
@@ -33,10 +33,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <title>Lesson 7: Confidentiality, Ethics, and the IRS | Claude for CPAs | Make Bold Solutions</title>
+  <title>Lesson 5 Handout: Prompts and Review Checklist | Claude for CPAs | Make Bold Solutions</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
   <nav class="nav" id="site-nav">
     <div class="container">
       <div class="nav-inner">
@@ -119,93 +141,41 @@
     });
   })();
   </script>
-  <div class="section-dark header-accent page-header">
-    <div class="container" style="position:relative;z-index:1">
-      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Lesson 7 of 8</span>
-      <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">Confidentiality, Ethics, and the IRS</h1>
-      <p class="text-xl text-white-80 max-w-2xl">How existing professional rules apply to AI: competence and due care, confidentiality and third-party providers, Circular 230, Section 7216, and the security plan your firm already needs.</p>
-      <p class="text-sm text-white-70" style="margin-top:1rem">25 min read &middot; Last verified December 2026</p>
-    </div>
-  </div>
 
   <div class="container section">
     <article class="max-w-3xl mx-auto">
-      <div class="section-muted" style="padding:1.5rem 2rem;margin-bottom:1rem">
-        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll learn to</h2>
-        <ul style="list-style:none">
-            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
-              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-              <span>Identify the professional rules that apply when using Claude</span>
-            </li>
-            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
-              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-              <span>Explain the open question under Section 7216 and the conservative approach</span>
-            </li>
-            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
-              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-              <span>List the elements of a basic firm AI policy</span>
-            </li>
-        </ul>
+      <p class="text-xs uppercase tracking-widest text-primary font-bold">Claude for CPAs &middot; Lesson 5</p>
+      <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0 1.5rem">Lesson 5 Handout: Prompts and Review Checklist</h1>
+      <div class="no-print flex gap-4" style="margin-bottom:2rem">
+        <button type="button" class="btn-primary" onclick="document.body.classList.add('print-handout');window.print();document.body.classList.remove('print-handout')">Print or Save as PDF</button>
+        <a href="claude-for-cpas-hands-on-bookkeeping-review.html" class="btn-outline">&larr; Back to Lesson 5</a>
       </div>
+      <h2 class="text-xl font-heading font-bold mb-4">Monthly Review Checklist</h2>
+      <ol style="margin-left:1.25rem;margin-bottom:2rem"><li style="margin-bottom:0.4rem">Use fictional or approved data only. Never paste client data into a personal account.</li><li style="margin-bottom:0.4rem">Give Claude the context: client notes, policies, chart of accounts.</li><li style="margin-bottom:0.4rem">Ask Claude to flag exceptions, not to fix them.</li><li style="margin-bottom:0.4rem">Match the ledger to the bank: missing, extra, and different amounts.</li><li style="margin-bottom:0.4rem">Look for duplicates separately. A bank-to-book match won't find them.</li><li style="margin-bottom:0.4rem">Check coding against the chart of accounts and the capitalization policy.</li><li style="margin-bottom:0.4rem">Ask for a tie-out with the arithmetic shown.</li><li style="margin-bottom:0.4rem">Verify the beginning balance, ending balance, and totals against the bank statement yourself.</li><li style="margin-bottom:0.4rem">Confirm judgment calls (personal expenses, disputes) with the client before changing anything.</li><li style="margin-bottom:0.4rem">Review and edit every client email before it goes out. Claude drafts, the CPA signs off.</li></ol>
+      <h2 class="text-xl font-heading font-bold mb-4">Prompts</h2>
+      <h3 class="font-bold" style="margin-top:1rem">Review the categories</h3>
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">You are helping a CPA review a small business client's monthly books. The client's notes and chart of accounts are in the Project instructions.
 
-        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Existing rules, new tool</h2>
-        <p class="text-lg leading-relaxed mb-6">As of this writing, the AICPA has not adopted an AI-specific ethics rule, and we are not aware of a state board that has. The rules you already follow apply. Competence and due care mean understanding a tool's strengths and limits before relying on it, and remaining responsible for the final work product. Confidentiality means asking whether client information is confidential, whether consent is needed, and whether using a tool discloses it to a third party. For attest clients, AI-related nonattest services can raise independence questions. Check your own state board's rules as well.</p>
-        
-        
-        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Third-party service providers</h2>
-        <p class="text-lg leading-relaxed mb-6">When you put confidential client information into Claude, Anthropic is acting as a third-party service provider. The AICPA Code's guidance on third-party service providers generally calls for either a contract with the provider that protects confidentiality or the client's consent. A firm-administered business plan under Anthropic's Commercial Terms is a far stronger basis for that than a personal account. Read the terms and data processing addendum for the plan you choose, and keep them in your vendor file.</p>
-        
-        
-        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Tax practice: Circular 230 and Section 7216</h2>
-        <p class="text-lg leading-relaxed mb-6">In June 2026 the IRS Office of Professional Responsibility issued guidance on AI for practitioners under Circular 230. Its themes: practitioners remain fully responsible for AI-assisted work, must check facts, citations, and calculations, should use secure firm-approved tools, and must supervise staff use. It also cautions about fees for work AI performed.</p><p class="text-lg leading-relaxed mb-6">Section 7216 is less settled. It restricts disclosure and use of tax return information without the taxpayer's consent. As of this writing the IRS has not said whether sending return information to a generative AI tool is a disclosure that requires consent. Until it does, the conservative approach is to obtain a separate signed consent that meets the requirements of Rev. Proc. 2013-14 before putting return information into any AI tool, offer clients a no-AI option, or remove return information before using the tool. Work out your firm's approach with counsel.</p>
-        
-        
-        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Your security plan already covers this</h2>
-        <p class="text-lg leading-relaxed mb-6">Tax preparers are subject to the FTC Safeguards Rule and need a written information security plan. An AI provider that receives client information is a service provider under that rule, so your plan should name it, record the contractual safeguards, and note when you will reassess it. IRS Publication 4557 is a useful companion.</p>
-        
-        
-        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">A one-page firm AI policy</h2>
-        <p class="text-lg leading-relaxed mb-6">A small firm doesn't need a long policy to start. It needs a short one that people follow. Sources we reviewed consistently include these elements:</p>
-        <ul style="margin:0 0 1.5rem 1.25rem"><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Approved tools and plans, and a rule that client data goes nowhere else</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">What data may be used, what needs anonymizing, and what is never entered</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Client consent and engagement-letter disclosure, drafted with counsel</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Human review of every output before it reaches a client, a regulator, or the IRS</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">A simple record of which tools were used on which engagement and who reviewed</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Fees based on value delivered, not on time the tool saved</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">A named owner and an annual review date</li></ul>
-        
-
-        <div class="section-white" style="margin-top:3rem;padding:2rem;box-shadow:0 10px 25px rgba(0,0,0,0.08);border-top:4px solid var(--primary)">
-          <h2 class="text-2xl font-heading font-bold mb-4">Try It</h2>
-          <p class="text-muted mb-4">Draft your firm's one-page AI policy.</p>
-          <ol style="margin-left:1.25rem"><li class="leading-relaxed" style="margin-bottom:0.6rem">Using the list above, write a first draft of no more than one page. Name your approved plan.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">List the client data your firm handles and sort it into three groups: fine to use, use only after anonymizing, and never enter.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Note the questions you need counsel or your insurer to answer, especially about Section 7216 consent and engagement-letter language.</li></ol>
+Using the ledger file, check every transaction's account against the chart of accounts and the client's notes. Do not change anything. Return a table of only the transactions you think may be miscoded, with: date, payee, amount, current account, suggested account, and your reason. If you aren't sure, say so.</pre>
+        </div><h3 class="font-bold" style="margin-top:1rem">Compare the ledger to the bank</h3>
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Now match the ledger to the bank statement by date, description, and amount. Return three tables: items on the bank statement but not in the ledger, items in the ledger but not on the bank statement, and items where the amounts differ. Then list any transactions that look like possible duplicates, with your reason.</pre>
+        </div><h3 class="font-bold" style="margin-top:1rem">Ask for a tie-out</h3>
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Give me a tie-out: the bank's beginning balance, total deposits, total withdrawals, and ending balance from the statement; the same figures calculated from the ledger; and the difference. Then show whether the items you flagged fully explain the difference. Show your arithmetic.</pre>
+        </div><h3 class="font-bold" style="margin-top:1rem">Draft the client email</h3>
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Draft a short, friendly email to Dana listing the items she needs to confirm or correct for October, in plain English. Don't suggest journal entries. Keep it under 200 words.</pre>
         </div>
-
-        <h2 class="text-2xl font-heading font-bold" style="margin:3rem 0 1rem">Check Your Understanding</h2>
-        <p class="text-muted mb-6">Answer each question yourself, then open it to compare.</p>
-        
-        <details class="card" style="margin-bottom:0.75rem">
-          <summary style="cursor:pointer;font-weight:700">1. Has the IRS said whether sending tax return information to an AI tool requires Section 7216 consent?</summary>
-          <p class="text-muted" style="margin-top:0.75rem">Not as of this writing. The conservative approach is a separate signed consent meeting Rev. Proc. 2013-14, a no-AI option, or removing return information first.</p>
-        </details>
-        <details class="card" style="margin-bottom:0.75rem">
-          <summary style="cursor:pointer;font-weight:700">2. Under the Safeguards Rule, what is Anthropic to your firm if you send it client information?</summary>
-          <p class="text-muted" style="margin-top:0.75rem">A service provider your written information security plan should name and oversee by contract.</p>
-        </details>
-        <details class="card" style="margin-bottom:0.75rem">
-          <summary style="cursor:pointer;font-weight:700">3. What two routes does the AICPA's third-party provider guidance generally offer?</summary>
-          <p class="text-muted" style="margin-top:0.75rem">A contract with the provider that protects confidentiality, or the client's consent.</p>
-        </details>
-
-        <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
-          <a href="claude-for-cpas-everyday-workflows.html" class="btn-outline">&larr; Lesson 6: Five Everyday Accounting Workflows</a>
-          <a href="claude-for-cpas-first-30-days.html" class="btn-primary">Lesson 8: Your First 30 Days &rarr;</a>
-        </nav>
+      <p class="text-xs text-muted" style="margin-top:2rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC. This course is educational. It is not legal, tax, or ethics advice, and it does not award CPE credit. Claude's features, plans, and terms change often: confirm current details at claude.com and with Anthropic's published terms, and confirm professional obligations with your state board, the AICPA Code, and your own counsel.</p>
     </article>
   </div>
 
-  <section class="section-muted section">
-    <div class="container text-center">
-      <h2 class="text-2xl font-heading font-bold mb-4">Questions About the Course?</h2>
-      <p class="text-muted max-w-2xl mx-auto mb-8">If something in a lesson is unclear or out of date, tell us. We update the material as Claude changes.</p>
-      <a href="mailto:contact@makeboldsolutions.com?subject=Claude%20for%20CPAs%20course" class="btn-outline btn-large">Email Us</a>
-      <p class="text-xs text-muted max-w-3xl mx-auto" style="margin-top:2.5rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC. This course is educational. It is not legal, tax, or ethics advice, and it does not award CPE credit. Claude's features, plans, and terms change often: confirm current details at claude.com and with Anthropic's published terms, and confirm professional obligations with your state board, the AICPA Code, and your own counsel.</p>
-    </div>
-  </section>
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">

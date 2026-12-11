@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
-  <meta name="description" content="Prompts and a checklist from Module 2 of the Claude for CPAs course.">
+  <meta name="description" content="Prompts and a checklist from Lesson 8 of the Claude for CPAs course.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas-module-2-handout.html">
+  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas-hands-on-month-end-close-handout.html">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Make Bold Solutions">
-  <meta property="og:title" content="Module 2 Handout: Month-End Close Prompts and Checklist | Claude for CPAs | Make Bold Solutions">
-  <meta property="og:description" content="Prompts and a checklist from Module 2 of the Claude for CPAs course.">
-  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-module-2-handout.html">
+  <meta property="og:title" content="Lesson 8 Handout: Month-End Close Prompts and Checklist | Claude for CPAs | Make Bold Solutions">
+  <meta property="og:description" content="Prompts and a checklist from Lesson 8 of the Claude for CPAs course.">
+  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-hands-on-month-end-close-handout.html">
   <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
   <meta property="og:image:alt" content="Make Bold Solutions logo">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter/X -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Module 2 Handout: Month-End Close Prompts and Checklist | Claude for CPAs | Make Bold Solutions">
-  <meta name="twitter:description" content="Prompts and a checklist from Module 2 of the Claude for CPAs course.">
+  <meta name="twitter:title" content="Lesson 8 Handout: Month-End Close Prompts and Checklist | Claude for CPAs | Make Bold Solutions">
+  <meta name="twitter:description" content="Prompts and a checklist from Lesson 8 of the Claude for CPAs course.">
   <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
 
   <!-- Schema.org LocalBusiness -->
@@ -33,27 +33,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <title>Module 2 Handout: Month-End Close Prompts and Checklist | Claude for CPAs | Make Bold Solutions</title>
+  <title>Lesson 8 Handout: Month-End Close Prompts and Checklist | Claude for CPAs | Make Bold Solutions</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <style>
-    .m1-step { margin-top:3rem }
-    .m1-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
-    .m1-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
-    .m1-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
-    .m1-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
-    .m1-q { margin-bottom:1.5rem }
-    .m1-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
-    .m1-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
-    .m1-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
-    .m1-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
-    .m1-cert.show { display:block }
-    .m1-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
     @media print {
-      body.print-cert > *:not(.m1-print-root) { display:none !important }
-      body.print-cert .m1-print-root > *:not(.m1-cert) { display:none !important }
-      body.print-cert .m1-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
       body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
     }
   </style>
@@ -142,11 +144,11 @@
 
   <div class="container section">
     <article class="max-w-3xl mx-auto">
-      <p class="text-xs uppercase tracking-widest text-primary font-bold">Claude for CPAs &middot; Module 2</p>
-      <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0 1.5rem">Module 2 Handout: Month-End Close Prompts and Checklist</h1>
+      <p class="text-xs uppercase tracking-widest text-primary font-bold">Claude for CPAs &middot; Lesson 8</p>
+      <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0 1.5rem">Lesson 8 Handout: Month-End Close Prompts and Checklist</h1>
       <div class="no-print flex gap-4" style="margin-bottom:2rem">
         <button type="button" class="btn-primary" onclick="document.body.classList.add('print-handout');window.print();document.body.classList.remove('print-handout')">Print or Save as PDF</button>
-        <a href="claude-for-cpas-module-2.html" class="btn-outline">&larr; Back to Module 2</a>
+        <a href="claude-for-cpas-hands-on-month-end-close.html" class="btn-outline">&larr; Back to Lesson 8</a>
       </div>
       <h2 class="text-xl font-heading font-bold mb-4">Month-End Close Checklist</h2>
       <ol style="margin-left:1.25rem;margin-bottom:2rem"><li style="margin-bottom:0.4rem">Use fictional or approved data only, in a firm-approved Claude plan.</li><li style="margin-bottom:0.4rem">Give Claude the client's policies: basis of accounting, capitalization, depreciation, and accrual threshold.</li><li style="margin-bottom:0.4rem">Start with a close checklist, and correct it before Claude does any work.</li><li style="margin-bottom:0.4rem">Reconcile the bank. Separate timing differences from items that need an entry.</li><li style="margin-bottom:0.4rem">Don't stop at the bank rec. Review every bill, contract, and invoice for cutoff and classification.</li><li style="margin-bottom:0.4rem">Check for prepaid expenses, unearned deposits, unrecorded payables, and depreciation.</li><li style="margin-bottom:0.4rem">Keep Claude in suggest mode: proposed entries only, never posted by Claude.</li><li style="margin-bottom:0.4rem">Check each entry for account, amount, period, and supporting document, not just that it balances.</li><li style="margin-bottom:0.4rem">Recompute the reconciliation and any calculations yourself.</li><li style="margin-bottom:0.4rem">Review the client memo before it goes out. Claude drafts, the CPA signs off.</li></ol>
@@ -154,25 +156,25 @@
       <h3 class="font-bold" style="margin-top:1rem">Draft the close checklist</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">You are helping a CPA close a small business client's November books on the accrual basis for the first time. The client's notes and chart of accounts are in the Project instructions, and three files are attached.
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">You are helping a CPA close a small business client's November books on the accrual basis for the first time. The client's notes and chart of accounts are in the Project instructions, and three files are attached.
 
 Draft a month-end close checklist for this client, in the order you'd do it. For each step, say which file you'd use. Don't do any of the steps yet.</pre>
         </div><h3 class="font-bold" style="margin-top:1rem">Reconcile the bank</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Prepare the November bank reconciliation. Start from the bank's ending balance and the ledger's ending balance. List every reconciling item and classify each as either a timing difference (no entry needed) or an item that needs a journal entry, with your reason. Show the adjusted bank balance and adjusted book balance, and confirm whether they agree. Show your arithmetic.</pre>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Prepare the November bank reconciliation. Start from the bank's ending balance and the ledger's ending balance. List every reconciling item and classify each as either a timing difference (no entry needed) or an item that needs a journal entry, with your reason. Show the adjusted bank balance and adjusted book balance, and confirm whether they agree. Show your arithmetic.</pre>
         </div><h3 class="font-bold" style="margin-top:1rem">Review cutoff, accruals, and classification</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Now review the documents file against the ledger. For each document, decide whether November's books reflect it correctly on the accrual basis: is the expense or revenue in the right period, the right account, and the right amount? Apply the client's capitalization, depreciation, and $500 accrual threshold notes. List only the items that need an adjustment, with your reason, and say if you're unsure about any.</pre>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Now review the documents file against the ledger. For each document, decide whether November's books reflect it correctly on the accrual basis: is the expense or revenue in the right period, the right account, and the right amount? Apply the client's capitalization, depreciation, and $500 accrual threshold notes. List only the items that need an adjustment, with your reason, and say if you're unsure about any.</pre>
         </div><h3 class="font-bold" style="margin-top:1rem">Propose the adjusting entries</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Draft proposed adjusting journal entries for everything you identified, as a table with: entry number, date, account, debit, credit, and a one-line explanation with the supporting document. Use only accounts from the chart of accounts. Confirm that each entry balances and give total debits and credits. These are proposals for my review; do not describe them as final.</pre>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Draft proposed adjusting journal entries for everything you identified, as a table with: entry number, date, account, debit, credit, and a one-line explanation with the supporting document. Use only accounts from the chart of accounts. Confirm that each entry balances and give total debits and credits. These are proposals for my review; do not describe them as final.</pre>
         </div><h3 class="font-bold" style="margin-top:1rem">Draft the close memo</h3>
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Draft a short, plain-English note to Dana summarizing the November adjustments and why each was needed, and listing anything she should do differently in December. Don't include the journal entry detail. Keep it under 250 words.</pre>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Draft a short, plain-English note to Dana summarizing the November adjustments and why each was needed, and listing anything she should do differently in December. Don't include the journal entry detail. Keep it under 250 words.</pre>
         </div>
       <p class="text-xs text-muted" style="margin-top:2rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC. This course is educational. It is not legal, tax, or ethics advice, and it does not award CPE credit. Claude's features, plans, and terms change often: confirm current details at claude.com and with Anthropic's published terms, and confirm professional obligations with your state board, the AICPA Code, and your own counsel.</p>
     </article>

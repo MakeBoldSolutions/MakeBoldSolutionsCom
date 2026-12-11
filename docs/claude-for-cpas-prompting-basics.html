@@ -37,6 +37,28 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
   <nav class="nav" id="site-nav">
     <div class="container">
       <div class="nav-inner">
@@ -121,17 +143,17 @@
   </script>
   <div class="section-dark header-accent page-header">
     <div class="container" style="position:relative;z-index:1">
-      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Lesson 3 of 8</span>
+      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Part 1: The Basics &middot; Lesson 3 of 10</span>
       <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">Prompting Like a Reviewer</h1>
       <p class="text-xl text-white-80 max-w-2xl">A simple structure for prompts that produce usable first drafts, with accounting examples and techniques for iterating rather than starting over.</p>
-      <p class="text-sm text-white-70" style="margin-top:1rem">25 min read &middot; Last verified December 2026</p>
+      <p class="text-sm text-white-70" style="margin-top:1rem">Reading &middot; 25 min &middot; Last verified December 2026</p>
     </div>
   </div>
 
   <div class="container section">
     <article class="max-w-3xl mx-auto">
       <div class="section-muted" style="padding:1.5rem 2rem;margin-bottom:1rem">
-        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll learn to</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll</h2>
         <ul style="list-style:none">
             <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
               <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
@@ -158,7 +180,7 @@
         
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">You are helping a CPA firm prepare monthly management reporting for a small manufacturing client (about $8M revenue, 40 employees).
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">You are helping a CPA firm prepare monthly management reporting for a small manufacturing client (about $8M revenue, 40 employees).
 
 Below is a table of October actual vs. budget by account, with variances. Management already told us: a large customer order shipped early in October, and a raw materials price increase took effect October 1.
 
@@ -176,7 +198,7 @@ Write variance commentary for the owner, who is not an accountant.
         
         <div style="margin:1.25rem 0 1.75rem">
           <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
-          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted, #f5f5f4);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Before your answer, list any assumptions you made. After your answer, list anything that should be verified against a primary source, with what to check.</pre>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Before your answer, list any assumptions you made. After your answer, list anything that should be verified against a primary source, with what to check.</pre>
         </div>
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Iterate instead of starting over</h2>
         <p class="text-lg leading-relaxed mb-6">The first answer is a starting point. Reply in the same conversation with specific corrections, just as you would mark up a draft: make the second paragraph shorter, the owner already knows about the price increase, use our standard phrasing for timing differences. Claude keeps the whole conversation in view, so each round gets closer.</p><p class="text-lg leading-relaxed mb-6">If a conversation goes badly off track, start a new one rather than arguing with it. Long, confused conversations tend to produce confused answers.</p>
@@ -186,13 +208,11 @@ Write variance commentary for the owner, who is not an accountant.
         <p class="text-lg leading-relaxed mb-6">If you have a paragraph of commentary, an email, or a memo that is exactly the style you want, paste it in (with client details removed) and say: match this style. One good example often does more than a paragraph of instructions about tone.</p>
         
         
-
-        <div class="section-white" style="margin-top:3rem;padding:2rem;box-shadow:0 10px 25px rgba(0,0,0,0.08);border-top:4px solid var(--primary)">
+        <div class="cc-box" style="margin-top:3rem">
           <h2 class="text-2xl font-heading font-bold mb-4">Try It</h2>
           <p class="text-muted mb-4">Use a made-up company and a small budget-vs-actual table you create yourself.</p>
           <ol style="margin-left:1.25rem"><li class="leading-relaxed" style="margin-bottom:0.6rem">Ask Claude for variance commentary with a one-line prompt. Save the result.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Ask again in a new conversation using the structured example above as a model. Include at least one fact about the business.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Compare the two. Then reply to the better one with two specific corrections and see how it revises.</li></ol>
         </div>
-
         <h2 class="text-2xl font-heading font-bold" style="margin:3rem 0 1rem">Check Your Understanding</h2>
         <p class="text-muted mb-6">Answer each question yourself, then open it to compare.</p>
         
@@ -208,6 +228,7 @@ Write variance commentary for the owner, who is not an accountant.
           <summary style="cursor:pointer;font-weight:700">3. When should you start a new conversation instead of continuing?</summary>
           <p class="text-muted" style="margin-top:0.75rem">When the conversation has gone off track or become long and confused. A clean start with a better prompt is usually faster.</p>
         </details>
+
 
         <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
           <a href="claude-for-cpas-getting-set-up.html" class="btn-outline">&larr; Lesson 2: Choosing the Right Plan and Settings</a>

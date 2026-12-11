@@ -37,6 +37,28 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
   <nav class="nav" id="site-nav">
     <div class="container">
       <div class="nav-inner">
@@ -121,17 +143,17 @@
   </script>
   <div class="section-dark header-accent page-header">
     <div class="container" style="position:relative;z-index:1">
-      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Lesson 2 of 8</span>
+      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Part 1: The Basics &middot; Lesson 2 of 10</span>
       <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">Choosing the Right Plan and Settings</h1>
       <p class="text-xl text-white-80 max-w-2xl">The difference between consumer and business plans, why that matters for client data, and the settings to check before anyone at the firm uses Claude for work.</p>
-      <p class="text-sm text-white-70" style="margin-top:1rem">20 min read &middot; Last verified December 2026</p>
+      <p class="text-sm text-white-70" style="margin-top:1rem">Reading &middot; 20 min &middot; Last verified December 2026</p>
     </div>
   </div>
 
   <div class="container section">
     <article class="max-w-3xl mx-auto">
       <div class="section-muted" style="padding:1.5rem 2rem;margin-bottom:1rem">
-        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll learn to</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll</h2>
         <ul style="list-style:none">
             <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
               <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
@@ -153,7 +175,7 @@
         
         
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Why that matters for client data</h2>
-        <p class="text-lg leading-relaxed mb-6">Under the consumer terms as updated in 2025, conversations are used to train future models if the user allows it, and are kept up to 5 years if allowed or 30 days if not. Under the commercial terms, Anthropic may not train models on customer content, and the account is administered by the firm rather than an individual.</p><p class="text-lg leading-relaxed mb-6">That difference maps directly to your obligations. The AICPA Code's confidentiality rule and its guidance on third-party service providers, and the FTC Safeguards Rule's requirement to oversee service providers by contract, both point toward a firm-controlled business agreement. Lesson 7 covers the rules in more detail. The practical conclusion is simple:</p>
+        <p class="text-lg leading-relaxed mb-6">Under the consumer terms as updated in 2025, conversations are used to train future models if the user allows it, and are kept up to 5 years if allowed or 30 days if not. Under the commercial terms, Anthropic may not train models on customer content, and the account is administered by the firm rather than an individual.</p><p class="text-lg leading-relaxed mb-6">That difference maps directly to your obligations. The AICPA Code's confidentiality rule and its guidance on third-party service providers, and the FTC Safeguards Rule's requirement to oversee service providers by contract, both point toward a firm-controlled business agreement. Lesson 9 covers the rules in more detail. The practical conclusion is simple:</p>
         <ul style="margin:0 0 1.5rem 1.25rem"><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Never put confidential client information or tax return information into a personal Free, Pro, or Max account</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">A small firm should start with a Team plan, administered by the firm</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Firms with health information or larger compliance needs should look at Enterprise</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Until your firm has an approved plan, practice only with made-up or anonymized data</li></ul>
         
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Settings to check</h2>
@@ -164,13 +186,11 @@
         <p class="text-lg leading-relaxed mb-6">Claude runs in a web browser at claude.ai, in desktop apps for Windows and Mac, and on mobile. The desktop app adds features that can work with files on your computer, covered in Lesson 4. Claude is also available as an add-in for Excel, Word, and PowerPoint. Availability of specific features varies by plan, so confirm what your plan includes before building a workflow around it.</p>
         
         
-
-        <div class="section-white" style="margin-top:3rem;padding:2rem;box-shadow:0 10px 25px rgba(0,0,0,0.08);border-top:4px solid var(--primary)">
+        <div class="cc-box" style="margin-top:3rem">
           <h2 class="text-2xl font-heading font-bold mb-4">Try It</h2>
           <p class="text-muted mb-4">Do a ten-minute settings review.</p>
           <ol style="margin-left:1.25rem"><li class="leading-relaxed" style="margin-bottom:0.6rem">Open Settings in your Claude account and find the Privacy section. Write down how the model-training setting is currently set.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Find Anthropic's privacy and terms pages linked from the app, and note which terms govern your plan: Consumer or Commercial.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Write a one-paragraph note to your firm's partners recommending which plan the firm should use for client work and why.</li></ol>
         </div>
-
         <h2 class="text-2xl font-heading font-bold" style="margin:3rem 0 1rem">Check Your Understanding</h2>
         <p class="text-muted mb-6">Answer each question yourself, then open it to compare.</p>
         
@@ -186,6 +206,7 @@
           <summary style="cursor:pointer;font-weight:700">3. Why avoid rating responses in conversations that contain client material?</summary>
           <p class="text-muted" style="margin-top:0.75rem">Feedback can send the conversation to Anthropic, separately from your training setting.</p>
         </details>
+
 
         <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
           <a href="claude-for-cpas-what-is-claude.html" class="btn-outline">&larr; Lesson 1: What Claude Is, and What It Isn't</a>
