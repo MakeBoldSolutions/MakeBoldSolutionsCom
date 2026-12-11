@@ -1763,6 +1763,10 @@ const courseCss = `
     .cc-cert.show { display:block }
     .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
     .cc-done { color:#2f7d32; font-weight:700 }
+    .cc-bar { height:0.6rem; background:var(--muted); margin:0.75rem 0 1.25rem; overflow:hidden }
+    .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
+    .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
+    .cc-num.is-done { background:#2f7d32 !important }
     @media print {
       body.print-cert > *:not(.cc-print-root) { display:none !important }
       body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
@@ -1772,6 +1776,11 @@ const courseCss = `
   </style>`;
 
 const quizKey = (lesson) => `mbs-claude-cpas-quiz-${lesson.slug}`;
+const doneKey = (lesson) => `mbs-claude-cpas-done-${lesson.slug}`;
+// Progress map for client scripts: one entry per lesson, in order.
+const progressData = () => JSON.stringify(course.lessons.map(l => ({ done: doneKey(l), quiz: l.type === 'handsOn' ? quizKey(l) : null, href: lessonFile(l) })));
+const progressFn = `
+    function lessonDone(l) { try { return localStorage.getItem(l.done) === '1' || (l.quiz && localStorage.getItem(l.quiz) === 'passed'); } catch (e) { return false; } }`;
 const handsOnLessons = () => course.lessons.filter(l => l.type === 'handsOn');
 const lessonNumber = (lesson) => course.lessons.indexOf(lesson) + 1;
 const handoutFile = (lesson) => `${course.slug}-${lesson.handout.slug}.html`;
@@ -1795,13 +1804,14 @@ function buildCourseHome() {
   const parts = c.parts.map((pt, pi) => `
       <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">${escapeHtml(pt.title)}</h3>
       <div style="display:grid;gap:1rem">${c.lessons.filter(l => l.part === pi).map(l => `
-        <a href="${lessonFile(l)}" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit${l.type === 'handsOn' ? ';border-top:4px solid var(--primary)' : ''}">
-          <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">${lessonNumber(l)}</div>
+        <a href="${lessonFile(l)}" data-lesson="${lessonNumber(l) - 1}" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit${l.type === 'handsOn' ? ';border-top:4px solid var(--primary)' : ''}">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">${lessonNumber(l)}</div>
           <div style="flex-grow:1">
             <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">${escapeHtml(l.title)}</h4>
             <p class="text-muted" style="margin-bottom:0.5rem">${escapeHtml(l.summary)}</p>
             <span class="text-xs font-bold uppercase tracking-wider text-primary">${lessonMeta(l)} &rarr;</span>
           </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
         </a>`).join('')}
       </div>`).join('');
 
@@ -1827,6 +1837,23 @@ function buildCourseHome() {
     boxes.forEach(function (b) { b.addEventListener('change', ready); });
     ready();
   })();
+  (function () {
+    var lessons = ${progressData()};${progressFn}
+    var count = 0, next = -1;
+    lessons.forEach(function (l, i) {
+      var d = lessonDone(l);
+      if (d) count++; else if (next < 0) next = i;
+      var card = document.querySelector('[data-lesson="' + i + '"]');
+      if (card && d) { card.querySelector('.cc-tick').hidden = false; card.querySelector('.cc-num').classList.add('is-done'); }
+    });
+    document.getElementById('progress-text').textContent = count + ' of ' + lessons.length + ' lessons complete';
+    document.getElementById('progress-bar').style.width = (100 * count / lessons.length) + '%';
+    ['progress-continue', 'hero-continue'].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (count === lessons.length) { btn.textContent = 'Review the Course'; btn.href = lessons[0].href; }
+      else if (count > 0) { btn.textContent = 'Continue with Lesson ' + (next + 1); btn.href = lessons[next].href; }
+    });
+  })();
   </script>`;
 
   return htmlHead(c.seoTitle, c.seoDescription, coursePageFile(), { robots: 'noindex, nofollow' })
@@ -1834,7 +1861,7 @@ function buildCourseHome() {
     + navigation('') + courseGate()
     + courseHeader(escapeHtml(c.header.kicker), c.header.heading, c.header.subtitle, `
       <div style="margin-top:2rem">
-        <a href="${lessonFile(c.lessons[0])}" class="btn-primary btn-large">Start Lesson 1</a>
+        <a href="${lessonFile(c.lessons[0])}" id="hero-continue" class="btn-primary btn-large">Start Lesson 1</a>
       </div>`) + `
 
   <div class="container section">
@@ -1844,6 +1871,17 @@ function buildCourseHome() {
       <div class="grid grid-4" style="gap:1rem;margin-top:2rem">${facts}
       </div>
       <p class="text-xs text-muted" style="margin-top:1rem">Content last verified ${escapeHtml(c.verifiedOn)}.</p>
+
+      <section class="cc-step cc-box" id="progress">
+        <h2 class="text-2xl font-heading font-bold mb-2">Your Progress</h2>
+        <p class="text-muted" id="progress-text">0 of ${c.lessons.length} lessons complete</p>
+        <div class="cc-bar" aria-hidden="true"><span id="progress-bar"></span></div>
+        <div class="flex flex-col sm-flex-row gap-4" style="flex-wrap:wrap">
+          <a href="${lessonFile(c.lessons[0])}" id="progress-continue" class="btn-primary">Start Lesson 1</a>
+          <a href="${lessonFile(c.lessons[c.lessons.length - 1])}#course-complete" class="btn-outline">Get Your Certificate</a>
+        </div>
+        <p class="text-xs text-muted" style="margin-top:1rem">Progress and quiz results are saved in this browser only. Switching browsers or devices, or clearing site data, starts you over.</p>
+      </section>
 
       <section class="cc-step cc-box" id="readiness">
         <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(r.heading)}</h2>
@@ -2029,6 +2067,7 @@ function handsOnBody(m) {
       if (score >= passMark) {
         out.textContent = 'You scored ' + score + ' of ' + answers.length + '. You passed. Continue to the next lesson.';
         try { localStorage.setItem(KEY, 'passed'); } catch (e) {}
+        window.dispatchEvent(new Event('cc-quiz-passed'));
       } else {
         out.textContent = 'You scored ' + score + ' of ' + answers.length + '. You need ' + passMark + ' to pass. Questions marked in red need another look.';
       }
@@ -2130,6 +2169,32 @@ function buildLesson(lesson, index) {
   const body = isHandsOn ? handsOnBody(lesson) : { html: readingBody(lesson), script: '' };
   const done = next ? { html: '', script: '' } : completionSection();
 
+  const lessonData = JSON.stringify({ done: doneKey(lesson), quiz: isHandsOn ? quizKey(lesson) : null });
+  const markDone = `
+        <div class="cc-result" id="lesson-done-box" style="margin-top:3rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <span id="lesson-done-text" style="flex-grow:1">${isHandsOn ? 'Pass the quiz above to complete this lesson.' : 'Finished reading? Mark this lesson complete to track your progress.'}</span>
+          ${isHandsOn ? '' : '<button type="button" id="lesson-done-btn" class="btn-primary">Mark Lesson Complete</button>'}
+        </div>`;
+  const markScript = `
+  <script>
+  (function () {
+    var l = ${lessonData};${progressFn}
+    var text = document.getElementById('lesson-done-text');
+    var btn = document.getElementById('lesson-done-btn');
+    function render() {
+      var d = lessonDone(l);
+      if (d) { text.innerHTML = '<span class="cc-done">&#10003; Lesson complete.</span>'; }
+      if (btn) { btn.textContent = d ? 'Mark as Not Complete' : 'Mark Lesson Complete'; btn.className = d ? 'btn-outline' : 'btn-primary'; if (!d) text.textContent = 'Finished reading? Mark this lesson complete to track your progress.'; }
+    }
+    if (btn) btn.addEventListener('click', function () {
+      try { if (lessonDone(l)) localStorage.removeItem(l.done); else localStorage.setItem(l.done, '1'); } catch (e) {}
+      render();
+    });
+    window.addEventListener('cc-quiz-passed', render);
+    render();
+  })();
+  </script>`;
+
   const pager = `
         <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
           ${prev ? `<a href="${lessonFile(prev)}" class="btn-outline">&larr; Lesson ${index}: ${escapeHtml(prev.title)}</a>` : `<a href="${coursePageFile()}" class="btn-outline">&larr; Course home</a>`}
@@ -2158,11 +2223,12 @@ function buildLesson(lesson, index) {
         </ul>
       </div>
 ${body.html}
+${markDone}
 ${done.html}
 ${pager}
     </article>
   </div>
-` + courseFooter() + footer() + body.script + done.script + closePage();
+` + courseFooter() + footer() + body.script + done.script + markScript + closePage();
 }
 
 function buildLessonHandout(lesson) {

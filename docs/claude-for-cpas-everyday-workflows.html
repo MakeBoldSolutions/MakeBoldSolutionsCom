@@ -52,6 +52,10 @@
     .cc-cert.show { display:block }
     .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
     .cc-done { color:#2f7d32; font-weight:700 }
+    .cc-bar { height:0.6rem; background:var(--muted); margin:0.75rem 0 1.25rem; overflow:hidden }
+    .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
+    .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
+    .cc-num.is-done { background:#2f7d32 !important }
     @media print {
       body.print-cert > *:not(.cc-print-root) { display:none !important }
       body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
@@ -219,6 +223,11 @@
           <p class="text-muted" style="margin-top:0.75rem">The responsible reviewer. Claude's pass is an additional check, not the review.</p>
         </details>
 
+        <div class="cc-result" id="lesson-done-box" style="margin-top:3rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <span id="lesson-done-text" style="flex-grow:1">Finished reading? Mark this lesson complete to track your progress.</span>
+          <button type="button" id="lesson-done-btn" class="btn-primary">Mark Lesson Complete</button>
+        </div>
+
 
         <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
           <a href="claude-for-cpas-projects-and-skills.html" class="btn-outline">&larr; Lesson 6: Projects and Skills: Making Work Repeatable</a>
@@ -276,5 +285,24 @@
       </div>
     </div>
   </footer>
+  <script>
+  (function () {
+    var l = {"done":"mbs-claude-cpas-done-everyday-workflows","quiz":null};
+    function lessonDone(l) { try { return localStorage.getItem(l.done) === '1' || (l.quiz && localStorage.getItem(l.quiz) === 'passed'); } catch (e) { return false; } }
+    var text = document.getElementById('lesson-done-text');
+    var btn = document.getElementById('lesson-done-btn');
+    function render() {
+      var d = lessonDone(l);
+      if (d) { text.innerHTML = '<span class="cc-done">&#10003; Lesson complete.</span>'; }
+      if (btn) { btn.textContent = d ? 'Mark as Not Complete' : 'Mark Lesson Complete'; btn.className = d ? 'btn-outline' : 'btn-primary'; if (!d) text.textContent = 'Finished reading? Mark this lesson complete to track your progress.'; }
+    }
+    if (btn) btn.addEventListener('click', function () {
+      try { if (lessonDone(l)) localStorage.removeItem(l.done); else localStorage.setItem(l.done, '1'); } catch (e) {}
+      render();
+    });
+    window.addEventListener('cc-quiz-passed', render);
+    render();
+  })();
+  </script>
 </body>
 </html>
