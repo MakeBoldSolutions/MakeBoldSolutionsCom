@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <meta name="description" content="The basics to know before Lesson 1: what Claude is, the browser versus the desktop app, how chats and Projects work, what files and tools it can use, and a glossary of the terms you'll see in this course.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas-claude-101.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Make Bold Solutions">
+  <meta property="og:title" content="Claude 101: What Is Claude? | Claude for CPAs | Make Bold Solutions">
+  <meta property="og:description" content="The basics to know before Lesson 1: what Claude is, the browser versus the desktop app, how chats and Projects work, what files and tools it can use, and a glossary of the terms you'll see in this course.">
+  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas-claude-101.html">
+  <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
+  <meta property="og:image:alt" content="Make Bold Solutions logo">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter/X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Claude 101: What Is Claude? | Claude for CPAs | Make Bold Solutions">
+  <meta name="twitter:description" content="The basics to know before Lesson 1: what Claude is, the browser versus the desktop app, how chats and Projects work, what files and tools it can use, and a glossary of the terms you'll see in this course.">
+  <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Make Bold Solutions","description":"Fractional CFO and strategic financial leadership for small businesses, sole proprietors, and nonprofits in Wichita, Kansas.","url":"https://makeboldsolutions.com","email":"contact@makeboldsolutions.com","sameAs":["https://www.linkedin.com/company/makeboldsolutions/"],"address":{"@type":"PostalAddress","addressLocality":"Wichita","addressRegion":"KS","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Wichita"},{"@type":"State","name":"Kansas"}],"founder":[{"@type":"Person","name":"Lesley Hazleton, CPA","jobTitle":"Owner","award":"2023 Wichita Business Journal CFO of the Year","sameAs":["https://www.linkedin.com/in/lesleyhazleton/"]},{"@type":"Person","name":"Mark Hazleton","jobTitle":"Owner","sameAs":["https://www.linkedin.com/in/markhazleton/"]}],"knowsAbout":["Fractional CFO","Financial Leadership","Tax Planning","Corporate Controller","Nonprofit Finance"]}</script>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="theme-color" content="#982407">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Claude 101: What Is Claude? | Claude for CPAs | Make Bold Solutions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    .cc-bar { height:0.6rem; background:var(--muted); margin:0.75rem 0 1.25rem; overflow:hidden }
+    .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
+    .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
+    .cc-num.is-done { background:#2f7d32 !important }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
+  <nav class="nav" id="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="logo-nav.svg" alt="Make Bold Solutions" loading="eager" style="height:3.5rem;width:auto">
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <div class="nav-item">
+              <a href="services-cfo.html" class="nav-link">Services <span class="nav-caret"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
+              <div class="nav-dropdown">
+                <a href="fractional-cfo.html" class="nav-dropdown-link">Fractional CFO</a>
+                <a href="projects.html" class="nav-dropdown-link">Projects</a>
+                <a href="interim-cfo.html" class="nav-dropdown-link">Interim CFO</a>
+                <a href="startup-middle-market.html" class="nav-dropdown-link">Start-up &amp; Middle Market Support</a>
+              </div>
+            </div>
+            <a href="about.html" class="nav-link">Our Firm</a>
+            <a href="contact.html" class="nav-cta">Get in Touch</a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-panel" onclick="
+          var nav = document.getElementById('site-nav');
+          var open = nav.classList.toggle('nav-open');
+          this.setAttribute('aria-expanded', open);
+          this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          this.innerHTML = open ? '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M18 6 6 18&quot;/><path d=&quot;m6 6 12 12&quot;/></svg>' : '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;12&quot; y2=&quot;12&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;6&quot; y2=&quot;6&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;18&quot; y2=&quot;18&quot;/></svg>';
+        "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+      <div class="container">
+        <a href="index.html" class="mobile-nav-link">Home <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="services-cfo.html" class="mobile-nav-link">Services <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="fractional-cfo.html" class="mobile-nav-sublink">Fractional CFO</a>
+              <a href="projects.html" class="mobile-nav-sublink">Projects</a>
+              <a href="interim-cfo.html" class="mobile-nav-sublink">Interim CFO</a>
+              <a href="startup-middle-market.html" class="mobile-nav-sublink">Start-up &amp; Middle Market Support</a>
+              <a href="about.html" class="mobile-nav-link">Our Firm <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="contact.html" class="mobile-nav-cta">Get in Touch &rarr;</a>
+      </div>
+    </div>
+  </nav>
+  <style>
+    #course-gate { display:none }
+    html.course-locked body > *:not(#course-gate) { display:none !important }
+    html.course-locked #course-gate { display:flex; min-height:100vh; align-items:center; justify-content:center; padding:2rem; background:var(--bg) }
+  </style>
+  <div id="course-gate">
+    <form id="course-gate-form" class="section-white" style="max-width:26rem;width:100%;padding:2.5rem;box-shadow:0 10px 25px rgba(0,0,0,0.1);border-top:4px solid var(--primary);text-align:center">
+      <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
+      <h1 class="text-2xl font-heading font-bold mb-2">Claude for CPAs</h1>
+      <p class="text-sm text-muted mb-6">This course is private. Enter the password you were given.</p>
+      <label for="course-gate-pw" class="text-sm font-bold" style="display:block;text-align:left;margin-bottom:0.4rem">Password</label>
+      <input id="course-gate-pw" type="password" autocomplete="current-password" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);font-size:1rem;margin-bottom:1rem">
+      <button type="submit" class="btn-primary" style="width:100%">Open the Course</button>
+      <p id="course-gate-err" class="text-sm" style="color:var(--primary);margin-top:0.75rem" hidden>That password isn't right. Try again.</p>
+      <p class="text-xs text-muted" style="margin-top:1.5rem">Need access? <a href="mailto:contact@makeboldsolutions.com?subject=Claude%20for%20CPAs%20access" class="card-link">Email us</a>.</p>
+    </form>
+  </div>
+  <script>
+  (function () {
+    var KEY = 'mbs-claude-cpas-access', HASH = '71f7e2255169a4f4e4abbdd3c509a552d935a8c90315c72ea14e60d715c7a2a0';
+    try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
+    document.documentElement.classList.add('course-locked');
+    var form = document.getElementById('course-gate-form');
+    var pw = document.getElementById('course-gate-pw');
+    pw.focus();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw.value)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hex === HASH) {
+          try { localStorage.setItem(KEY, HASH); } catch (e) {}
+          document.documentElement.classList.remove('course-locked');
+        } else {
+          document.getElementById('course-gate-err').hidden = false;
+          pw.select();
+        }
+      });
+    });
+  })();
+  </script>
+  <div class="section-dark header-accent page-header">
+    <div class="container" style="position:relative;z-index:1">
+      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="claude-for-cpas.html" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Before You Start</span>
+      <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">Claude 101: What Is Claude?</h1>
+      <p class="text-xl text-white-80 max-w-2xl">The basics to know before Lesson 1: what Claude is, the browser versus the desktop app, how chats and Projects work, what files and tools it can use, and a glossary of the terms you'll see in this course.</p>
+      <p class="text-sm text-white-70" style="margin-top:1rem">Prerequisite &middot; 25 min &middot; <a href="#glossary" style="color:inherit">Jump to the glossary</a> &middot; Last verified December 2026</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <article class="max-w-3xl mx-auto">
+      <div class="section-muted" style="padding:1.5rem 2rem;margin-bottom:1rem">
+        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this primer you'll</h2>
+        <ul style="list-style:none">
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span>Explain in plain terms what Claude is and who makes it</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span>Know the difference between Claude in the browser, the desktop app, the mobile apps, and the add-ins</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span>Understand how chats, Projects, files, and artifacts fit together</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span>Recognize the tools and settings you'll see in this course, and the words used for them</span>
+            </li>
+        </ul>
+      </div>
+
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">What is Claude?</h2>
+        <p class="text-lg leading-relaxed mb-6">Claude is an AI assistant made by Anthropic, an AI safety and research company. You talk to it in plain English, the way you'd write to a colleague, and it writes back. It can read what you give it (an email, a PDF, a spreadsheet), answer questions about it, draft new material, explain concepts, and work through problems step by step.</p><p class="text-lg leading-relaxed mb-6">Under the hood, Claude is a large language model, or LLM: software trained on a very large body of text to understand and produce language. Lesson 1 explains what that means for accuracy. For now, the key point is that Claude is very good at reading and writing, and it can be confidently wrong, so everything it produces is a draft for you to review.</p><p class="text-lg leading-relaxed mb-6">You use Claude through one account. Your conversations, Projects, memory, and preferences follow you whether you sign in from a browser, the desktop app, or your phone.</p>
+        
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Where you can use Claude</h2>
+        <p class="text-lg leading-relaxed mb-6">There are several ways to reach the same Claude account. They share most features, but a few things only work in certain places:</p>
+        <ul style="margin:0 0 1.5rem 1.25rem"><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">In your web browser, at claude.ai. Nothing to install, and it works on any computer. You get chat, Projects, file uploads, and artifacts. This is the simplest place to start.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">In the desktop app for Windows and Mac (and a beta for Linux). Everything in the browser, plus features that reach your own computer: a keyboard shortcut to open Claude from anywhere, desktop extensions that connect Claude to local files and apps, and a mode that can work directly with folders on your computer. Anthropic introduced that mode as Cowork and now labels it simply Claude in the app, so you may see either name. It requires a paid plan.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">On your phone, with apps for iPhone and Android. Good for quick questions and voice conversations, less suited to reviewing a spreadsheet.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Inside the tools you already use, on paid plans: add-ins for Excel, Word, PowerPoint, and Outlook, and an extension for the Chrome browser.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Claude Code, a tool aimed at software development, also on paid plans. You won't need it for this course.</li></ul>
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Browser or desktop app: which should you use?</h2>
+        <p class="text-lg leading-relaxed mb-6">For this course, either works. Every exercise can be done in the browser at claude.ai: you upload the practice files, ask questions, and review the answers.</p><p class="text-lg leading-relaxed mb-6">Install the desktop app when you want Claude to work with files where they already live, such as a folder of client workpapers, instead of uploading them one at a time. That convenience is also the reason to be careful: anything you let Claude reach on your computer is information you are sharing with it. Lesson 9 covers how to decide what Claude may see.</p>
+        
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Chats and the context window</h2>
+        <p class="text-lg leading-relaxed mb-6">Each conversation with Claude is a chat. Within a chat, Claude remembers everything said so far, so you can refine a draft by replying with corrections rather than starting over. A new chat starts fresh, except for anything carried in by a Project or by memory.</p><p class="text-lg leading-relaxed mb-6">There is a limit to how much Claude can hold in view at once, called the context window. It is large (on some models, roughly the length of several long books), but very long chats and very large files fill it, and quality can drop as a chat gets long and cluttered. When you change topics, start a new chat.</p><p class="text-lg leading-relaxed mb-6">If you want a chat that isn't saved to your history or used for memory, start an incognito chat. It's available on every plan.</p>
+        
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">How Projects work</h2>
+        <p class="text-lg leading-relaxed mb-6">A Project is a workspace for one kind of work. It holds three things: instructions that apply to every chat in it, knowledge files you upload once (a chart of accounts, a style guide, last year's memo), and its own list of chats. Each Project also keeps its own memory, separate from your other work.</p><p class="text-lg leading-relaxed mb-6">Think of a Project as a binder for an engagement or a recurring task. Instead of re-explaining your firm's commentary style in every chat, you write it once in the Project's instructions, and every chat in that Project starts with it.</p><p class="text-lg leading-relaxed mb-6">The Free plan allows up to 5 Projects; paid plans allow more and can hold more knowledge. On Team and Enterprise plans, you can share a Project with colleagues as view-only or editable. You'll build Projects in Lessons 5, 6, and 8.</p>
+        
+        
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">Project instructions (example):
+You are helping a small CPA firm prepare monthly management reports for small-business clients. Write in plain English for owners who are not accountants. Keep commentary to three short paragraphs. Flag any number you could not tie to the files provided. Never invent figures.</pre>
+        </div>
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Files and artifacts</h2>
+        <p class="text-lg leading-relaxed mb-6">You can attach files to a chat or add them to a Project. Claude reads PDFs, Word documents, Excel workbooks, CSV and text files, and images such as screenshots and scanned receipts. In a chat you can attach up to 20 files. PDFs can run up to 1,000 pages; for PDFs of 100 pages or fewer, Claude also looks at charts and images, not just the text. To work with Excel files, the setting that lets Claude create files and run code must be turned on.</p><p class="text-lg leading-relaxed mb-6">When Claude produces something you'd hand to someone, such as a memo, a checklist, a table, or a small calculator, it can appear as an artifact: a document that opens beside the chat, which you can edit, keep improving, and export. Documents export to Word or PDF.</p><p class="text-lg leading-relaxed mb-6">Limits and supported types change, so check Anthropic's help center if a file won't upload.</p>
+        
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Tools Claude can use</h2>
+        <p class="text-lg leading-relaxed mb-6">Beyond reading and writing, Claude can use tools. You'll see these names in Settings and in the + menu of the chat box:</p>
+        <ul style="margin:0 0 1.5rem 1.25rem"><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Web search: Claude looks things up online and cites its sources. Treat its summary of a source as a lead, and read the source itself.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Research (paid plans): a longer investigation that runs many searches and produces a cited report. It uses more of your usage allowance.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Connectors: links to other services, such as Google Drive or Gmail, so Claude can read from them or act in them. Connect only what a task needs, and never a client system without firm approval.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Skills: saved procedures that teach Claude how to do a specific task, such as formatting a workbook or following your engagement-letter template. Claude uses a Skill when the task calls for it. Lesson 6 covers them.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Memory: Claude can remember facts about you and your work across chats. It's on by default for individual plans and can be reviewed or turned off in Settings. On Team and Enterprise plans, the firm's administrators control it.</li></ul>
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Models, plans, and usage limits</h2>
+        <p class="text-lg leading-relaxed mb-6">Claude comes in several models, which differ in capability and speed. As of December 2026, Anthropic's model names include Haiku, Sonnet, Opus, and Fable. Haiku and Sonnet are available on every plan; Opus and Fable require a paid plan. More capable models use up your allowance faster.</p><p class="text-lg leading-relaxed mb-6">Every plan has usage limits that reset on a schedule, currently every five hours and every week. How quickly you reach them depends on the model, the length of your chats, and the size of your files. If you hit a limit mid-task, you'll see when it resets.</p><p class="text-lg leading-relaxed mb-6">Plans fall into two groups: individual plans (Free, Pro, Max, and Ultra) and business plans (Team and Enterprise). The difference that matters most for a CPA firm is not features but which terms govern your data. Lesson 2 explains why client work belongs on a business plan.</p>
+        
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">What this course assumes you can do</h2>
+        <p class="text-lg leading-relaxed mb-6">Before Lesson 1, you should be able to do three things in your own Claude account. The exercise below walks you through them using made-up information only:</p>
+        <ul style="margin:0 0 1.5rem 1.25rem"><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Write a prompt that states the context, the task, and the format you want</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Upload a spreadsheet or PDF and ask a question about it</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Create a Project and give it standing instructions</li></ul>
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem" id="glossary">Glossary</h2>
+        <dl style="display:grid;gap:0;border-top:1px solid var(--border)">
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Anthropic</dt>
+            <dd class="text-muted">The company that makes Claude.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Artifact</dt>
+            <dd class="text-muted">A document, table, or small tool Claude creates that opens beside the chat, where you can edit, reuse, and export it.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Chat</dt>
+            <dd class="text-muted">A single conversation with Claude. Claude remembers everything earlier in the same chat.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Claude</dt>
+            <dd class="text-muted">Anthropic's AI assistant, and the family of AI models behind it.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Claude Code</dt>
+            <dd class="text-muted">A Claude tool aimed at software development. Not needed for this course.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Claude in Chrome</dt>
+            <dd class="text-muted">A browser extension that lets Claude read and act in web pages. Paid plans.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Connector</dt>
+            <dd class="text-muted">A link between Claude and another service, such as Google Drive, that lets Claude read from it or take actions in it.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Context window</dt>
+            <dd class="text-muted">How much text Claude can hold in view at once: the chat so far plus any files and instructions.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Cowork</dt>
+            <dd class="text-muted">The desktop app's mode for working with folders and apps on your computer. Anthropic now labels it simply Claude. Paid plans.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Desktop app</dt>
+            <dd class="text-muted">The installable Claude application for Windows and Mac. It adds features that reach your own computer.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Desktop extension</dt>
+            <dd class="text-muted">An add-on for the desktop app that connects Claude to local files or applications.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Hallucination</dt>
+            <dd class="text-muted">A confident but false answer, such as a citation that doesn't exist. The reason every output needs review.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Incognito chat</dt>
+            <dd class="text-muted">A chat that isn't saved to your history or used for memory.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Large language model (LLM)</dt>
+            <dd class="text-muted">The kind of AI Claude is: software trained on large amounts of text to understand and produce language.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Memory</dt>
+            <dd class="text-muted">Claude's ability to remember facts about you and your work across chats. It can be reviewed and turned off.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Model</dt>
+            <dd class="text-muted">A specific version of Claude, such as Haiku, Sonnet, Opus, or Fable. Models differ in capability, speed, and how fast they use your limits.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Plan</dt>
+            <dd class="text-muted">Your subscription. Individual plans: Free, Pro, Max, Ultra. Business plans: Team, Enterprise.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Project</dt>
+            <dd class="text-muted">A workspace with its own instructions, knowledge files, chats, and memory.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Project instructions</dt>
+            <dd class="text-muted">Standing directions that apply to every chat in a Project.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Project knowledge</dt>
+            <dd class="text-muted">Files uploaded to a Project once and available to every chat in it.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Prompt</dt>
+            <dd class="text-muted">What you type to Claude: your question or instructions, plus any context.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Research</dt>
+            <dd class="text-muted">A paid-plan mode where Claude runs many web searches and writes a cited report.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Skill</dt>
+            <dd class="text-muted">A saved procedure, with optional reference files, that teaches Claude how to do a specific task.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Usage limit</dt>
+            <dd class="text-muted">How much you can use Claude before your allowance resets, currently on five-hour and weekly cycles.</dd>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">Web search</dt>
+            <dd class="text-muted">Claude looking up current information online and citing sources.</dd>
+          </div>
+        </dl>
+        <div class="cc-box" style="margin-top:3rem">
+          <h2 class="text-2xl font-heading font-bold mb-4">Try It: Your First Ten Minutes</h2>
+          <p class="text-muted mb-4">Use made-up information only. Nothing here needs real client data.</p>
+          <ol style="margin-left:1.25rem"><li class="leading-relaxed" style="margin-bottom:0.6rem">Sign in at claude.ai (or create a free account). If you'll ever use this account for work, open Settings, then Privacy, and decide whether your chats may be used to improve Anthropic's models.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Start a chat and write a three-part prompt: context (you're a CPA at a small firm), task (draft a short email asking a client for their December bank statements), and format (under 120 words, friendly, with a bulleted list of what's needed).</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Reply with one correction, such as make it more formal, and watch Claude revise the draft in the same chat.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Make a small made-up spreadsheet (ten rows of dates, descriptions, and deposit or withdrawal amounts), attach it to a new chat, and ask: what is the ending balance, and what are the three largest withdrawals?</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Create a Project called Practice, paste the example Project instructions from this page, and start a chat inside it. Notice that you didn't have to repeat the instructions.</li></ol>
+        </div>
+        <h2 class="text-2xl font-heading font-bold" style="margin:3rem 0 1rem">Check Your Understanding</h2>
+        <p class="text-muted mb-6">Answer each question yourself, then open it to compare.</p>
+        
+        <details class="card" style="margin-bottom:0.75rem">
+          <summary style="cursor:pointer;font-weight:700">1. You need Claude to review a folder of workpapers on your computer without uploading each file. Where would you do that?</summary>
+          <p class="text-muted" style="margin-top:0.75rem">In the desktop app, using the mode that works with folders on your computer (introduced as Cowork). It requires a paid plan, and the folder should contain only information your firm has approved for use with Claude.</p>
+        </details>
+        <details class="card" style="margin-bottom:0.75rem">
+          <summary style="cursor:pointer;font-weight:700">2. What three things does a Project hold?</summary>
+          <p class="text-muted" style="margin-top:0.75rem">Standing instructions, knowledge files, and its own chats (plus its own memory).</p>
+        </details>
+        <details class="card" style="margin-bottom:0.75rem">
+          <summary style="cursor:pointer;font-weight:700">3. Your chat has gone on for a long time and the answers are getting muddled. What should you do?</summary>
+          <p class="text-muted" style="margin-top:0.75rem">Start a new chat. If you need the background again, keep it in a Project's instructions or knowledge so every new chat starts with it.</p>
+        </details>
+        <details class="card" style="margin-bottom:0.75rem">
+          <summary style="cursor:pointer;font-weight:700">4. Claude cites an IRS revenue ruling you've never heard of. What do you do?</summary>
+          <p class="text-muted" style="margin-top:0.75rem">Check it against the primary source before relying on it. Claude can produce plausible citations that don't exist.</p>
+        </details>
+        <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
+          <a href="claude-for-cpas.html" class="btn-outline">&larr; Course home</a>
+          <a href="claude-for-cpas-what-is-claude.html" class="btn-primary">Lesson 1: What Claude Is, and What It Isn't &rarr;</a>
+        </nav>
+    </article>
+  </div>
+
+  <section class="section-muted section">
+    <div class="container text-center">
+      <h2 class="text-2xl font-heading font-bold mb-4">Questions About the Course?</h2>
+      <p class="text-muted max-w-2xl mx-auto mb-8">If something in a lesson is unclear or out of date, tell us. We update the material as Claude changes.</p>
+      <a href="mailto:contact@makeboldsolutions.com?subject=Claude%20for%20CPAs%20course" class="btn-outline btn-large">Email Us</a>
+      <p class="text-xs text-muted max-w-3xl mx-auto" style="margin-top:2.5rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC. This course is educational. It is not legal, tax, or ethics advice, and it does not award CPE credit. Claude's features, plans, and terms change often: confirm current details at claude.com and with Anthropic's published terms, and confirm professional obligations with your state board, the AICPA Code, and your own counsel.</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="margin-bottom:1rem">
+            <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;width:auto;filter:brightness(0) invert(1)" loading="lazy">
+          </div>
+          <p style="font-size:0.875rem;max-width:20rem;line-height:1.6">Strategic financial leadership for small and midsize businesses, sole proprietors, and nonprofits.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+            <a href="fractional-cfo.html" class="footer-link">Fractional CFO</a>
+            <a href="projects.html" class="footer-link">Projects</a>
+            <a href="interim-cfo.html" class="footer-link">Interim CFO</a>
+            <a href="startup-middle-market.html" class="footer-link">Start-up &amp; Middle Market Support</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <div style="display:flex;gap:1rem;margin-bottom:1.5rem">
+            <a href="https://www.linkedin.com/in/lesleyhazleton" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.linkedin.com/company/makeboldsolutions/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Make Bold Solutions on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a>
+          </div>
+          <p class="text-xs" style="color:rgba(245,241,237,0.5);margin-bottom:1.5rem">Wichita, Kansas</p>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.25rem">
+            <p style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--primary);margin-bottom:0.5rem">Our Technical Division</p>
+            <a href="https://makeboldspark.com" target="_blank" rel="noopener noreferrer" class="footer-link" style="color:rgba(245,241,237,0.9);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>&nbsp;Make Bold Spark ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Make Bold Solutions. All rights reserved.</p>
+        <p>Wichita, Kansas &mdash; Serving businesses across the region</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

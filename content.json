@@ -39,7 +39,6 @@
     ],
     "company": [
       { "label": "About Us", "href": "about.html" },
-      { "label": "CFO of the Year", "href": "cfo-of-the-year.html" },
       { "label": "Contact", "href": "contact.html" }
     ],
     "spark": { "label": "Make Bold Spark ↗", "href": "https://makeboldspark.com" }
@@ -47,10 +46,10 @@
   "home": {
     "hero": {
       "badge": "Fractional CFO & Financial Leadership",
-      "headingLine1": "Big Firm Expertise.",
-      "headingLine2": "Small Firm Heart.",
-      "description": "Make Bold Solutions delivers senior-level financial leadership to growing businesses, sole proprietors, and nonprofits. Fractional by design — experienced CFO guidance and hands-on partnership, engaged at the scope and pace your organization needs.",
-      "awardText": "Lesley Hazleton, CPA — Wichita Business Journal CFO of the Year, 2023",
+      "headingLine1": "Strong Foundations.",
+      "headingLine2": "Bold Decisions.",
+      "description": "PwC-trained, Fortune 500-tested financial leadership for growing businesses, sole proprietors, and nonprofits — with the direct, personal attention of a small firm. Fractional by design, engaged at the scope and pace your organization needs.",
+      "credentialText": "Lesley Hazleton, CPA — CFO and senior finance leader for organizations from $11M start-ups to $700M global divisions",
       "ctaPrimary": { "label": "Get in Touch", "href": "contact.html" },
       "ctaSecondary": {
         "label": "Get a Cash Flow Snapshot",
@@ -62,10 +61,10 @@
       }
     },
     "proofBar": [
-      { "value": "30+", "label": "Years Experience", "highlight": false },
+      { "value": "30+", "label": "Years Experience", "highlight": true },
       { "value": "CPA", "label": "Licensed & Certified", "highlight": false },
-      { "value": "2023", "label": "CFO of the Year", "highlight": true },
-      { "value": "PwC", "label": "Alumni", "highlight": false }
+      { "value": "PwC", "label": "Alumni", "highlight": false },
+      { "value": "2023", "label": "WBJ CFO Award", "highlight": false }
     ],
     "services": {
       "heading": "How We Help",
@@ -702,8 +701,8 @@
   "about": {
     "hero": {
       "label": "About the Firm",
-      "headingLine1": "Big-firm experience,",
-      "headingLine2": "boutique-firm care.",
+      "headingLine1": "Senior financial leadership,",
+      "headingLine2": "within reach.",
       "paragraphs": [
         "Make Bold Solutions was founded on a simple belief: every business deserves access to experienced financial leadership — not just the ones big enough to be on a typical accounting firm's radar.",
         "Led by Lesley Hazleton, CPA, an award-winning finance executive with over 30 years of experience, we bring the kind of hands-on financial guidance that small businesses, sole proprietors, and nonprofits have historically gone without — delivered with direct, senior-level attention.",
@@ -718,7 +717,7 @@
     "leader": {
       "name": "Lesley Hazleton, CPA",
       "initials": "LH",
-      "title": "Founder & CEO",
+      "title": "Owner",
       "education": "MBA, Tulane University - A.B. Freeman School of Business",
       "awardTitle": "Wichita Business Journal CFO of the Year, 2023",
       "awardDescription": "Recognized for excellence in financial leadership and community impact",
@@ -739,7 +738,7 @@
     "cofounder": {
       "name": "Mark Hazleton",
       "initials": "MH",
-      "title": "Founder & CTO",
+      "title": "Owner",
       "bio": [
         "Mark brings more than 30 years of software architecture and technology leadership to Make Bold Solutions. His background spans consulting, enterprise, and healthcare systems — with deep expertise in cloud architecture on Microsoft Azure, .NET application development, and AI-assisted delivery.",
         "Make Bold Solutions brings financial clarity through CFO leadership and strategic guidance — and Mark ensures clients have the systems and tools to act on it. Whether that means evaluating a new platform, connecting business data to better workflows, or simply asking the right technical questions before a major decision, he bridges the gap between financial strategy and the technology that supports it.",
@@ -851,18 +850,22 @@
       {
         "type": "person",
         "name": "Lesley Hazleton, CPA",
-        "title": "Co-Founder & Managing Partner",
-        "description": "2023 WBJ CFO of the Year. 30+ years across PwC, Fortune 500 divisions, and growing businesses. Connect to start a conversation about your financial strategy.",
+        "title": "Owner",
+        "description": "30+ years across PwC, Fortune 500 divisions, and growing businesses. Connect to start a conversation about your financial strategy.",
         "href": "https://www.linkedin.com/in/lesleyhazleton",
-        "label": "Connect with Lesley"
+        "label": "Connect with Lesley",
+        "photo": "contacts/lesley-hazleton.jpg",
+        "card": "lesleyhazleton/card/"
       },
       {
         "type": "person",
         "name": "Mark Hazleton",
-        "title": "Co-Founder & CTO",
+        "title": "Owner",
         "description": "PwC consulting alumnus. Bridges financial strategy and the technology that supports it — from systems evaluation to data-driven decision-making.",
         "href": "https://www.linkedin.com/in/markhazleton/",
-        "label": "Connect with Mark"
+        "label": "Connect with Mark",
+        "photo": "contacts/mark-hazleton.jpg",
+        "card": "markhazleton/card/"
       }
     ]
   },

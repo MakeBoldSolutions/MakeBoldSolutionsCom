@@ -8,7 +8,7 @@
 |---|---|
 | Full Name | Mark W. Hazleton |
 | Display Name (on card) | Mark W. Hazleton |
-| Title | Chief Technology Officer |
+| Title | Owner |
 | Company | Make Bold Solutions |
 
 ## Contact
@@ -48,7 +48,7 @@ As a lifelong learner, I keep up to date with the latest developments in the app
 N: Hazleton;Mark;W.;;
 FN: Mark W. Hazleton
 ORG: Make Bold Solutions
-TITLE: Chief Technology Officer
+TITLE: Owner
 TEL;TYPE=cell: +1-972-322-1066
 EMAIL;TYPE=work: mark.hazleton@makeboldsolutions.com
 URL: https://markhazleton.com
@@ -60,8 +60,8 @@ PHOTO: [embed final headshot as base64 once approved]
 
 | Field | Value |
 |---|---|
-| OG Title | Mark W. Hazleton — Chief Technology Officer, Make Bold Solutions |
-| OG Description | "Connect with Mark W. Hazleton, Chief Technology Officer of Make Bold Solutions and solutions architect." |
+| OG Title | Mark W. Hazleton — Owner, Make Bold Solutions |
+| OG Description | "Connect with Mark W. Hazleton, Owner of Make Bold Solutions and solutions architect." |
 | OG Image | Final square headshot (or Make Bold Solutions logo as fallback) |
 
 ## Theme
@@ -77,6 +77,7 @@ PHOTO: [embed final headshot as base64 once approved]
 - [X] Confirm or revise the suggested short tagline (full bio provided — see "Full Bio (About)" section; too long for the card itself).
 - [x] Confirm phone number should be included in the vCard (no tap-to-call button on the page per current spec, but number can still be embedded in the downloaded contact).
 - [x] Title corrected to "Chief Technology Officer" to match the official printed business card (was "Co-Founder").
+- [x] Title changed to "Owner" on 2026-12-11, the title chosen for the business cards.
 
 ## Sign-off
 

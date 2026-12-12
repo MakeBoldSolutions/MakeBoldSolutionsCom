@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <meta name="description" content="A free, self-paced course that walks small-firm CPAs through the basics of Claude and how accountants can use it safely in everyday practice.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://makeboldsolutions.com/claude-for-cpas.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Make Bold Solutions">
+  <meta property="og:title" content="Claude for CPAs: A Free Self-Paced Course | Make Bold Solutions">
+  <meta property="og:description" content="A free, self-paced course that walks small-firm CPAs through the basics of Claude and how accountants can use it safely in everyday practice.">
+  <meta property="og:url" content="https://makeboldsolutions.com/claude-for-cpas.html">
+  <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
+  <meta property="og:image:alt" content="Make Bold Solutions logo">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter/X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Claude for CPAs: A Free Self-Paced Course | Make Bold Solutions">
+  <meta name="twitter:description" content="A free, self-paced course that walks small-firm CPAs through the basics of Claude and how accountants can use it safely in everyday practice.">
+  <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Make Bold Solutions","description":"Fractional CFO and strategic financial leadership for small businesses, sole proprietors, and nonprofits in Wichita, Kansas.","url":"https://makeboldsolutions.com","email":"contact@makeboldsolutions.com","sameAs":["https://www.linkedin.com/company/makeboldsolutions/"],"address":{"@type":"PostalAddress","addressLocality":"Wichita","addressRegion":"KS","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Wichita"},{"@type":"State","name":"Kansas"}],"founder":[{"@type":"Person","name":"Lesley Hazleton, CPA","jobTitle":"Owner","award":"2023 Wichita Business Journal CFO of the Year","sameAs":["https://www.linkedin.com/in/lesleyhazleton/"]},{"@type":"Person","name":"Mark Hazleton","jobTitle":"Owner","sameAs":["https://www.linkedin.com/in/markhazleton/"]}],"knowsAbout":["Fractional CFO","Financial Leadership","Tax Planning","Corporate Controller","Nonprofit Finance"]}</script>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="theme-color" content="#982407">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Claude for CPAs: A Free Self-Paced Course | Make Bold Solutions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    .cc-bar { height:0.6rem; background:var(--muted); margin:0.75rem 0 1.25rem; overflow:hidden }
+    .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
+    .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
+    .cc-num.is-done { background:#2f7d32 !important }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
+  <nav class="nav" id="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="logo-nav.svg" alt="Make Bold Solutions" loading="eager" style="height:3.5rem;width:auto">
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <div class="nav-item">
+              <a href="services-cfo.html" class="nav-link">Services <span class="nav-caret"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
+              <div class="nav-dropdown">
+                <a href="fractional-cfo.html" class="nav-dropdown-link">Fractional CFO</a>
+                <a href="projects.html" class="nav-dropdown-link">Projects</a>
+                <a href="interim-cfo.html" class="nav-dropdown-link">Interim CFO</a>
+                <a href="startup-middle-market.html" class="nav-dropdown-link">Start-up &amp; Middle Market Support</a>
+              </div>
+            </div>
+            <a href="about.html" class="nav-link">Our Firm</a>
+            <a href="contact.html" class="nav-cta">Get in Touch</a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-panel" onclick="
+          var nav = document.getElementById('site-nav');
+          var open = nav.classList.toggle('nav-open');
+          this.setAttribute('aria-expanded', open);
+          this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          this.innerHTML = open ? '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M18 6 6 18&quot;/><path d=&quot;m6 6 12 12&quot;/></svg>' : '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;12&quot; y2=&quot;12&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;6&quot; y2=&quot;6&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;18&quot; y2=&quot;18&quot;/></svg>';
+        "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+      <div class="container">
+        <a href="index.html" class="mobile-nav-link">Home <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="services-cfo.html" class="mobile-nav-link">Services <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="fractional-cfo.html" class="mobile-nav-sublink">Fractional CFO</a>
+              <a href="projects.html" class="mobile-nav-sublink">Projects</a>
+              <a href="interim-cfo.html" class="mobile-nav-sublink">Interim CFO</a>
+              <a href="startup-middle-market.html" class="mobile-nav-sublink">Start-up &amp; Middle Market Support</a>
+              <a href="about.html" class="mobile-nav-link">Our Firm <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="contact.html" class="mobile-nav-cta">Get in Touch &rarr;</a>
+      </div>
+    </div>
+  </nav>
+  <style>
+    #course-gate { display:none }
+    html.course-locked body > *:not(#course-gate) { display:none !important }
+    html.course-locked #course-gate { display:flex; min-height:100vh; align-items:center; justify-content:center; padding:2rem; background:var(--bg) }
+  </style>
+  <div id="course-gate">
+    <form id="course-gate-form" class="section-white" style="max-width:26rem;width:100%;padding:2.5rem;box-shadow:0 10px 25px rgba(0,0,0,0.1);border-top:4px solid var(--primary);text-align:center">
+      <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
+      <h1 class="text-2xl font-heading font-bold mb-2">Claude for CPAs</h1>
+      <p class="text-sm text-muted mb-6">This course is private. Enter the password you were given.</p>
+      <label for="course-gate-pw" class="text-sm font-bold" style="display:block;text-align:left;margin-bottom:0.4rem">Password</label>
+      <input id="course-gate-pw" type="password" autocomplete="current-password" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);font-size:1rem;margin-bottom:1rem">
+      <button type="submit" class="btn-primary" style="width:100%">Open the Course</button>
+      <p id="course-gate-err" class="text-sm" style="color:var(--primary);margin-top:0.75rem" hidden>That password isn't right. Try again.</p>
+      <p class="text-xs text-muted" style="margin-top:1.5rem">Need access? <a href="mailto:contact@makeboldsolutions.com?subject=Claude%20for%20CPAs%20access" class="card-link">Email us</a>.</p>
+    </form>
+  </div>
+  <script>
+  (function () {
+    var KEY = 'mbs-claude-cpas-access', HASH = '71f7e2255169a4f4e4abbdd3c509a552d935a8c90315c72ea14e60d715c7a2a0';
+    try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
+    document.documentElement.classList.add('course-locked');
+    var form = document.getElementById('course-gate-form');
+    var pw = document.getElementById('course-gate-pw');
+    pw.focus();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw.value)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hex === HASH) {
+          try { localStorage.setItem(KEY, HASH); } catch (e) {}
+          document.documentElement.classList.remove('course-locked');
+        } else {
+          document.getElementById('course-gate-err').hidden = false;
+          pw.select();
+        }
+      });
+    });
+  })();
+  </script>
+  <div class="section-dark header-accent page-header">
+    <div class="container" style="position:relative;z-index:1">
+      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block">Free Self-Paced Course</span>
+      <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">Claude for CPAs</h1>
+      <p class="text-xl text-white-80 max-w-2xl">A free, hands-on course for independent CPAs and small firms, taught by a CPA and a solutions architect. Ten lessons, at your own pace, with a printable certificate.</p>
+      <div style="margin-top:2rem">
+        <a href="claude-for-cpas-what-is-claude.html" id="hero-continue" class="btn-primary btn-large">Start Lesson 1</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-heading font-bold mb-6">About This Course</h2>
+      <p class="text-muted text-lg leading-relaxed mb-6">This course is for independent CPAs and small firms who want a practical footing with Claude, the AI assistant made by Anthropic. It's one path of ten lessons: short readings that teach a skill, followed by hands-on lessons where you use it on a fictional client's books and catch what Claude gets wrong.</p><p class="text-muted text-lg leading-relaxed mb-6">Work through the lessons in order; each page links to the next. The three hands-on lessons end with a short quiz. Pass all three and you can print a course certificate at the end. Every exercise uses made-up data, so you can work in any Claude account without exposing client information.</p>
+      <div class="grid grid-4" style="gap:1rem;margin-top:2rem">
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">10</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Lessons</div>
+          </div>
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">About 5 hours</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Total time</div>
+          </div>
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">Free</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Cost</div>
+          </div>
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">Printable</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Certificate</div>
+          </div>
+      </div>
+      <p class="text-xs text-muted" style="margin-top:1rem">Content last verified December 2026.</p>
+
+      <section class="cc-step cc-box" id="progress">
+        <form id="name-form">
+          <h2 class="text-2xl font-heading font-bold mb-2">Start the Course</h2>
+          <label for="learner-name" class="text-muted" style="display:block;margin-bottom:0.75rem">Enter your name as it should appear on your completion certificate.</label>
+          <div class="flex flex-col sm-flex-row gap-4">
+            <input id="learner-name" class="cc-input" type="text" autocomplete="name" maxlength="80" required>
+            <button type="submit" class="btn-primary">Save and Start</button>
+          </div>
+        </form>
+        <div id="progress-area" hidden>
+        <h2 class="text-2xl font-heading font-bold mb-2">Your Progress</h2>
+        <p class="text-sm" style="margin-bottom:0.5rem">Certificate name: <strong id="learner-name-out"></strong> <button type="button" id="name-change" class="card-link text-sm" style="background:none;border:0;cursor:pointer;text-decoration:underline">Change</button></p>
+        <p class="text-muted" id="progress-text">0 of 10 lessons complete</p>
+        <div class="cc-bar" aria-hidden="true"><span id="progress-bar"></span></div>
+        <div class="flex flex-col sm-flex-row gap-4" style="flex-wrap:wrap">
+          <a href="claude-for-cpas-what-is-claude.html" id="progress-continue" class="btn-primary">Start Lesson 1</a>
+          <a href="claude-for-cpas-first-30-days.html#course-complete" class="btn-outline">Get Your Certificate</a>
+        </div>
+        </div>
+        <p class="text-xs text-muted" style="margin-top:1rem">Your name, progress, and quiz results are saved in this browser only. Switching browsers or devices, or clearing site data, starts you over.</p>
+      </section>
+
+      <section class="cc-step cc-box" id="readiness">
+        <h2 class="text-2xl font-heading font-bold mb-4">Before You Start</h2>
+        <p class="text-muted mb-4">This course assumes you can already do three basic things in your own Claude account. Try each one, then tick the box. New to Claude? Read Claude 101 first.</p>
+        
+        <label class="cc-check"><input type="checkbox" data-ready="0"><span>Write a structured prompt that states the context, the task, and the output format you want</span></label>
+        <label class="cc-check"><input type="checkbox" data-ready="1"><span>Upload a spreadsheet or PDF and ask Claude a question about it</span></label>
+        <label class="cc-check"><input type="checkbox" data-ready="2"><span>Create a Project and give it standing instructions</span></label>
+        <div class="cc-result" id="ready-pass" hidden>You're ready. Start with Lesson 1.</div>
+        <div class="cc-result" id="ready-fail">
+          <p style="margin-bottom:0.75rem">Start with Claude 101 below. It covers all three of these in about 25 minutes. Anthropic Academy also offers free beginner courses.</p>
+          <div class="flex gap-4" style="flex-wrap:wrap">
+            <a href="claude-for-cpas-claude-101.html" class="btn-primary text-sm">Read Claude 101</a>
+            <a href="https://www.anthropic.com/learn" target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">Anthropic Academy &#8599;</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="section-muted section">
+    <div class="container">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-heading font-bold text-center">Lessons</h2>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Before You Start</h3>
+      <a href="claude-for-cpas-claude-101.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-left:4px solid var(--primary)">
+        <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--fg);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:0.8rem">101</div>
+        <div style="flex-grow:1">
+          <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Claude 101: What Is Claude?</h4>
+          <p class="text-muted" style="margin-bottom:0.5rem">The basics to know before Lesson 1: what Claude is, the browser versus the desktop app, how chats and Projects work, what files and tools it can use, and a glossary of the terms you'll see in this course.</p>
+          <span class="text-xs font-bold uppercase tracking-wider text-primary">Prerequisite &middot; 25 min &middot; Includes glossary &rarr;</span>
+        </div>
+      </a>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Part 1: The Basics</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="claude-for-cpas-what-is-claude.html" data-lesson="0" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">1</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">What Claude Is, and What It Isn't</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">How a large language model produces answers, why that makes it strong at drafting and weak at arithmetic and citations, and the mindset to bring to every output.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 20 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="claude-for-cpas-getting-set-up.html" data-lesson="1" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">2</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Choosing the Right Plan and Settings</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">The difference between consumer and business plans, why that matters for client data, and the settings to check before anyone at the firm uses Claude for work.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 20 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="claude-for-cpas-prompting-basics.html" data-lesson="2" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">3</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Prompting Like a Reviewer</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">A simple structure for prompts that produce usable first drafts, with accounting examples and techniques for iterating rather than starting over.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 25 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="claude-for-cpas-documents-and-spreadsheets.html" data-lesson="3" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">4</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Working with Documents and Spreadsheets</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Uploading PDFs and workbooks, extracting and summarizing information, using Claude inside Excel, and the tie-out habits that keep the numbers trustworthy.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 25 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="claude-for-cpas-hands-on-bookkeeping-review.html" data-lesson="4" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary)">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">5</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Hands-On: Claude Drafts, the CPA Signs Off</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Put the basics to work: review one month of a fictional client's books with Claude, find five seeded errors, catch what Claude misses, and tie out the totals yourself.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Hands-on &middot; 55 min &middot; Quiz &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+      </div>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Part 2: Everyday Work</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="claude-for-cpas-projects-and-skills.html" data-lesson="5" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">6</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Projects and Skills: Making Work Repeatable</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">How Projects keep standing context for a client or workflow, how Skills save a procedure Claude can follow every time, and how to write your first of each.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 20 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="claude-for-cpas-everyday-workflows.html" data-lesson="6" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">7</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Five Everyday Accounting Workflows</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Step-by-step patterns for variance commentary, reconciliation support, research memos, client communication, and review checklists, each with a built-in review step.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 25 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="claude-for-cpas-hands-on-month-end-close.html" data-lesson="7" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary)">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">8</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Hands-On: Close the Month, Keep Control</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Close Prairie Bloom's November books on the accrual basis with Claude: reconcile the bank, review cutoff, and draft adjusting entries for your approval. Five seeded errors and one trap.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Hands-on &middot; 60 min &middot; Quiz &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+      </div>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Part 3: Protect Your Clients and Get Started</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="claude-for-cpas-protect-your-clients.html" data-lesson="8" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary)">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">9</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Protect Your Clients</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">The rules that apply when client information goes into Claude, then hands-on: lock down your settings, classify and redact client data, find the gaps in a draft firm AI policy, and write your own.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Hands-on &middot; 60 min &middot; Quiz &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="claude-for-cpas-first-30-days.html" data-lesson="9" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">10</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Your First 30 Days</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">A practical plan for bringing Claude into a small firm: decide the plan and policy, pick two workflows, train the team, and measure what changed.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 15 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-white section">
+    <div class="container">
+      <h2 class="text-3xl font-heading font-bold mb-12 text-center">Your Instructors</h2>
+      <div class="grid grid-2 max-w-5xl mx-auto" style="gap:1.5rem">
+          <a href="lesleyhazleton/card/" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+            <img src="contacts/lesley-hazleton.jpg" alt="Lesley Hazleton, CPA" class="leader-avatar" style="width:5.5rem;height:5.5rem;flex-shrink:0">
+            <div>
+              <h3 class="text-xl font-heading font-bold">Lesley Hazleton, CPA</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-primary" style="margin:0.35rem 0 0.75rem">Professional standards and practice</p>
+              <p class="text-sm text-muted">Over 30 years in public accounting, consulting, and CFO roles. PricewaterhouseCoopers alumna and Wichita Business Journal CFO of the Year, 2023.</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary" style="display:inline-block;margin-top:0.75rem">View profile &rarr;</span>
+            </div>
+          </a>
+          <a href="markhazleton/card/" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+            <img src="contacts/mark-hazleton.jpg" alt="Mark Hazleton" class="leader-avatar" style="width:5.5rem;height:5.5rem;flex-shrink:0">
+            <div>
+              <h3 class="text-xl font-heading font-bold">Mark Hazleton</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-primary" style="margin:0.35rem 0 0.75rem">AI, data, and security</p>
+              <p class="text-sm text-muted">Over 30 years of software architecture and technology leadership, and creator of DevSpark, an open-source framework for AI-assisted development.</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary" style="display:inline-block;margin-top:0.75rem">View profile &rarr;</span>
+            </div>
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-muted section">
+    <div class="container text-center">
+      <h2 class="text-2xl font-heading font-bold mb-4">Questions About the Course?</h2>
+      <p class="text-muted max-w-2xl mx-auto mb-8">If something in a lesson is unclear or out of date, tell us. We update the material as Claude changes.</p>
+      <a href="mailto:contact@makeboldsolutions.com?subject=Claude%20for%20CPAs%20course" class="btn-outline btn-large">Email Us</a>
+      <p class="text-xs text-muted max-w-3xl mx-auto" style="margin-top:2.5rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC. This course is educational. It is not legal, tax, or ethics advice, and it does not award CPE credit. Claude's features, plans, and terms change often: confirm current details at claude.com and with Anthropic's published terms, and confirm professional obligations with your state board, the AICPA Code, and your own counsel.</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="margin-bottom:1rem">
+            <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;width:auto;filter:brightness(0) invert(1)" loading="lazy">
+          </div>
+          <p style="font-size:0.875rem;max-width:20rem;line-height:1.6">Strategic financial leadership for small and midsize businesses, sole proprietors, and nonprofits.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+            <a href="fractional-cfo.html" class="footer-link">Fractional CFO</a>
+            <a href="projects.html" class="footer-link">Projects</a>
+            <a href="interim-cfo.html" class="footer-link">Interim CFO</a>
+            <a href="startup-middle-market.html" class="footer-link">Start-up &amp; Middle Market Support</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <div style="display:flex;gap:1rem;margin-bottom:1.5rem">
+            <a href="https://www.linkedin.com/in/lesleyhazleton" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.linkedin.com/company/makeboldsolutions/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Make Bold Solutions on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a>
+          </div>
+          <p class="text-xs" style="color:rgba(245,241,237,0.5);margin-bottom:1.5rem">Wichita, Kansas</p>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.25rem">
+            <p style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--primary);margin-bottom:0.5rem">Our Technical Division</p>
+            <a href="https://makeboldspark.com" target="_blank" rel="noopener noreferrer" class="footer-link" style="color:rgba(245,241,237,0.9);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>&nbsp;Make Bold Spark ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Make Bold Solutions. All rights reserved.</p>
+        <p>Wichita, Kansas &mdash; Serving businesses across the region</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var boxes = document.querySelectorAll('[data-ready]');
+    function ready() {
+      var all = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+      document.getElementById('ready-pass').hidden = !all;
+      document.getElementById('ready-fail').hidden = all;
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', ready); });
+    ready();
+  })();
+  (function () {
+    var lessons = [{"done":"mbs-claude-cpas-done-what-is-claude","quiz":null,"href":"claude-for-cpas-what-is-claude.html"},{"done":"mbs-claude-cpas-done-getting-set-up","quiz":null,"href":"claude-for-cpas-getting-set-up.html"},{"done":"mbs-claude-cpas-done-prompting-basics","quiz":null,"href":"claude-for-cpas-prompting-basics.html"},{"done":"mbs-claude-cpas-done-documents-and-spreadsheets","quiz":null,"href":"claude-for-cpas-documents-and-spreadsheets.html"},{"done":"mbs-claude-cpas-done-hands-on-bookkeeping-review","quiz":"mbs-claude-cpas-quiz-hands-on-bookkeeping-review","href":"claude-for-cpas-hands-on-bookkeeping-review.html"},{"done":"mbs-claude-cpas-done-projects-and-skills","quiz":null,"href":"claude-for-cpas-projects-and-skills.html"},{"done":"mbs-claude-cpas-done-everyday-workflows","quiz":null,"href":"claude-for-cpas-everyday-workflows.html"},{"done":"mbs-claude-cpas-done-hands-on-month-end-close","quiz":"mbs-claude-cpas-quiz-hands-on-month-end-close","href":"claude-for-cpas-hands-on-month-end-close.html"},{"done":"mbs-claude-cpas-done-protect-your-clients","quiz":"mbs-claude-cpas-quiz-protect-your-clients","href":"claude-for-cpas-protect-your-clients.html"},{"done":"mbs-claude-cpas-done-first-30-days","quiz":null,"href":"claude-for-cpas-first-30-days.html"}];
+    function lessonDone(l) { try { return localStorage.getItem(l.done) === '1' || (l.quiz && localStorage.getItem(l.quiz) === 'passed'); } catch (e) { return false; } }
+    var count = 0, next = -1;
+    lessons.forEach(function (l, i) {
+      var d = lessonDone(l);
+      if (d) count++; else if (next < 0) next = i;
+      var card = document.querySelector('[data-lesson="' + i + '"]');
+      if (card && d) { card.querySelector('.cc-tick').hidden = false; card.querySelector('.cc-num').classList.add('is-done'); }
+    });
+    document.getElementById('progress-text').textContent = count + ' of ' + lessons.length + ' lessons complete';
+    document.getElementById('progress-bar').style.width = (100 * count / lessons.length) + '%';
+    var NAME_KEY = 'mbs-claude-cpas-name';
+    var form = document.getElementById('name-form'), input = document.getElementById('learner-name');
+    function getName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+    function render() {
+      var name = getName();
+      form.hidden = !!name;
+      document.getElementById('progress-area').hidden = !name;
+      document.getElementById('learner-name-out').textContent = name;
+      ['progress-continue', 'hero-continue'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (!name) { btn.textContent = 'Start the Course'; btn.href = '#progress'; }
+        else if (count === lessons.length) { btn.textContent = 'Review the Course'; btn.href = lessons[0].href; }
+        else if (count > 0) { btn.textContent = 'Continue with Lesson ' + (next + 1); btn.href = lessons[next].href; }
+        else { btn.textContent = 'Start Lesson 1'; btn.href = lessons[0].href; }
+      });
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
+      if (count === 0) { window.location.href = lessons[0].href; return; }
+      render();
+    });
+    document.getElementById('name-change').addEventListener('click', function () {
+      input.value = getName();
+      form.hidden = false;
+      document.getElementById('progress-area').hidden = true;
+      input.focus();
+    });
+    document.getElementById('hero-continue').addEventListener('click', function () { if (!getName()) setTimeout(function () { input.focus(); }, 0); });
+    render();
+  })();
+  </script>
+</body>
+</html>
