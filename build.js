@@ -1931,7 +1931,10 @@ function buildCourseHome() {
         <div class="cc-result" id="ready-pass" hidden>${escapeHtml(r.pass)}</div>
         <div class="cc-result" id="ready-fail">
           <p style="margin-bottom:0.75rem">${escapeHtml(r.fail)}</p>
-          <a href="${escapeAttr(r.failHref)}" target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">${escapeHtml(r.failLabel)} &#8599;</a>
+          <div class="flex gap-4" style="flex-wrap:wrap">
+            <a href="${escapeAttr(r.failHref)}" class="btn-primary text-sm">${escapeHtml(r.failLabel)}</a>
+            ${r.secondaryHref ? `<a href="${escapeAttr(r.secondaryHref)}" target="_blank" rel="noopener noreferrer" class="btn-outline text-sm">${escapeHtml(r.secondaryLabel)} &#8599;</a>` : ''}
+          </div>
         </div>
       </section>
     </div>
@@ -1940,7 +1943,16 @@ function buildCourseHome() {
   <section class="section-muted section">
     <div class="container">
       <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-heading font-bold text-center">Lessons</h2>${parts}
+        <h2 class="text-3xl font-heading font-bold text-center">Lessons</h2>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Before You Start</h3>
+      <a href="${lessonFile(c.primer)}" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-left:4px solid var(--primary)">
+        <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--fg);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:0.8rem">101</div>
+        <div style="flex-grow:1">
+          <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">${escapeHtml(c.primer.title)}</h4>
+          <p class="text-muted" style="margin-bottom:0.5rem">${escapeHtml(c.primer.summary)}</p>
+          <span class="text-xs font-bold uppercase tracking-wider text-primary">Prerequisite &middot; ${c.primer.minutes} min &middot; Includes glossary &rarr;</span>
+        </div>
+      </a>${parts}
       </div>
     </div>
   </section>
@@ -1981,6 +1993,15 @@ function readingBody(lesson) {
         ${s.list ? `<ul style="margin:0 0 1.5rem 1.25rem">${s.list.map(li => `<li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">${escapeHtml(li)}</li>`).join('')}</ul>` : ''}
         ${s.prompt ? promptBlock(s.prompt) : ''}`).join('');
 
+  const glossary = lesson.glossary ? `
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem" id="glossary">Glossary</h2>
+        <dl style="display:grid;gap:0;border-top:1px solid var(--border)">${lesson.glossary.map(([term, def]) => `
+          <div style="display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem;padding:0.75rem 0;border-bottom:1px solid var(--border)">
+            <dt class="font-bold">${escapeHtml(term)}</dt>
+            <dd class="text-muted">${escapeHtml(def)}</dd>
+          </div>`).join('')}
+        </dl>` : '';
+
   const tryIt = `
         <div class="cc-box" style="margin-top:3rem">
           <h2 class="text-2xl font-heading font-bold mb-4">${escapeHtml(lesson.tryIt.heading)}</h2>
@@ -1997,7 +2018,7 @@ function readingBody(lesson) {
           <p class="text-muted" style="margin-top:0.75rem">${escapeHtml(c.a)}</p>
         </details>`).join('')}`;
 
-  return sections + tryIt + check;
+  return sections + glossary + tryIt + check;
 }
 
 function handsOnBody(m) {
@@ -2243,7 +2264,7 @@ function buildLesson(lesson, index) {
 
   const pager = `
         <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
-          ${prev ? `<a href="${lessonFile(prev)}" class="btn-outline">&larr; Lesson ${index}: ${escapeHtml(prev.title)}</a>` : `<a href="${coursePageFile()}" class="btn-outline">&larr; Course home</a>`}
+          ${prev ? `<a href="${lessonFile(prev)}" class="btn-outline">&larr; Lesson ${index}: ${escapeHtml(prev.title)}</a>` : `<a href="${lessonFile(course.primer)}" class="btn-outline">&larr; ${escapeHtml(course.primer.title)}</a>`}
           ${next ? `<a href="${lessonFile(next)}" class="btn-primary">Lesson ${index + 2}: ${escapeHtml(next.title)} &rarr;</a>` : `<a href="${coursePageFile()}" class="btn-primary">Back to course home &rarr;</a>`}
         </nav>`;
 
@@ -2275,6 +2296,41 @@ ${pager}
     </article>
   </div>
 ` + courseFooter() + footer() + body.script + done.script + markScript + closePage();
+}
+
+function buildPrimer() {
+  const p = course.primer;
+  const first = course.lessons[0];
+  const objectives = p.objectives.map(o => `
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem">${icon('check-circle', 18)}</span>
+              <span>${escapeHtml(o)}</span>
+            </li>`).join('');
+  return htmlHead(`${p.title} | Claude for CPAs`, p.summary, lessonFile(p), { robots: 'noindex, nofollow' })
+    + courseCss + navigation('') + courseGate()
+    + courseHeader(
+      `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Before You Start`,
+      p.title,
+      p.summary,
+      `
+      <p class="text-sm text-white-70" style="margin-top:1rem">Prerequisite &middot; ${p.minutes} min &middot; <a href="#glossary" style="color:inherit">Jump to the glossary</a> &middot; Last verified ${escapeHtml(course.verifiedOn)}</p>`
+    ) + `
+
+  <div class="container section">
+    <article class="max-w-3xl mx-auto">
+      <div class="section-muted" style="padding:1.5rem 2rem;margin-bottom:1rem">
+        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this primer you'll</h2>
+        <ul style="list-style:none">${objectives}
+        </ul>
+      </div>
+${readingBody(p)}
+        <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
+          <a href="${coursePageFile()}" class="btn-outline">&larr; Course home</a>
+          <a href="${lessonFile(first)}" class="btn-primary">Lesson 1: ${escapeHtml(first.title)} &rarr;</a>
+        </nav>
+    </article>
+  </div>
+` + courseFooter() + footer() + closePage();
 }
 
 function buildLessonHandout(lesson) {
@@ -2738,6 +2794,7 @@ const pages = [
   { file: 'cfo-of-the-year.html', builder: buildCfoOfTheYear },
   { file: 'contact.html', builder: buildContact },
   { file: coursePageFile(), builder: buildCourseHome },
+  { file: lessonFile(course.primer), builder: buildPrimer },
   ...course.lessons.map((lesson, i) => ({ file: lessonFile(lesson), builder: () => buildLesson(lesson, i) })),
   ...handsOnLessons().map(lesson => ({ file: handoutFile(lesson), builder: () => buildLessonHandout(lesson) })),
   { file: '404.html', builder: buildNotFound },

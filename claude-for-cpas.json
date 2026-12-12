@@ -155,7 +155,7 @@
         {
           "heading": "Two families of plans",
           "paragraphs": [
-            "Claude comes in individual (consumer) plans, currently Free, Pro, and Max, and business plans, currently Team and Enterprise. Anthropic also offers direct API access for firms that build their own tools. Check claude.com/pricing for current plans and prices, because they change.",
+            "Claude comes in individual (consumer) plans, currently Free, Pro, Max, and Ultra, and business plans, currently Team and Enterprise. Anthropic also offers direct API access for firms that build their own tools. Check claude.com/pricing for current plans and prices, because they change.",
             "The distinction that matters most for an accounting firm is not features. It is which terms govern your data. Consumer plans are covered by Anthropic's Consumer Terms. Team, Enterprise, and the API are covered by Anthropic's Commercial Terms."
           ]
         },
@@ -166,7 +166,7 @@
             "That difference maps directly to your obligations. The AICPA Code's confidentiality rule and its guidance on third-party service providers, and the FTC Safeguards Rule's requirement to oversee service providers by contract, both point toward a firm-controlled business agreement. Lesson 9 covers the rules in more detail. The practical conclusion is simple:"
           ],
           "list": [
-            "Never put confidential client information or tax return information into a personal Free, Pro, or Max account",
+            "Never put confidential client information or tax return information into a personal Free, Pro, Max, or Ultra account",
             "A small firm should start with a Team plan, administered by the firm",
             "Firms with health information or larger compliance needs should look at Enterprise",
             "Until your firm has an approved plan, practice only with made-up or anonymized data"
@@ -1355,16 +1355,19 @@
   ],
   "readiness": {
     "heading": "Before You Start",
-    "intro": "This course assumes you can already do three basic things in your own Claude account. Try each one, then tick the box.",
+    "intro": "This course assumes you can already do three basic things in your own Claude account. Try each one, then tick the box. New to Claude? Read Claude 101 first.",
     "items": [
       "Write a structured prompt that states the context, the task, and the output format you want",
       "Upload a spreadsheet or PDF and ask Claude a question about it",
       "Create a Project and give it standing instructions"
     ],
     "pass": "You're ready. Start with Lesson 1.",
-    "fail": "Take Claude 101 first. It's Anthropic's free beginner course, and it covers all three of these. Come back when you can do them.",
-    "failLabel": "Go to Anthropic Academy",
-    "failHref": "https://www.anthropic.com/learn"
+    "fail": "Start with Claude 101 below. It covers all three of these in about 25 minutes. Anthropic Academy also offers free beginner courses.",
+    "failLabel": "Read Claude 101",
+    "failHref": "claude-for-cpas-claude-101.html",
+    "failExternal": false,
+    "secondaryLabel": "Anthropic Academy",
+    "secondaryHref": "https://www.anthropic.com/learn"
   },
   "certificate": {
     "title": "Certificate of Completion",
@@ -1375,6 +1378,237 @@
     "signers": [
       "Lesley Hazleton, CPA",
       "Mark Hazleton"
+    ]
+  },
+  "primer": {
+    "slug": "claude-101",
+    "title": "Claude 101: What Is Claude?",
+    "type": "primer",
+    "minutes": 25,
+    "summary": "The basics to know before Lesson 1: what Claude is, the browser versus the desktop app, how chats and Projects work, what files and tools it can use, and a glossary of the terms you'll see in this course.",
+    "objectives": [
+      "Explain in plain terms what Claude is and who makes it",
+      "Know the difference between Claude in the browser, the desktop app, the mobile apps, and the add-ins",
+      "Understand how chats, Projects, files, and artifacts fit together",
+      "Recognize the tools and settings you'll see in this course, and the words used for them"
+    ],
+    "sections": [
+      {
+        "heading": "What is Claude?",
+        "paragraphs": [
+          "Claude is an AI assistant made by Anthropic, an AI safety and research company. You talk to it in plain English, the way you'd write to a colleague, and it writes back. It can read what you give it (an email, a PDF, a spreadsheet), answer questions about it, draft new material, explain concepts, and work through problems step by step.",
+          "Under the hood, Claude is a large language model, or LLM: software trained on a very large body of text to understand and produce language. Lesson 1 explains what that means for accuracy. For now, the key point is that Claude is very good at reading and writing, and it can be confidently wrong, so everything it produces is a draft for you to review.",
+          "You use Claude through one account. Your conversations, Projects, memory, and preferences follow you whether you sign in from a browser, the desktop app, or your phone."
+        ]
+      },
+      {
+        "heading": "Where you can use Claude",
+        "paragraphs": [
+          "There are several ways to reach the same Claude account. They share most features, but a few things only work in certain places:"
+        ],
+        "list": [
+          "In your web browser, at claude.ai. Nothing to install, and it works on any computer. You get chat, Projects, file uploads, and artifacts. This is the simplest place to start.",
+          "In the desktop app for Windows and Mac (and a beta for Linux). Everything in the browser, plus features that reach your own computer: a keyboard shortcut to open Claude from anywhere, desktop extensions that connect Claude to local files and apps, and a mode that can work directly with folders on your computer. Anthropic introduced that mode as Cowork and now labels it simply Claude in the app, so you may see either name. It requires a paid plan.",
+          "On your phone, with apps for iPhone and Android. Good for quick questions and voice conversations, less suited to reviewing a spreadsheet.",
+          "Inside the tools you already use, on paid plans: add-ins for Excel, Word, PowerPoint, and Outlook, and an extension for the Chrome browser.",
+          "Claude Code, a tool aimed at software development, also on paid plans. You won't need it for this course."
+        ]
+      },
+      {
+        "heading": "Browser or desktop app: which should you use?",
+        "paragraphs": [
+          "For this course, either works. Every exercise can be done in the browser at claude.ai: you upload the practice files, ask questions, and review the answers.",
+          "Install the desktop app when you want Claude to work with files where they already live, such as a folder of client workpapers, instead of uploading them one at a time. That convenience is also the reason to be careful: anything you let Claude reach on your computer is information you are sharing with it. Lesson 9 covers how to decide what Claude may see."
+        ]
+      },
+      {
+        "heading": "Chats and the context window",
+        "paragraphs": [
+          "Each conversation with Claude is a chat. Within a chat, Claude remembers everything said so far, so you can refine a draft by replying with corrections rather than starting over. A new chat starts fresh, except for anything carried in by a Project or by memory.",
+          "There is a limit to how much Claude can hold in view at once, called the context window. It is large (on some models, roughly the length of several long books), but very long chats and very large files fill it, and quality can drop as a chat gets long and cluttered. When you change topics, start a new chat.",
+          "If you want a chat that isn't saved to your history or used for memory, start an incognito chat. It's available on every plan."
+        ]
+      },
+      {
+        "heading": "How Projects work",
+        "paragraphs": [
+          "A Project is a workspace for one kind of work. It holds three things: instructions that apply to every chat in it, knowledge files you upload once (a chart of accounts, a style guide, last year's memo), and its own list of chats. Each Project also keeps its own memory, separate from your other work.",
+          "Think of a Project as a binder for an engagement or a recurring task. Instead of re-explaining your firm's commentary style in every chat, you write it once in the Project's instructions, and every chat in that Project starts with it.",
+          "The Free plan allows up to 5 Projects; paid plans allow more and can hold more knowledge. On Team and Enterprise plans, you can share a Project with colleagues as view-only or editable. You'll build Projects in Lessons 5, 6, and 8."
+        ],
+        "prompt": "Project instructions (example):\nYou are helping a small CPA firm prepare monthly management reports for small-business clients. Write in plain English for owners who are not accountants. Keep commentary to three short paragraphs. Flag any number you could not tie to the files provided. Never invent figures."
+      },
+      {
+        "heading": "Files and artifacts",
+        "paragraphs": [
+          "You can attach files to a chat or add them to a Project. Claude reads PDFs, Word documents, Excel workbooks, CSV and text files, and images such as screenshots and scanned receipts. In a chat you can attach up to 20 files. PDFs can run up to 1,000 pages; for PDFs of 100 pages or fewer, Claude also looks at charts and images, not just the text. To work with Excel files, the setting that lets Claude create files and run code must be turned on.",
+          "When Claude produces something you'd hand to someone, such as a memo, a checklist, a table, or a small calculator, it can appear as an artifact: a document that opens beside the chat, which you can edit, keep improving, and export. Documents export to Word or PDF.",
+          "Limits and supported types change, so check Anthropic's help center if a file won't upload."
+        ]
+      },
+      {
+        "heading": "Tools Claude can use",
+        "paragraphs": [
+          "Beyond reading and writing, Claude can use tools. You'll see these names in Settings and in the + menu of the chat box:"
+        ],
+        "list": [
+          "Web search: Claude looks things up online and cites its sources. Treat its summary of a source as a lead, and read the source itself.",
+          "Research (paid plans): a longer investigation that runs many searches and produces a cited report. It uses more of your usage allowance.",
+          "Connectors: links to other services, such as Google Drive or Gmail, so Claude can read from them or act in them. Connect only what a task needs, and never a client system without firm approval.",
+          "Skills: saved procedures that teach Claude how to do a specific task, such as formatting a workbook or following your engagement-letter template. Claude uses a Skill when the task calls for it. Lesson 6 covers them.",
+          "Memory: Claude can remember facts about you and your work across chats. It's on by default for individual plans and can be reviewed or turned off in Settings. On Team and Enterprise plans, the firm's administrators control it."
+        ]
+      },
+      {
+        "heading": "Models, plans, and usage limits",
+        "paragraphs": [
+          "Claude comes in several models, which differ in capability and speed. As of December 2026, Anthropic's model names include Haiku, Sonnet, Opus, and Fable. Haiku and Sonnet are available on every plan; Opus and Fable require a paid plan. More capable models use up your allowance faster.",
+          "Every plan has usage limits that reset on a schedule, currently every five hours and every week. How quickly you reach them depends on the model, the length of your chats, and the size of your files. If you hit a limit mid-task, you'll see when it resets.",
+          "Plans fall into two groups: individual plans (Free, Pro, Max, and Ultra) and business plans (Team and Enterprise). The difference that matters most for a CPA firm is not features but which terms govern your data. Lesson 2 explains why client work belongs on a business plan."
+        ]
+      },
+      {
+        "heading": "What this course assumes you can do",
+        "paragraphs": [
+          "Before Lesson 1, you should be able to do three things in your own Claude account. The exercise below walks you through them using made-up information only:"
+        ],
+        "list": [
+          "Write a prompt that states the context, the task, and the format you want",
+          "Upload a spreadsheet or PDF and ask a question about it",
+          "Create a Project and give it standing instructions"
+        ]
+      }
+    ],
+    "glossary": [
+      [
+        "Anthropic",
+        "The company that makes Claude."
+      ],
+      [
+        "Artifact",
+        "A document, table, or small tool Claude creates that opens beside the chat, where you can edit, reuse, and export it."
+      ],
+      [
+        "Chat",
+        "A single conversation with Claude. Claude remembers everything earlier in the same chat."
+      ],
+      [
+        "Claude",
+        "Anthropic's AI assistant, and the family of AI models behind it."
+      ],
+      [
+        "Claude Code",
+        "A Claude tool aimed at software development. Not needed for this course."
+      ],
+      [
+        "Claude in Chrome",
+        "A browser extension that lets Claude read and act in web pages. Paid plans."
+      ],
+      [
+        "Connector",
+        "A link between Claude and another service, such as Google Drive, that lets Claude read from it or take actions in it."
+      ],
+      [
+        "Context window",
+        "How much text Claude can hold in view at once: the chat so far plus any files and instructions."
+      ],
+      [
+        "Cowork",
+        "The desktop app's mode for working with folders and apps on your computer. Anthropic now labels it simply Claude. Paid plans."
+      ],
+      [
+        "Desktop app",
+        "The installable Claude application for Windows and Mac. It adds features that reach your own computer."
+      ],
+      [
+        "Desktop extension",
+        "An add-on for the desktop app that connects Claude to local files or applications."
+      ],
+      [
+        "Hallucination",
+        "A confident but false answer, such as a citation that doesn't exist. The reason every output needs review."
+      ],
+      [
+        "Incognito chat",
+        "A chat that isn't saved to your history or used for memory."
+      ],
+      [
+        "Large language model (LLM)",
+        "The kind of AI Claude is: software trained on large amounts of text to understand and produce language."
+      ],
+      [
+        "Memory",
+        "Claude's ability to remember facts about you and your work across chats. It can be reviewed and turned off."
+      ],
+      [
+        "Model",
+        "A specific version of Claude, such as Haiku, Sonnet, Opus, or Fable. Models differ in capability, speed, and how fast they use your limits."
+      ],
+      [
+        "Plan",
+        "Your subscription. Individual plans: Free, Pro, Max, Ultra. Business plans: Team, Enterprise."
+      ],
+      [
+        "Project",
+        "A workspace with its own instructions, knowledge files, chats, and memory."
+      ],
+      [
+        "Project instructions",
+        "Standing directions that apply to every chat in a Project."
+      ],
+      [
+        "Project knowledge",
+        "Files uploaded to a Project once and available to every chat in it."
+      ],
+      [
+        "Prompt",
+        "What you type to Claude: your question or instructions, plus any context."
+      ],
+      [
+        "Research",
+        "A paid-plan mode where Claude runs many web searches and writes a cited report."
+      ],
+      [
+        "Skill",
+        "A saved procedure, with optional reference files, that teaches Claude how to do a specific task."
+      ],
+      [
+        "Usage limit",
+        "How much you can use Claude before your allowance resets, currently on five-hour and weekly cycles."
+      ],
+      [
+        "Web search",
+        "Claude looking up current information online and citing sources."
+      ]
+    ],
+    "tryIt": {
+      "heading": "Try It: Your First Ten Minutes",
+      "intro": "Use made-up information only. Nothing here needs real client data.",
+      "steps": [
+        "Sign in at claude.ai (or create a free account). If you'll ever use this account for work, open Settings, then Privacy, and decide whether your chats may be used to improve Anthropic's models.",
+        "Start a chat and write a three-part prompt: context (you're a CPA at a small firm), task (draft a short email asking a client for their December bank statements), and format (under 120 words, friendly, with a bulleted list of what's needed).",
+        "Reply with one correction, such as make it more formal, and watch Claude revise the draft in the same chat.",
+        "Make a small made-up spreadsheet (ten rows of dates, descriptions, and deposit or withdrawal amounts), attach it to a new chat, and ask: what is the ending balance, and what are the three largest withdrawals?",
+        "Create a Project called Practice, paste the example Project instructions from this page, and start a chat inside it. Notice that you didn't have to repeat the instructions."
+      ]
+    },
+    "check": [
+      {
+        "q": "You need Claude to review a folder of workpapers on your computer without uploading each file. Where would you do that?",
+        "a": "In the desktop app, using the mode that works with folders on your computer (introduced as Cowork). It requires a paid plan, and the folder should contain only information your firm has approved for use with Claude."
+      },
+      {
+        "q": "What three things does a Project hold?",
+        "a": "Standing instructions, knowledge files, and its own chats (plus its own memory)."
+      },
+      {
+        "q": "Your chat has gone on for a long time and the answers are getting muddled. What should you do?",
+        "a": "Start a new chat. If you need the background again, keep it in a Project's instructions or knowledge so every new chat starts with it."
+      },
+      {
+        "q": "Claude cites an IRS revenue ruling you've never heard of. What do you do?",
+        "a": "Check it against the primary source before relying on it. Claude can produce plausible citations that don't exist."
+      }
     ]
   }
 }
