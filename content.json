@@ -58,6 +58,10 @@
       "image": {
         "src": "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80",
         "alt": "Small business financial consultation"
+      },
+      "video": {
+        "src": "home-intro.mp4",
+        "label": "Meet Make Bold Solutions"
       }
     },
     "proofBar": [
