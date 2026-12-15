@@ -25,6 +25,11 @@ copyFileSync(
   join(docsDir, 'logo-footer.png')
 );
 
+// Copy the intro video used as the looping hero on the home page
+if (content.home.hero.video) {
+  copyFileSync(join(assetsDir, 'Home Intro Video.mp4'), join(docsDir, content.home.hero.video.src));
+}
+
 // Copy the brand intro video used as the looping hero on the fractional-cfo page
 copyFileSync(
   join(assetsDir, 'animation', 'Make Bold Intro.mp4'),
@@ -957,6 +962,16 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
   filter: grayscale(20%) contrast(125%);
 }
+.hero-image-wrap video {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+}
 
 /* Quote overlay */
 .quote-overlay {
@@ -1353,7 +1368,9 @@ function buildHome() {
           </div>
         </div>
         <div class="hero-image-wrap">
-          <img src="${h.hero.image.src}" alt="${escapeAttr(h.hero.image.alt)}" loading="lazy">
+${h.hero.video ? `          <video autoplay muted loop playsinline aria-label="${escapeAttr(h.hero.video.label)}">
+            <source src="${escapeAttr(h.hero.video.src)}" type="video/mp4">
+          </video>` : `          <img src="${h.hero.image.src}" alt="${escapeAttr(h.hero.image.alt)}" loading="lazy">`}
         </div>
       </div>
     </div>
