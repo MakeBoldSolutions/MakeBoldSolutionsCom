@@ -1,0 +1,1293 @@
+{
+  "slug": "edit-this-website",
+  "seoTitle": "Edit This Website with Claude: A Private Course",
+  "seoDescription": "A private, self-paced course on making small edits to the Make Bold Solutions website with the Claude desktop app",
+  "verifiedOn": "December 2026",
+  "accessPasswordSha256": "b8a6cab2f36a36432029e2656683f710161e887fe5f097ad6a4631498e05af1d",
+  "storagePrefix": "mbs-edit-website",
+  "handsOnNote": "Uses the real website project",
+  "header": {
+    "kicker": "Private Self-Paced Course",
+    "heading": "Edit This Website with Claude",
+    "subtitle": "How to change makeboldsolutions.com yourself: ask Claude for the edit, check it on your own computer, and publish it safely. No programming required."
+  },
+  "intro": {
+    "heading": "About This Course",
+    "paragraphs": [
+      "This course is for an owner of Make Bold Solutions who wants to make small updates to this website, such as rewording a sentence, updating a bio, or fixing a typo, without waiting for a developer. You'll use the Claude desktop app to do the technical work, and your own judgment to decide whether the result is right.",
+      "There are three modules. The first explains how the website and its history are kept. The second covers making a change, by hand or with Claude, and checking it. The third takes a change all the way to the public site. Two hands-on lessons use the real website project, and nothing you do in the first one can reach the public."
+    ],
+    "facts": [
+      { "label": "Modules", "value": "3" },
+      { "label": "Short lessons", "value": "11" },
+      { "label": "Total time", "value": "About 3.5 hours" },
+      { "label": "Hands-on", "value": "2 lessons" }
+    ]
+  },
+  "readiness": {
+    "heading": "Before You Start",
+    "intro": "You need three things in place. Tick each one you've already checked.",
+    "items": [
+      "I can sign in to github.com and open the MakeBoldSolutions/MakeBoldSolutionsCom repository",
+      "The Claude desktop app is installed, I'm signed in on a paid plan, and I can open the Code tab",
+      "The website project folder is on my computer, and I know where it is"
+    ],
+    "pass": "You're ready. Start with Lesson 1.",
+    "fail": "Start with Setup and Glossary. It walks through all three, and Mark can help with anything that doesn't work.",
+    "failLabel": "Open Setup and Glossary",
+    "failHref": "edit-this-website-setup-and-glossary.html"
+  },
+  "primer": {
+    "slug": "setup-and-glossary",
+    "title": "Setup and Glossary",
+    "type": "primer",
+    "minutes": 15,
+    "summary": "Get your computer ready, and look up any term you meet in the lessons.",
+    "objectives": [
+      "Confirm you can reach the website project on GitHub",
+      "Open the project in the Code tab of the Claude desktop app",
+      "Ask Claude to check that your computer has what it needs",
+      "Know where to look up an unfamiliar term"
+    ],
+    "sections": [
+      {
+        "heading": "Your GitHub account",
+        "paragraphs": [
+          "The website's files are kept on GitHub, a service that stores projects and their full history. Sign in at github.com and open github.com/MakeBoldSolutions/MakeBoldSolutionsCom. Anyone can view that page, because the project is public. To change it, you must be signed in with an account that has been given access.",
+          "If you have more than one GitHub account, check which one you're signed in to by clicking your picture in the corner of the page. Use your Make Bold Solutions account for this work."
+        ]
+      },
+      {
+        "heading": "The Claude desktop app",
+        "paragraphs": [
+          "This course uses the Code tab, which is at the top of the app's sidebar. If the tabs show only icons, hover over one to see its name. The Code tab needs a paid Claude plan. Chat is for conversation; the Code tab can open a folder on your computer, change files in it, and run programs."
+        ]
+      },
+      {
+        "heading": "The project folder",
+        "paragraphs": [
+          "You work on a copy of the website on your own computer. In the Code tab, start a new session, choose Local, then use the folder control beside it to select Open folder and pick the MakeBoldSolutionsCom folder. If you don't have the folder yet, ask Mark to help you make the first copy."
+        ]
+      },
+      {
+        "heading": "Let Claude check the rest",
+        "paragraphs": [
+          "The project also needs a few free tools: Git, which records changes; Node.js, which builds the site; and the GitHub CLI, which lets Claude open pull requests for you. You don't need to learn them. With the project folder open, ask Claude to check:"
+        ],
+        "prompt": "I'm not a developer. Check whether this computer is ready for me to edit this website. Confirm that Git, Node.js and the GitHub CLI are installed, that I'm signed in to GitHub and which account it's using, and that the project's packages are installed. Don't install or change anything yet. Tell me in plain English what's missing and how to fix it."
+      }
+    ],
+    "glossary": [
+      ["Branch", "A separate line of work. You make changes on a branch so the official version stays untouched until the change is approved."],
+      ["Browser pane", "The small web browser inside the Claude desktop app, where you can look at your preview."],
+      ["Build", "Turning the website's source files into finished web pages. Claude does this by running npm run build."],
+      ["build.js", "The program that builds the website. It controls layout and design. Leave it alone for small edits."],
+      ["CI", "Continuous integration: automatic checks GitHub runs on every pull request."],
+      ["Commit", "A saved, labeled set of changes, like a posted journal entry with a description."],
+      ["content.json", "The file that holds most of the words on the website. Most small edits happen here."],
+      ["Deploy", "Copying the finished pages to the servers the public visits."],
+      ["Diff", "A side-by-side or line-by-line view of what changed. Removed text is marked in red, added text in green."],
+      ["docs folder", "The finished web pages, produced by the build. Never edit these by hand."],
+      ["Git", "The tool that records every change to the project."],
+      ["GitHub", "The website that stores the project, its history, and its pull requests."],
+      ["GitHub Pages", "The GitHub service that serves makeboldsolutions.com to the public."],
+      ["JSON", "The format of content.json: labels and values, wrapped in quotation marks and separated by commas."],
+      ["localhost", "Your own computer, seen through a browser. A page at localhost is visible only to you."],
+      ["main", "The official version of the website. Whatever is on main is what the public sees."],
+      ["Merge", "Adding an approved change to main. For this website, merging is publishing."],
+      ["Permission mode", "The setting that decides when Claude must ask you before acting."],
+      ["Preview", "Viewing the changed site before it's public, on your computer or at a temporary web address."],
+      ["Pull", "Getting the latest version from GitHub onto your computer."],
+      ["Pull request (PR)", "A request to add your branch to main, with a page for review, discussion, and checks."],
+      ["Push", "Sending your commits from your computer to GitHub."],
+      ["Repository (repo)", "The project's folder of files together with its complete history."],
+      ["Revert", "Undoing a published change by publishing its opposite. The history keeps both."],
+      ["Session", "One conversation with Claude in the Code tab, tied to one project folder."]
+    ],
+    "tryIt": {
+      "heading": "Try It",
+      "intro": "Take ten minutes to get set up.",
+      "steps": [
+        "Sign in to GitHub and open the MakeBoldSolutionsCom repository.",
+        "Open the Claude desktop app, choose the Code tab, and start a Local session in the project folder.",
+        "Run the readiness prompt above and read Claude's answer.",
+        "If anything is missing, ask Claude to explain the fix, or call Mark, before you install it."
+      ]
+    },
+    "check": [
+      {
+        "q": "Why use the Code tab instead of an ordinary Claude chat?",
+        "a": "The Code tab can open the project folder on your computer, change the files, build the site, and run a preview. An ordinary chat can suggest wording, but can't update the project."
+      },
+      {
+        "q": "The repository is public. What does that mean for you?",
+        "a": "Anyone can read every file in it, including old versions. Never put passwords, client information, or anything confidential in the project, even for a moment."
+      }
+    ]
+  },
+  "parts": [
+    { "title": "Module 1: The Big Picture" },
+    { "title": "Module 2: Make and Check a Change" },
+    { "title": "Module 3: Publish" }
+  ],
+  "lessons": [
+    {
+      "slug": "how-the-website-works",
+      "title": "How This Website Works",
+      "type": "reading",
+      "part": 0,
+      "minutes": 10,
+      "summary": "Where the words live, how they become web pages, and what stands between your edit and the public.",
+      "objectives": [
+        "Name the three parts of the project you'll hear about most",
+        "Explain why you never edit a finished page directly",
+        "Describe the path from an edit to the public site"
+      ],
+      "sections": [
+        {
+          "heading": "Source and finished pages",
+          "paragraphs": [
+            "Think of a financial statement. You don't type a new number onto the printed statement. You correct the ledger and print the statement again. This website works the same way.",
+            "The words are kept in a source file. A program reads that file and produces the finished pages. If you change a finished page directly, the next build overwrites your change, just as the next printed statement would replace a handwritten correction."
+          ],
+          "list": [
+            "content.json is the ledger. It holds most of the words on the site: headlines, service descriptions, bios, and contact text.",
+            "build.js is the report writer. It turns the content into pages and controls the layout and design. A few fixed phrases also live here.",
+            "The docs folder holds the printed statements. These are the finished pages the public receives."
+          ]
+        },
+        {
+          "heading": "From your computer to the public",
+          "paragraphs": [
+            "A change passes through five stages. The rest of the course takes them one at a time."
+          ],
+          "list": [
+            "Edit: you or Claude change the source, on your computer.",
+            "Build and preview: Claude produces the pages and you look at them, still only on your computer.",
+            "Pull request: the change goes to GitHub, where it's checked and reviewed. The public still sees nothing.",
+            "Merge: the change is accepted into the official version.",
+            "Deploy: GitHub copies the finished pages to the public site, usually within a few minutes."
+          ]
+        },
+        {
+          "heading": "What counts as a small edit",
+          "paragraphs": [
+            "Wording, typos, names, titles, descriptions, and links are good small edits. New pages, design changes, the contact cards, and anything that changes build.js deserve a conversation with Mark first. They aren't forbidden, but they're harder to check by eye."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Ask Claude to show you the pieces. This only reads files.",
+        "steps": [
+          "Open the project folder in the Code tab.",
+          "Ask: In plain English, where does the main headline on the home page come from, and which files would change if I reworded it? Don't change anything.",
+          "Compare Claude's answer with the ledger, report writer, and statement described above."
+        ]
+      },
+      "check": [
+        {
+          "q": "You fix a typo directly in a page inside the docs folder. What happens?",
+          "a": "The next build overwrites it, and the typo comes back. The automatic checks on GitHub will also fail, because the finished page no longer matches its source. Fix the source and rebuild."
+        },
+        {
+          "q": "At which stage does the public first see a change?",
+          "a": "After it's merged and deployed. Everything before the merge is private to you or visible only in the project on GitHub."
+        }
+      ]
+    },
+    {
+      "slug": "github-and-git",
+      "title": "GitHub and Git in Plain English",
+      "type": "reading",
+      "part": 0,
+      "minutes": 10,
+      "summary": "Repositories, branches, commits, push and pull, explained with ideas an accountant already uses.",
+      "objectives": [
+        "Explain what a repository, a branch, and a commit are",
+        "Know the difference between saving, committing, and pushing",
+        "Start every piece of work from the latest version"
+      ],
+      "sections": [
+        {
+          "heading": "The repository is the books",
+          "paragraphs": [
+            "A repository, or repo, is the project's files plus a complete record of every change: what changed, when, who did it, and why. Git is the tool that keeps that record. GitHub is the website where the shared copy lives.",
+            "You have a full copy on your computer, and so does Mark. GitHub holds the copy everyone agrees on."
+          ]
+        },
+        {
+          "heading": "A commit is a posted entry",
+          "paragraphs": [
+            "A commit is a set of changes saved together with a short description, such as: Update Lesley's bio on the About page. Like a posted journal entry, it has a date, an author, and an explanation. To fix a mistake you normally post another entry rather than erase the first, so the trail stays intact."
+          ]
+        },
+        {
+          "heading": "A branch is a working copy",
+          "paragraphs": [
+            "The official version is a branch called main. You don't work on main directly. You create your own branch, make changes there, and ask for them to be added to main when they're ready. If an idea doesn't work out, you abandon the branch and main never knew about it.",
+            "Give each piece of work its own branch with a name that describes it, such as update-lesley-bio. Claude will create and name it for you."
+          ]
+        },
+        {
+          "heading": "Push and pull",
+          "paragraphs": [
+            "Saving a file changes it on your computer. Committing records the change, still on your computer. Pushing sends your commits to GitHub. Pulling brings other people's commits from GitHub to you.",
+            "The most useful habit in this course is to begin every new edit from the latest version of main. It prevents most of the confusing problems:"
+          ],
+          "prompt": "I want to start a new edit. Check whether I have any unfinished changes and tell me about them before doing anything. If everything is clean, switch to main, get the latest version from GitHub, and create a new branch for updating the Contact page."
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Look at the project's history on GitHub. You can't change anything by looking.",
+        "steps": [
+          "Open the repository on GitHub and find the list of commits for main.",
+          "Open a recent commit and find the red and green lines that show what changed.",
+          "In the Code tab, ask Claude: Which branch am I on, is it up to date with GitHub, and do I have any changes that aren't committed? Don't change anything."
+        ]
+      },
+      "check": [
+        {
+          "q": "You've committed a change. Can Mark see it on GitHub?",
+          "a": "Not yet. A commit stays on your computer until it's pushed."
+        },
+        {
+          "q": "Why make a branch for a one-word fix?",
+          "a": "It keeps main safe and gives the change its own review and checks. With Claude doing the typing, it costs you almost nothing."
+        },
+        {
+          "q": "What should you do before starting a new edit?",
+          "a": "Deal with any unfinished changes, get the latest main from GitHub, and start a new branch from it."
+        }
+      ]
+    },
+    {
+      "slug": "how-development-works",
+      "title": "Pull Requests and How Development Works",
+      "type": "reading",
+      "part": 0,
+      "minutes": 10,
+      "summary": "The cycle developers follow for every change, large or small, and where you fit in it.",
+      "objectives": [
+        "Describe the development cycle in order",
+        "Explain what a pull request is for",
+        "Know which decisions are yours and which work is Claude's"
+      ],
+      "sections": [
+        {
+          "heading": "The same cycle every time",
+          "paragraphs": [
+            "Professional developers use the same loop for a one-word fix and for a month of work. Only the size changes."
+          ],
+          "list": [
+            "Start from the latest main, on a new branch",
+            "Make one change",
+            "Build, preview, and test it",
+            "Commit it and push it to GitHub",
+            "Open a pull request",
+            "Let the automatic checks run, and have someone review it",
+            "Merge it, and confirm it on the public site"
+          ]
+        },
+        {
+          "heading": "What a pull request is",
+          "paragraphs": [
+            "A pull request, or PR, is a page on GitHub that says: here is a change I'd like added to main. It shows the description, the exact lines that changed, the results of the automatic checks, and any discussion. Think of it as the review file for an adjusting entry, with the support attached, waiting for sign-off.",
+            "Opening a pull request publishes nothing on the website. It's a proposal. You can add more commits to it, or close it without merging."
+          ]
+        },
+        {
+          "heading": "Who does what",
+          "paragraphs": [
+            "Claude is good at finding the right file, making the edit, running the build, writing the description, and explaining errors. It can also misread what you meant, change more than you asked, or state something that isn't true.",
+            "You decide whether the words are accurate, whether the page looks right, and whether it should be public. That matters most for claims about credentials, awards, client results, and services. The project's own rules require those to be accurate and reviewed."
+          ]
+        },
+        {
+          "heading": "Keep changes small",
+          "paragraphs": [
+            "One idea per pull request. A small change is easy to review, easy to check, and easy to undo. If you notice a second thing to fix, write it down and do it next."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Read a finished pull request.",
+        "steps": [
+          "On GitHub, open the repository's Pull requests list and switch from open to closed.",
+          "Open one that was merged. Read its description, then open Files changed.",
+          "Find the results of the automatic checks near the bottom of the conversation."
+        ]
+      },
+      "check": [
+        {
+          "q": "Does opening a pull request change the public website?",
+          "a": "No. The public site changes only after the pull request is merged and deployed."
+        },
+        {
+          "q": "Claude writes a sentence saying the firm has won an award you don't recognize. Whose job is it to catch that?",
+          "a": "Yours. Claude drafts and the owner signs off. Automatic checks can tell whether a page builds, not whether a claim is true."
+        }
+      ]
+    },
+    {
+      "slug": "working-in-the-code-tab",
+      "title": "Working with Claude in the Code Tab",
+      "type": "reading",
+      "part": 1,
+      "minutes": 15,
+      "summary": "Start a session, choose how much Claude may do without asking, and write requests that get the right edit the first time.",
+      "objectives": [
+        "Start a session in the right folder",
+        "Choose a permission mode that suits you",
+        "Write a clear edit request",
+        "Stop or redirect Claude at any time"
+      ],
+      "sections": [
+        {
+          "heading": "Start a session",
+          "paragraphs": [
+            "In the Code tab, start a new session, choose Local, and open the MakeBoldSolutionsCom folder. Local means Claude works on the files on your computer. Start a new session for each new piece of work, so old instructions don't get mixed up with new ones."
+          ]
+        },
+        {
+          "heading": "Choose how much Claude asks",
+          "paragraphs": [
+            "The permission mode, in the row under the message box, controls when Claude stops for your approval. Begin with Manual. You'll see each proposed change before it happens, which is also a good way to learn."
+          ],
+          "list": [
+            "Manual: Claude asks before editing files or running commands. Recommended while you're learning.",
+            "Plan: Claude looks around and proposes a plan before it changes anything. Useful when you're not sure what an edit involves.",
+            "Accept edits: Claude edits files without asking, but still asks before most commands. Comfortable once you trust the routine.",
+            "Auto: Claude works without routine prompts, with a separate safety check on its actions. It may not be available on your account.",
+            "Bypass permissions: no prompts at all. Don't use this for the website."
+          ]
+        },
+        {
+          "heading": "When Claude asks for permission",
+          "paragraphs": [
+            "Read the request and ask yourself whether it fits what you asked for. Building the site, running tests, and editing content.json fit a wording change. Deleting files, or pushing straight to main, do not. If you don't understand a request, decline it and ask: What does this do, and why do you need it?"
+          ]
+        },
+        {
+          "heading": "Write a clear request",
+          "paragraphs": [
+            "Say which page, which words, what they should become, and what must stay the same. Quote the current wording when you can. Then say where to stop."
+          ],
+          "prompt": "On the About page, in Lesley's bio, find the sentence that begins [paste the first few words]. Change it to:\n\n[paste the new sentence]\n\nChange only that sentence. If the same wording appears on other pages, list them but don't change them. Build the site when you're done, show me what changed, and stop there. Don't commit anything yet."
+        },
+        {
+          "heading": "Stop, correct, or start again",
+          "paragraphs": [
+            "Click the stop button or press Esc to interrupt Claude. You can also type a correction while it's working. If the conversation has become muddled, ask Claude to summarize where things stand, then begin a new session."
+          ]
+        },
+        {
+          "heading": "What never goes in",
+          "paragraphs": [
+            "This project is public. Don't paste client names or data, passwords, or anything confidential into a file or ask Claude to add it. Removing it later doesn't erase it from the history. The password on this course, for the same reason, only keeps out casual visitors: the lessons themselves can be read in the public project."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Practice in Plan mode, where Claude proposes but doesn't edit.",
+        "steps": [
+          "Start a new Local session in the project folder and set the permission mode to Plan.",
+          "Ask Claude how it would change one sentence on the Contact page.",
+          "Read the plan. Which files does it name? Does it include building the site and checking the result?",
+          "Don't approve the plan. Switch the mode back to Manual."
+        ]
+      },
+      "check": [
+        {
+          "q": "Which permission mode should you start with, and why?",
+          "a": "Manual. Claude asks before each edit or command, so nothing happens that you haven't seen."
+        },
+        {
+          "q": "You asked for a wording change, and Claude wants permission to delete a folder. What do you do?",
+          "a": "Decline and ask why. The request doesn't fit the task."
+        },
+        {
+          "q": "What four things make an edit request clear?",
+          "a": "The page, the current wording, the new wording, and what must not change. Telling Claude where to stop also helps."
+        }
+      ]
+    },
+    {
+      "slug": "by-hand-or-with-claude",
+      "title": "Edit by Hand, or Let Claude Do It?",
+      "type": "reading",
+      "part": 1,
+      "minutes": 15,
+      "summary": "Two ways to make the same edit, what each is good for, and the steps you can't skip either way.",
+      "objectives": [
+        "Edit a sentence in content.json by hand without breaking it",
+        "Know when to let Claude make the edit",
+        "Explain why both routes need a build"
+      ],
+      "sections": [
+        {
+          "heading": "Editing by hand",
+          "paragraphs": [
+            "You can change the words yourself. In a Local session, open content.json in the app's file pane, search for a few words of the sentence, and type your change. The pane saves as you type unless you turn off Auto save in its menu.",
+            "content.json has strict punctuation. Every label and every piece of text sits inside straight double quotation marks, and items are separated by commas:"
+          ],
+          "list": [
+            "Change only the words between the quotation marks",
+            "Leave the outer quotation marks, the commas, and the brackets exactly as they are",
+            "To put a double quotation mark inside the text, type a backslash before it, like this: \\\"",
+            "Paste carefully from Word. Curly quotation marks are fine inside the text, but not as the outer marks"
+          ]
+        },
+        {
+          "heading": "Then build",
+          "paragraphs": [
+            "Editing content.json changes the source, not the pages. Until the site is built again, the preview and the docs folder still show the old words. Ask Claude to finish the job:"
+          ],
+          "prompt": "I edited content.json by hand. Check that I didn't break its formatting, tell me in plain English what I changed, then build the site. Don't change my wording."
+        },
+        {
+          "heading": "Letting Claude edit",
+          "paragraphs": [
+            "Claude finds the right place, keeps the punctuation intact, notices the same wording on other pages, and builds the site afterward. The trade-off is that you must check that it changed what you meant, and only that."
+          ]
+        },
+        {
+          "heading": "Which to choose",
+          "paragraphs": [
+            "Both produce the same result, and both need the same checks. Pick whichever is less trouble."
+          ],
+          "list": [
+            "By hand: one sentence or a typo, when you know exactly where it is and what it should say",
+            "With Claude: wording that appears on several pages, anything you can't find, anything involving links, lists, or layout, and any time you're unsure",
+            "Together: you write the words, and Claude puts them in. This is often the best choice for a bio or a service description"
+          ]
+        },
+        {
+          "heading": "What about the pencil on GitHub?",
+          "paragraphs": [
+            "GitHub lets you edit a file in your web browser by clicking a pencil icon. Avoid it for this website. It changes the source without building the pages, so the automatic checks will fail. If you use it and save directly to main, you'll also have skipped the preview and the review."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Find your way around content.json without changing it.",
+        "steps": [
+          "Open content.json in the app's file pane.",
+          "Search for a few words from the sentence under your name on the Contact page.",
+          "Find the opening and closing quotation marks around that sentence, and the comma after it.",
+          "Close the file. If you typed anything by accident, ask Claude: Do I have any uncommitted changes? If so, show me before doing anything."
+        ]
+      },
+      "check": [
+        {
+          "q": "You edited content.json by hand, but the preview still shows the old sentence. Why?",
+          "a": "The site hasn't been built since your edit. Build it, then refresh the preview."
+        },
+        {
+          "q": "A title needs to change on four pages. By hand, or with Claude?",
+          "a": "With Claude. Ask it to list every place the title appears first, then change the ones you approve."
+        }
+      ]
+    },
+    {
+      "slug": "preview-and-test",
+      "title": "Preview, Test, and Validate",
+      "type": "reading",
+      "part": 1,
+      "minutes": 15,
+      "summary": "Ask Claude to run the site on your computer, check the page with your own eyes, and run the same tests GitHub will run.",
+      "objectives": [
+        "Ask Claude to build and run the site for you",
+        "Review exactly what changed",
+        "Check a page on a desktop and phone-sized screen",
+        "Run the automatic tests and understand the result"
+      ],
+      "sections": [
+        {
+          "heading": "Ask Claude to run the site",
+          "paragraphs": [
+            "You don't need to type any commands. Claude can build the site, start it on your computer, and open it in the app's Browser pane. The address will contain localhost, which means only you can see it."
+          ],
+          "prompt": "Build the site, then start the preview and open the Contact page in the Browser pane so I can look at it."
+        },
+        {
+          "heading": "Look at what changed",
+          "paragraphs": [
+            "Before you judge the page, check the change itself. The session shows a count of lines added and removed, such as +2 -2. Click it to open the diff, where red lines were removed and green lines were added. To ask for a correction, hover over a line, click the + beside its number, and type your comment.",
+            "For a simple wording change, expect to see content.json and the finished page or pages in the docs folder that show those words. If you see files you didn't expect, ask Claude to explain each one."
+          ]
+        },
+        {
+          "heading": "Look at the page",
+          "paragraphs": [
+            "Read the page the way a prospective client would."
+          ],
+          "list": [
+            "The new words are there, spelled correctly, and true",
+            "The rest of the page looks the same as before",
+            "Nothing is cut off, overlapping, or oddly spaced",
+            "Links and buttons near your change go to the right place",
+            "It also looks right at phone width. Ask Claude to show you the page at mobile size"
+          ]
+        },
+        {
+          "heading": "Run the automatic tests",
+          "paragraphs": [
+            "The project has checks that catch mechanical mistakes: whether the code is clean, whether the pages build, and whether internal links work. Ask Claude to run them before you publish:"
+          ],
+          "prompt": "Run the lint check and the tests, and confirm the docs folder is up to date with the source. Tell me plainly whether each one passed. If something failed, explain why before you fix it."
+        },
+        {
+          "heading": "Testing and validating are different",
+          "paragraphs": [
+            "Tests ask whether the site works. Validation asks whether it's right. A page with the wrong phone number passes every test. Only a person who knows the business can validate it, and that's you."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Run the site without changing anything.",
+        "steps": [
+          "Ask Claude to build the site, start the preview, and open the home page.",
+          "Click through to the About and Contact pages in the Browser pane.",
+          "Ask Claude to show the Contact page at phone size, then return to normal size.",
+          "Ask Claude to stop the preview."
+        ]
+      },
+      "check": [
+        {
+          "q": "Can a client see your preview at a localhost address?",
+          "a": "No. It's running on your own computer."
+        },
+        {
+          "q": "All the tests pass. Is the change ready to publish?",
+          "a": "Not until you've read the page. Tests check that the site works, not that the words are accurate."
+        },
+        {
+          "q": "You changed one sentence, but the diff shows build.js was edited too. What do you do?",
+          "a": "Ask Claude why. Some text does live in build.js, but for an ordinary wording change it's a reason to stop and look."
+        }
+      ]
+    },
+    {
+      "slug": "hands-on-practice-edit",
+      "title": "Hands-On: Make, Check, and Undo a Change",
+      "type": "handsOn",
+      "part": 1,
+      "minutes": 40,
+      "summary": "Change a real page on your own computer with Claude and by hand, break it on purpose, and put everything back.",
+      "objectives": [
+        "Make the same kind of edit with Claude and by hand",
+        "Preview the result and read the diff",
+        "See what a broken file looks like, and recover from it",
+        "Throw away a change safely"
+      ],
+      "client": {
+        "heading": "Step 1: Get Ready",
+        "paragraphs": [
+          "In this exercise you'll change the sentence under your name on the Contact page. Everything stays on your computer. You won't push anything to GitHub, so nothing here can reach the public site."
+        ],
+        "notesHeading": "Set up",
+        "notes": [
+          "Start a new Local session in the project folder.",
+          "Set the permission mode to Manual, so you approve each step.",
+          "Open the live Contact page at makeboldsolutions.com/contact.html in your usual browser, for comparison."
+        ],
+        "accountsHeading": "Rules for this exercise",
+        "accountsAsList": true,
+        "accounts": [
+          "Don't let Claude push or open a pull request.",
+          "Read each permission request before you approve it.",
+          "If you get lost, go to the last step and throw the practice branch away."
+        ]
+      },
+      "steps": {
+        "heading": "Step 2: Hands-On (30 minutes)",
+        "intro": "Work through these in order, in one session.",
+        "items": [
+          {
+            "title": "Start a practice branch",
+            "text": "Begin from the latest official version.",
+            "prompt": "This is a practice exercise. Nothing should be pushed to GitHub. First check whether I have any unfinished changes, and stop and tell me if I do. Otherwise switch to main, get the latest version, and create a branch called practice-contact-edit."
+          },
+          {
+            "title": "Have Claude make an edit",
+            "text": "Ask for one small, obvious change, so it's easy to find.",
+            "prompt": "On the Contact page, find the sentence under Lesley Hazleton's name. Show me the current wording. Then add these words to the end of it: This is a practice edit. Change nothing else. Build the site, then list the files that changed."
+          },
+          {
+            "title": "Review the diff",
+            "text": "Open the changes and find the red and green lines. You should see content.json and the finished Contact page, and nothing else."
+          },
+          {
+            "title": "Run the site",
+            "text": "Look at the page itself, then compare it with the live Contact page. The live page hasn't changed.",
+            "prompt": "Start the preview and open the Contact page in the Browser pane. Then show it to me at phone size."
+          },
+          {
+            "title": "Make an edit by hand",
+            "text": "Open content.json in the file pane and find your practice sentence. Change the words: This is a practice edit, to: I typed this myself. Keep the quotation marks and the comma. Then refresh the preview. The page still shows the old words, because the site hasn't been built. Now ask Claude to build it, and refresh again.",
+            "prompt": "I edited content.json by hand. Check its formatting, tell me what I changed, and build the site. Don't change my wording."
+          },
+          {
+            "title": "Break it on purpose",
+            "text": "In content.json, delete the closing quotation mark at the end of your sentence. Then ask Claude to build the site and watch what happens.",
+            "prompt": "Build the site. If it fails, don't fix it yet. Explain the error to me in plain English and show me where the problem is."
+          },
+          {
+            "title": "Fix it and test",
+            "text": "Let Claude repair the file, then run the checks.",
+            "prompt": "Fix the formatting mistake without changing my wording. Build the site, run the lint check and the tests, and tell me whether each one passed."
+          },
+          {
+            "title": "Put everything back",
+            "text": "Throw the practice away. Discarding changes is permanent, so Claude should show you what will be lost first.",
+            "prompt": "I'm finished practicing. Show me every change on the practice-contact-edit branch. After I confirm, discard those changes, switch back to main, delete the practice branch, and stop the preview. Then confirm that my copy matches GitHub."
+          }
+        ]
+      },
+      "answerKey": {
+        "heading": "What You Should Have Seen",
+        "openHint": "open after you finish the steps",
+        "intro": "Compare these with your own results.",
+        "items": [
+          {
+            "title": "Two files changed",
+            "detail": "content.json, which is the source, and docs/contact.html, which is the finished page. If other files were listed, Claude should have been able to explain why."
+          },
+          {
+            "title": "The hand edit didn't show at first",
+            "detail": "Editing the source doesn't change the finished page. The new words appeared only after the build and a refresh."
+          },
+          {
+            "title": "The broken file stopped the build",
+            "detail": "The error mentions JSON and a position in the file. One missing quotation mark is enough. The finished pages weren't harmed, because the build stopped before it wrote any."
+          },
+          {
+            "title": "The live site never changed",
+            "detail": "Nothing was pushed, so the public Contact page stayed the same from start to finish."
+          }
+        ],
+        "checkHeading": "Before you move on",
+        "check": [
+          "You're on main, with no uncommitted changes",
+          "The practice branch is gone",
+          "The preview has been stopped"
+        ]
+      },
+      "wrapUp": {
+        "heading": "Step 3: Wrap-Up",
+        "paragraphs": [
+          "You've now made an edit two ways, checked it, broken it, repaired it, and thrown it away. That last skill matters as much as the others. Until you merge, every change can be abandoned.",
+          "Keep the handout nearby for your next edit, then take the quiz."
+        ],
+        "handoutLabel": "Open the One-Page Handout"
+      },
+      "quiz": {
+        "heading": "Step 4: Quiz",
+        "intro": "Answer all eight questions. Score 6 or more to pass.",
+        "passMark": 6,
+        "questions": [
+          {
+            "q": "Where do most of the words on the website live?",
+            "options": [
+              "In the docs folder",
+              "In content.json",
+              "In the Browser pane",
+              "On GitHub Pages"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "You edited content.json, but the preview shows the old words. What's the most likely reason?",
+            "options": [
+              "The change needs to be pushed to GitHub",
+              "Claude rejected the change",
+              "The site hasn't been built since the edit",
+              "The public site has to update first"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Why shouldn't you edit a page in the docs folder directly?",
+            "options": [
+              "The next build overwrites it, and the source is still wrong",
+              "The files are locked",
+              "Only Mark is allowed to",
+              "It publishes the change immediately"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Which permission mode has Claude ask before each edit or command?",
+            "options": [
+              "Auto",
+              "Accept edits",
+              "Bypass permissions",
+              "Manual"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Who can see a page at a localhost address on your computer?",
+            "options": [
+              "Anyone with the link",
+              "Only you, on that computer",
+              "Anyone signed in to GitHub",
+              "Anyone with the course password"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "What does the diff show?",
+            "options": [
+              "Exactly which lines were added and removed",
+              "Whether the page is accurate",
+              "How the page looks on a phone",
+              "Whether the public can see the change"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "The tests all pass. What do they not tell you?",
+            "options": [
+              "Whether the pages build",
+              "Whether internal links point to real pages",
+              "Whether the wording is true",
+              "Whether the code is clean"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "A client's name and fee were typed into content.json, then removed before publishing. What's the best habit?",
+            "options": [
+              "It's fine, because it was removed",
+              "It's fine, as long as the branch had a private name",
+              "Rename the file afterward",
+              "Never put confidential information in the project, because its history is public"
+            ],
+            "answer": 3
+          }
+        ]
+      },
+      "handout": {
+        "slug": "hands-on-practice-edit-handout",
+        "title": "Lesson 7 Handout: Make and Check a Change",
+        "checklistHeading": "Edit Checklist",
+        "checklist": [
+          "Start a new Local session in the project folder, in Manual mode.",
+          "Check for unfinished changes, get the latest main, and start a new branch.",
+          "Make one change. Say which page, the current words, the new words, and what must stay the same.",
+          "Build the site, every time, even if you edited by hand.",
+          "Read the diff. Expect content.json and the finished pages that show those words.",
+          "Preview the page at desktop and phone size.",
+          "Read the words for accuracy. Tests can't do that.",
+          "Run the lint check and the tests.",
+          "Never add confidential information. The project and its history are public.",
+          "Not happy with it? Discard the change. Nothing is public until it's merged."
+        ]
+      }
+    },
+    {
+      "slug": "open-and-review-a-pull-request",
+      "title": "Open and Review a Pull Request",
+      "type": "reading",
+      "part": 2,
+      "minutes": 15,
+      "summary": "Send your change to GitHub, describe it clearly, and review it properly before it's merged.",
+      "objectives": [
+        "Ask Claude to commit, push, and open a pull request",
+        "Review a pull request on GitHub",
+        "Know when to ask Mark for a review"
+      ],
+      "sections": [
+        {
+          "heading": "Send the change to GitHub",
+          "paragraphs": [
+            "When you're happy with the preview and the tests pass, ask Claude to publish the proposal. This is the first step other people can see, because the repository is public. It still doesn't change the website."
+          ],
+          "prompt": "I've checked this change and I'm happy with it. Commit it with a clear description, including both the source and the rebuilt docs folder. Push the branch and open a pull request into main. In the description, say in plain English what changed, why, and which page to look at. Don't merge it. Give me the link."
+        },
+        {
+          "heading": "Read it on GitHub",
+          "paragraphs": [
+            "Open the link. The main page of the pull request has the description, the check results, and the discussion. Files changed shows the same red and green lines you saw in the app.",
+            "Check that the description matches the change, and that only the files you expect are listed."
+          ]
+        },
+        {
+          "heading": "How a review works",
+          "paragraphs": [
+            "A reviewer opens Files changed, reads each change, and can click the comment icon beside a line to leave a note. When finished, they click Review changes, choose one of three options, and click Submit review:"
+          ],
+          "list": [
+            "Comment: feedback without a decision",
+            "Approve: ready to merge",
+            "Request changes: something should be fixed first"
+          ]
+        },
+        {
+          "heading": "Who should review yours",
+          "paragraphs": [
+            "GitHub doesn't let you approve your own pull request, though an owner of the project can merge without an approval. We suggest this rule: ask Mark to review anything that touches design, code, a new page, or a claim about credentials, awards, or results. For a typo or a simple rewording, your own careful read and passing checks are enough.",
+            "To request a review, use the Reviewers section of the pull request, or just send Mark the link."
+          ]
+        },
+        {
+          "heading": "Making a correction",
+          "paragraphs": [
+            "You don't need a new pull request to fix something. Go back to the same session, ask for the correction, check it again, and have Claude commit and push. The pull request updates itself and the checks run again."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Practice reviewing on a pull request that's already merged. Just read; don't submit anything.",
+        "steps": [
+          "Open a merged pull request in the repository and go to Files changed.",
+          "Pick one change and explain to yourself what it did.",
+          "Ask Claude, with the link: Summarize this pull request in three plain sentences, and tell me what a visitor to the site would notice.",
+          "Decide whether the description alone would have told you that."
+        ]
+      },
+      "check": [
+        {
+          "q": "Can you approve your own pull request?",
+          "a": "No. GitHub doesn't allow it. An owner can merge without an approval, so the discipline has to come from you."
+        },
+        {
+          "q": "Mark asks for a different word. Do you open a second pull request?",
+          "a": "No. Make the correction on the same branch and push it. The existing pull request updates."
+        }
+      ]
+    },
+    {
+      "slug": "ci-merge-and-go-live",
+      "title": "CI, Merging, and Going Live",
+      "type": "reading",
+      "part": 2,
+      "minutes": 15,
+      "summary": "What the automatic checks do, how to use the private preview address, and how a merge becomes what the public sees.",
+      "objectives": [
+        "Explain what CI is and what each check means",
+        "Know what to do with a failed check",
+        "Merge a pull request",
+        "Confirm the change on the public site"
+      ],
+      "sections": [
+        {
+          "heading": "What CI is",
+          "paragraphs": [
+            "CI stands for continuous integration. Whenever you open or update a pull request, GitHub starts a clean computer, copies your change onto it, and runs a fixed set of checks. Because it starts clean, it catches problems that happen to be hidden on your own machine. It usually takes a minute or two."
+          ],
+          "list": [
+            "verify: runs the lint check and the tests, then rebuilds the site and confirms the docs folder matches. If someone forgot to build, this is the check that fails.",
+            "Build and Deploy Job: puts a temporary copy of your version on the web, so you can look at it before it's public.",
+            "Close Pull Request Job: cleans up the temporary copy when the pull request closes. Until then it shows as skipped, which is normal."
+          ]
+        },
+        {
+          "heading": "The temporary copy",
+          "paragraphs": [
+            "The temporary copy is a real web address you can open on your phone or send to Mark. It isn't linked from anywhere, but it isn't password protected either. Ask Claude for it:"
+          ],
+          "prompt": "For the pull request we just opened, tell me whether each check passed, failed, or is still running. Then find the temporary preview address in the output of the Build and Deploy Job and give me a link to the page I changed."
+        },
+        {
+          "heading": "If a check fails",
+          "paragraphs": [
+            "A red result means stop. It doesn't mean you've broken the website. Ask Claude to read the failure, explain it, and propose a fix. Then review and push the fix like any other change.",
+            "One thing to remember: this repository doesn't currently block a merge when a check has failed. GitHub will let you do it. Make it your own rule never to merge until every check is green or skipped."
+          ]
+        },
+        {
+          "heading": "Merge",
+          "paragraphs": [
+            "Merging is the moment of publication. On the pull request page, scroll to the bottom, click Merge pull request, then Confirm merge. You can then delete the branch, because its work is now part of main.",
+            "The app can also offer Merge when ready, which merges for you once GitHub's requirements are met. Since this repository has no required checks, don't rely on it. Click the button yourself after you've looked."
+          ]
+        },
+        {
+          "heading": "What happens next",
+          "paragraphs": [
+            "The merge starts the deployment. GitHub copies the docs folder to GitHub Pages, the service that answers when someone visits makeboldsolutions.com. The copying often takes under a minute. Browsers and servers may keep an old copy for about ten minutes, so allow for that before you worry."
+          ],
+          "list": [
+            "You merge, and main has a new version",
+            "GitHub runs the checks once more and copies the docs folder to GitHub Pages",
+            "A visitor types makeboldsolutions.com, and GitHub Pages sends them the new page"
+          ]
+        },
+        {
+          "heading": "Confirm it yourself",
+          "paragraphs": [
+            "Open the page on makeboldsolutions.com and find your change. If you see the old version, wait ten minutes and refresh with Ctrl+F5 on Windows or Cmd+Shift+R on a Mac. An edit isn't finished until you've seen it on the public site."
+          ]
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "See the machinery at work.",
+        "steps": [
+          "On GitHub, open the repository's Actions tab. Each row is one run of the automatic checks or a deployment.",
+          "Open a recent run for main and look at its steps.",
+          "Ask Claude: When was the public website last updated, and which pull request caused it? Don't change anything."
+        ]
+      },
+      "check": [
+        {
+          "q": "The verify check fails because docs is out of date. What went wrong, and what's the fix?",
+          "a": "The source was changed without rebuilding the site, or the rebuilt pages weren't committed. Ask Claude to build, then commit and push the result."
+        },
+        {
+          "q": "GitHub shows a red check, but the Merge button still works. Should you merge?",
+          "a": "No. This repository doesn't enforce the rule, so you have to. Fix the problem first."
+        },
+        {
+          "q": "You merged two minutes ago and the site looks the same. Is something wrong?",
+          "a": "Probably not. Allow about ten minutes, then do a full refresh. If it still hasn't changed, ask Claude to check the deployment."
+        }
+      ]
+    },
+    {
+      "slug": "hands-on-publish",
+      "title": "Hands-On: Publish a Real Change",
+      "type": "handsOn",
+      "part": 2,
+      "minutes": 40,
+      "summary": "Choose one small improvement and take it all the way to the public website.",
+      "objectives": [
+        "Take one change from idea to public site",
+        "Open, review, and merge a pull request",
+        "Confirm the result as a visitor would see it"
+      ],
+      "client": {
+        "heading": "Step 1: Choose a Change",
+        "paragraphs": [
+          "This one is real. Pick something small that you'd be glad to see on the website today, and write the exact new wording before you start. If you can't think of one, read the Contact and About pages aloud. You'll find a sentence you'd say differently."
+        ],
+        "notesHeading": "A good first change",
+        "notes": [
+          "One sentence or one typo, on one page",
+          "Something you know to be true, and are happy for clients to read",
+          "Plain wording, not a new claim, statistic, award, or service"
+        ],
+        "accountsHeading": "Save for later",
+        "accountsAsList": true,
+        "accounts": [
+          "Headlines and taglines, which you and Mark should agree on",
+          "New pages, pictures, or menu items",
+          "The contact cards, which use several files"
+        ]
+      },
+      "steps": {
+        "heading": "Step 2: Hands-On (30 minutes)",
+        "intro": "Use one session from start to finish. Ask Mark to be available for the review.",
+        "items": [
+          {
+            "title": "Start fresh",
+            "text": "Open a new Local session in Manual mode.",
+            "prompt": "I want to make one small wording change to the website and publish it. Check for unfinished changes first, and stop and tell me if there are any. Otherwise switch to main, get the latest version, and create a new branch with a name that describes this change: [describe your change]."
+          },
+          {
+            "title": "Make the edit",
+            "text": "Use your own wording.",
+            "prompt": "On the [page name] page, change this sentence:\n\n[current wording]\n\nto this:\n\n[new wording]\n\nChange only that. Tell me if the same wording appears anywhere else on the site. Build the site and show me which files changed. Don't commit yet."
+          },
+          {
+            "title": "Preview and validate",
+            "text": "Read the diff, then read the page at desktop and phone size. Ask yourself whether it's true, whether it sounds like the firm, and whether you'd be comfortable with a client reading it.",
+            "prompt": "Start the preview and open the page I changed. Then run the lint check and the tests, and tell me whether each one passed."
+          },
+          {
+            "title": "Open the pull request",
+            "text": "Continue only if you're happy with the page.",
+            "prompt": "I've checked this and I'm happy with it. Commit the source and the rebuilt docs folder, push the branch, and open a pull request into main. Describe what changed and why in plain English. Don't merge it. Give me the link."
+          },
+          {
+            "title": "Check and review",
+            "text": "Open the pull request on GitHub. Read the description and Files changed. Wait for the checks, open the temporary preview, and send Mark the link to review.",
+            "prompt": "Are all the checks on my pull request finished, and did they pass? Give me the temporary preview address for the page I changed."
+          },
+          {
+            "title": "Merge",
+            "text": "When the checks are green and Mark has approved, go to the bottom of the pull request page, click Merge pull request, then Confirm merge. You're doing this yourself because this is the decision to publish."
+          },
+          {
+            "title": "See it live",
+            "text": "Open the page on makeboldsolutions.com. Allow up to ten minutes, then do a full refresh.",
+            "prompt": "I merged the pull request. Check whether the deployment to the public site finished, then check that the live page shows my new wording."
+          },
+          {
+            "title": "Tidy up",
+            "text": "Leave things ready for next time.",
+            "prompt": "Switch back to main, get the latest version, and delete the branch I just merged, if all its work is safely in main. Then confirm that my copy matches GitHub."
+          }
+        ]
+      },
+      "answerKey": {
+        "heading": "What You Should Have Seen",
+        "openHint": "open after you finish the steps",
+        "intro": "If your results were different, the last lesson covers what to do.",
+        "items": [
+          {
+            "title": "A small diff",
+            "detail": "content.json, plus the finished page or pages in docs that show those words."
+          },
+          {
+            "title": "Green checks",
+            "detail": "verify and Build and Deploy Job passed. Close Pull Request Job was skipped until you merged."
+          },
+          {
+            "title": "Two previews before the public saw anything",
+            "detail": "One on your computer at a localhost address, and one at a temporary web address."
+          },
+          {
+            "title": "The public page updated after the merge",
+            "detail": "Usually within a few minutes, and within about ten if your browser had kept an old copy."
+          }
+        ],
+        "checkHeading": "Before you move on",
+        "check": [
+          "Your change is on makeboldsolutions.com",
+          "The pull request shows as merged",
+          "Your computer is back on an up-to-date main"
+        ]
+      },
+      "wrapUp": {
+        "heading": "Step 3: Wrap-Up",
+        "paragraphs": [
+          "That's the whole cycle, and it's the same one professional teams use. Next time it will take a fraction of the time, because most of it is approving steps you now recognize.",
+          "Take the quiz, then finish with the short last lesson on what to do when something goes wrong."
+        ],
+        "handoutLabel": "Open the One-Page Handout"
+      },
+      "quiz": {
+        "heading": "Step 4: Quiz",
+        "intro": "Answer all eight questions. Score 6 or more to pass. Passing both quizzes unlocks your course certificate.",
+        "passMark": 6,
+        "questions": [
+          {
+            "q": "Which action publishes a change to the public website?",
+            "options": [
+              "Building the site",
+              "Pushing a branch",
+              "Opening a pull request",
+              "Merging the pull request into main"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "What is CI?",
+            "options": [
+              "Automatic checks GitHub runs on each pull request",
+              "The program that stores the website's words",
+              "A person who approves changes",
+              "The public web server"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "The verify check says docs is out of date. What's the fix?",
+            "options": [
+              "Merge anyway, and it will update itself",
+              "Edit the finished page by hand",
+              "Build the site, then commit and push the result",
+              "Delete the docs folder on GitHub"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "A check is red, but GitHub still lets you merge. What should you do?",
+            "options": [
+              "Merge, because GitHub would stop you if it mattered",
+              "Find out why, fix it, and wait for green",
+              "Close the browser and try again tomorrow",
+              "Approve your own pull request"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Close Pull Request Job shows as skipped on your open pull request. What does that mean?",
+            "options": [
+              "The change was rejected",
+              "Your branch is out of date",
+              "It's normal, because it runs only when the pull request closes",
+              "Mark hasn't reviewed it"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Mark asks you to change a word in an open pull request. What do you do?",
+            "options": [
+              "Correct it on the same branch and push, which updates the pull request",
+              "Open a second pull request",
+              "Edit main directly",
+              "Merge first and fix it later"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "You merged three minutes ago and still see the old page. What's the best first step?",
+            "options": [
+              "Merge again",
+              "Edit the docs folder",
+              "Revert the change",
+              "Wait about ten minutes, then do a full refresh"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "Which change most needs Mark's review before merging?",
+            "options": [
+              "Fixing a misspelled word",
+              "Adding a new statistic about client results",
+              "Removing a doubled space",
+              "Correcting a missing period"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      "handout": {
+        "slug": "hands-on-publish-handout",
+        "title": "Lesson 10 Handout: Publish a Change",
+        "checklistHeading": "Publishing Checklist",
+        "checklist": [
+          "The change is built, previewed, tested, and read for accuracy.",
+          "Claude commits the source and the rebuilt docs folder together.",
+          "Claude pushes the branch and opens a pull request. Nothing is public yet.",
+          "Read the description and Files changed on GitHub.",
+          "Wait for verify and Build and Deploy Job to turn green. Skipped is fine for Close Pull Request Job.",
+          "Open the temporary preview address on your phone.",
+          "Ask Mark to review design, code, new pages, and any claim about credentials, awards, or results.",
+          "Never merge with a red check, even though GitHub allows it.",
+          "Click Merge pull request, then Confirm merge. This publishes the change.",
+          "Look at the page on makeboldsolutions.com. Allow up to ten minutes.",
+          "Switch back to main, get the latest version, and delete the merged branch."
+        ]
+      }
+    },
+    {
+      "slug": "when-something-goes-wrong",
+      "title": "When Something Goes Wrong",
+      "type": "reading",
+      "part": 2,
+      "minutes": 10,
+      "summary": "How to undo a change at each stage, the problems you're most likely to meet, and when to call Mark.",
+      "objectives": [
+        "Undo a change at any stage",
+        "Recognize the most common problems",
+        "Know when to stop and ask for help"
+      ],
+      "sections": [
+        {
+          "heading": "Almost everything can be undone",
+          "paragraphs": [
+            "The history keeps every committed version, so a mistake on the website is rarely permanent. How you undo it depends on how far it got."
+          ],
+          "list": [
+            "Not committed: ask Claude to show the changes and then discard them. This is the one step that can't be recovered, so look first.",
+            "Committed or in an open pull request: make a correction, or close the pull request without merging. The public never saw it.",
+            "Merged: open the pull request on GitHub and click Revert near the bottom. GitHub creates a new pull request that undoes the first. Check it and merge it, and the site returns to the earlier wording."
+          ]
+        },
+        {
+          "heading": "If the public site is wrong right now",
+          "paragraphs": [
+            "Use Revert first and work out the cause afterward. Reverting is quick and safe, and you can redo the edit properly later. If you can't find the Revert button, ask Claude:"
+          ],
+          "prompt": "The last change I merged put something wrong on the public website. Find that pull request and prepare a new pull request that undoes it, and only it. Don't merge it. Give me the link, and tell me what the site will say once it's merged."
+        },
+        {
+          "heading": "Common problems",
+          "paragraphs": [
+            "Most surprises are one of these."
+          ],
+          "list": [
+            "The preview shows old words: the site wasn't built, or the page needs a refresh.",
+            "The build fails with a JSON error: a quotation mark or comma was lost in content.json.",
+            "Many files in docs look changed when you edited one sentence: on Windows this is often only invisible line endings. Ask Claude whether the content really differs, and don't commit what you can't explain.",
+            "GitHub reports a conflict: you and someone else changed the same lines. Ask Claude to show you both versions, and you choose the wording.",
+            "Claude says it's on the wrong branch or finds unfinished work: stop and ask what's there before switching or discarding anything.",
+            "Claude can't reach GitHub: you may be signed out, or signed in with a different account."
+          ]
+        },
+        {
+          "heading": "When to call Mark",
+          "paragraphs": [
+            "Asking early is always cheaper. Stop and call when:"
+          ],
+          "list": [
+            "Something confidential was added to the project, even briefly. Don't wait, and don't just delete it, because the history keeps it",
+            "The public site is down or badly broken and a revert didn't fix it",
+            "Claude proposes to force push, rewrite history, or change settings on GitHub",
+            "You've tried the same fix twice and it still isn't right"
+          ]
+        },
+        {
+          "heading": "Your everyday routine",
+          "paragraphs": [
+            "You now have everything you need for small edits. This prompt starts the whole routine, and you stay in charge of each decision:"
+          ],
+          "prompt": "I'd like to make a small change to the website: [describe it]. Start from the latest main on a new branch. Make only that change, build the site, show me what changed, and open a preview. Stop there and wait for me to check it. After I approve, run the tests, commit, push, and open a pull request. Don't merge it. I'll do that myself."
+        }
+      ],
+      "tryIt": {
+        "heading": "Try It",
+        "intro": "Know where the emergency exit is before you need it.",
+        "steps": [
+          "Open the pull request you merged in Lesson 10 and find the Revert button. Don't click it.",
+          "Save the everyday routine prompt somewhere handy.",
+          "Agree with Mark on which kinds of changes need a second review."
+        ]
+      },
+      "check": [
+        {
+          "q": "You merged a typo to the live site. What are your two choices?",
+          "a": "Revert the pull request, or make a new small edit that corrects the typo. For a typo either is fine. For something misleading or embarrassing, revert first."
+        },
+        {
+          "q": "Which kind of undo can't be recovered?",
+          "a": "Discarding changes that were never committed. Always look at them first."
+        },
+        {
+          "q": "A password was committed, then deleted in the next commit. Is it safe?",
+          "a": "No. It's still in the public history. Call Mark, and change the password right away."
+        }
+      ]
+    }
+  ],
+  "instructors": {
+    "heading": "Your Guide",
+    "people": [
+      {
+        "name": "Mark Hazleton",
+        "initials": "MH",
+        "photo": "contacts/mark-hazleton.jpg",
+        "profile": "markhazleton/card/",
+        "role": "Website, reviews, and help",
+        "bio": "Mark looks after the website's code and reviews pull requests. Ask Mark about anything in this course that doesn't match what you see on your screen."
+      }
+    ]
+  },
+  "certificate": {
+    "title": "Certificate of Completion",
+    "line": "has completed",
+    "course": "Edit This Website with Claude",
+    "detail": "A self-paced, hands-on course on editing, testing, and publishing changes to makeboldsolutions.com.",
+    "note": "This certificate records completion of an internal Make Bold Solutions course. It is not CPE credit.",
+    "signers": ["Mark Hazleton"]
+  },
+  "questions": {
+    "heading": "Stuck on Something?",
+    "description": "If a lesson is unclear, or a screen doesn't look the way it's described, send a note. Claude and GitHub both change often.",
+    "label": "Email Us",
+    "href": "mailto:contact@makeboldsolutions.com?subject=Edit%20This%20Website%20course"
+  },
+  "disclaimer": "Make Bold Solutions is not affiliated with or endorsed by Anthropic or GitHub. Claude is a trademark of Anthropic, PBC. GitHub is a trademark of GitHub, Inc. The features and screens of both products change often, so some labels may differ from what you see."
+}

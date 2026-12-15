@@ -4,6 +4,8 @@
   "seoDescription": "A free, self-paced course that walks small-firm CPAs through the basics of Claude and how accountants can use it safely in everyday practice.",
   "verifiedOn": "December 2026",
   "accessPasswordSha256": "b8a6cab2f36a36432029e2656683f710161e887fe5f097ad6a4631498e05af1d",
+  "storagePrefix": "mbs-claude-cpas",
+  "handsOnNote": "Fictional data only",
   "header": {
     "kicker": "Free Self-Paced Course",
     "heading": "Claude for CPAs",
@@ -445,6 +447,7 @@
         ]
       },
       "answerKey": {
+        "openHint": "open after your own review",
         "heading": "Answer Key",
         "intro": "Open this only after you've done your own tie-out. The ledger shows an ending cash balance $1,293.60 lower than the bank. Two of the five errors explain that difference; the other three don't affect cash at all, which is why a tie-out alone isn't enough.",
         "items": [
@@ -835,6 +838,7 @@
         ]
       },
       "answerKey": {
+        "openHint": "open after your own review",
         "heading": "Answer Key",
         "intro": "Open this only after your own reconciliation and entry review. The bank shows $6,497.89 and the ledger $6,002.89, a $495.00 difference. Only one of the five errors affects cash. There's also one reconciling item that is not an error at all.",
         "items": [
@@ -1124,6 +1128,7 @@
         ]
       },
       "answerKey": {
+        "openHint": "open after your own review",
         "heading": "Answer Key",
         "intro": "Open this after your own review. Reasonable firms can classify some items differently; what matters is that each choice has a reason your partners agree with.",
         "items": [

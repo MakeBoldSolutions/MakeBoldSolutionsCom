@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <meta name="description" content="A private, self-paced course on making small edits to the Make Bold Solutions website with the Claude desktop app">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://makeboldsolutions.com/edit-this-website.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Make Bold Solutions">
+  <meta property="og:title" content="Edit This Website with Claude: A Private Course | Make Bold Solutions">
+  <meta property="og:description" content="A private, self-paced course on making small edits to the Make Bold Solutions website with the Claude desktop app">
+  <meta property="og:url" content="https://makeboldsolutions.com/edit-this-website.html">
+  <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
+  <meta property="og:image:alt" content="Make Bold Solutions logo">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter/X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Edit This Website with Claude: A Private Course | Make Bold Solutions">
+  <meta name="twitter:description" content="A private, self-paced course on making small edits to the Make Bold Solutions website with the Claude desktop app">
+  <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Make Bold Solutions","description":"Fractional CFO and strategic financial leadership for small businesses, sole proprietors, and nonprofits in Wichita, Kansas.","url":"https://makeboldsolutions.com","email":"contact@makeboldsolutions.com","sameAs":["https://www.linkedin.com/company/makeboldsolutions/"],"address":{"@type":"PostalAddress","addressLocality":"Wichita","addressRegion":"KS","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Wichita"},{"@type":"State","name":"Kansas"}],"founder":[{"@type":"Person","name":"Lesley Hazleton, CPA","jobTitle":"Owner","award":"2023 Wichita Business Journal CFO of the Year","sameAs":["https://www.linkedin.com/in/lesleyhazleton/"]},{"@type":"Person","name":"Mark Hazleton","jobTitle":"Owner","sameAs":["https://www.linkedin.com/in/markhazleton/"]}],"knowsAbout":["Fractional CFO","Financial Leadership","Tax Planning","Corporate Controller","Nonprofit Finance"]}</script>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="theme-color" content="#982407">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Edit This Website with Claude: A Private Course | Make Bold Solutions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    .cc-bar { height:0.6rem; background:var(--muted); margin:0.75rem 0 1.25rem; overflow:hidden }
+    .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
+    .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
+    .cc-num.is-done { background:#2f7d32 !important }
+    article, .cc-box { overflow-wrap:anywhere }
+    @media (max-width: 640px) {
+      .container.section { padding-left:1.25rem; padding-right:1.25rem }
+      article .btn-primary, article .btn-outline, .cc-box .btn-primary, .cc-box .btn-outline { white-space:normal; text-align:center }
+    }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
+  <nav class="nav" id="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="logo-nav.svg" alt="Make Bold Solutions" loading="eager" style="height:3.5rem;width:auto">
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <div class="nav-item">
+              <a href="services-cfo.html" class="nav-link">Services <span class="nav-caret"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
+              <div class="nav-dropdown">
+                <a href="fractional-cfo.html" class="nav-dropdown-link">Fractional CFO</a>
+                <a href="projects.html" class="nav-dropdown-link">Projects</a>
+                <a href="interim-cfo.html" class="nav-dropdown-link">Interim CFO</a>
+                <a href="startup-middle-market.html" class="nav-dropdown-link">Start-up &amp; Middle Market Support</a>
+              </div>
+            </div>
+            <a href="about.html" class="nav-link">Our Firm</a>
+            <a href="contact.html" class="nav-cta">Get in Touch</a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-panel" onclick="
+          var nav = document.getElementById('site-nav');
+          var open = nav.classList.toggle('nav-open');
+          this.setAttribute('aria-expanded', open);
+          this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          this.innerHTML = open ? '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M18 6 6 18&quot;/><path d=&quot;m6 6 12 12&quot;/></svg>' : '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;12&quot; y2=&quot;12&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;6&quot; y2=&quot;6&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;18&quot; y2=&quot;18&quot;/></svg>';
+        "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+      <div class="container">
+        <a href="index.html" class="mobile-nav-link">Home <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="services-cfo.html" class="mobile-nav-link">Services <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="fractional-cfo.html" class="mobile-nav-sublink">Fractional CFO</a>
+              <a href="projects.html" class="mobile-nav-sublink">Projects</a>
+              <a href="interim-cfo.html" class="mobile-nav-sublink">Interim CFO</a>
+              <a href="startup-middle-market.html" class="mobile-nav-sublink">Start-up &amp; Middle Market Support</a>
+              <a href="about.html" class="mobile-nav-link">Our Firm <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="contact.html" class="mobile-nav-cta">Get in Touch &rarr;</a>
+      </div>
+    </div>
+  </nav>
+  <style>
+    #course-gate { display:none }
+    html.course-locked body > *:not(#course-gate) { display:none !important }
+    html.course-locked #course-gate { display:flex; min-height:100vh; align-items:center; justify-content:center; padding:2rem; background:var(--bg) }
+  </style>
+  <div id="course-gate">
+    <form id="course-gate-form" class="section-white" style="max-width:26rem;width:100%;padding:2.5rem;box-shadow:0 10px 25px rgba(0,0,0,0.1);border-top:4px solid var(--primary);text-align:center">
+      <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
+      <h1 class="text-2xl font-heading font-bold mb-2">Edit This Website with Claude</h1>
+      <p class="text-sm text-muted mb-6">This course is private. Enter the password you were given.</p>
+      <label for="course-gate-pw" class="text-sm font-bold" style="display:block;text-align:left;margin-bottom:0.4rem">Password</label>
+      <input id="course-gate-pw" type="password" autocomplete="current-password" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);font-size:1rem;margin-bottom:1rem">
+      <button type="submit" class="btn-primary" style="width:100%">Open the Course</button>
+      <p id="course-gate-err" class="text-sm" style="color:var(--primary);margin-top:0.75rem" hidden>That password isn't right. Try again.</p>
+      <p class="text-xs text-muted" style="margin-top:1.5rem">Need access? <a href="mailto:contact@makeboldsolutions.com?subject=Edit%20This%20Website%20with%20Claude%20access" class="card-link">Email us</a>.</p>
+    </form>
+  </div>
+  <script>
+  (function () {
+    var KEY = 'mbs-edit-website-access', HASH = 'b8a6cab2f36a36432029e2656683f710161e887fe5f097ad6a4631498e05af1d';
+    try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
+    document.documentElement.classList.add('course-locked');
+    var form = document.getElementById('course-gate-form');
+    var pw = document.getElementById('course-gate-pw');
+    pw.focus();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw.value)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hex === HASH) {
+          try { localStorage.setItem(KEY, HASH); } catch (e) {}
+          document.documentElement.classList.remove('course-locked');
+        } else {
+          document.getElementById('course-gate-err').hidden = false;
+          pw.select();
+        }
+      });
+    });
+  })();
+  </script>
+  <div class="section-dark header-accent page-header">
+    <div class="container" style="position:relative;z-index:1">
+      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block">Private Self-Paced Course</span>
+      <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">Edit This Website with Claude</h1>
+      <p class="text-xl text-white-80 max-w-2xl">How to change makeboldsolutions.com yourself: ask Claude for the edit, check it on your own computer, and publish it safely. No programming required.</p>
+      <div style="margin-top:2rem">
+        <a href="edit-this-website-how-the-website-works.html" id="hero-continue" class="btn-primary btn-large">Start Lesson 1</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-heading font-bold mb-6">About This Course</h2>
+      <p class="text-muted text-lg leading-relaxed mb-6">This course is for an owner of Make Bold Solutions who wants to make small updates to this website, such as rewording a sentence, updating a bio, or fixing a typo, without waiting for a developer. You'll use the Claude desktop app to do the technical work, and your own judgment to decide whether the result is right.</p><p class="text-muted text-lg leading-relaxed mb-6">There are three modules. The first explains how the website and its history are kept. The second covers making a change, by hand or with Claude, and checking it. The third takes a change all the way to the public site. Two hands-on lessons use the real website project, and nothing you do in the first one can reach the public.</p>
+      <div class="grid grid-4" style="gap:1rem;margin-top:2rem">
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">3</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Modules</div>
+          </div>
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">11</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Short lessons</div>
+          </div>
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">About 3.5 hours</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Total time</div>
+          </div>
+          <div class="card text-center">
+            <div class="text-2xl font-heading font-bold">2 lessons</div>
+            <div class="text-xs uppercase tracking-wider text-muted" style="margin-top:0.25rem">Hands-on</div>
+          </div>
+      </div>
+      <p class="text-xs text-muted" style="margin-top:1rem">Content last verified December 2026.</p>
+
+      <section class="cc-step cc-box" id="progress">
+        <form id="name-form">
+          <h2 class="text-2xl font-heading font-bold mb-2">Start the Course</h2>
+          <label for="learner-name" class="text-muted" style="display:block;margin-bottom:0.75rem">Enter your name as it should appear on your completion certificate.</label>
+          <div class="flex flex-col sm-flex-row gap-4">
+            <input id="learner-name" class="cc-input" type="text" autocomplete="name" maxlength="80" required>
+            <button type="submit" class="btn-primary">Save and Start</button>
+          </div>
+        </form>
+        <div id="progress-area" hidden>
+        <h2 class="text-2xl font-heading font-bold mb-2">Your Progress</h2>
+        <p class="text-sm" style="margin-bottom:0.5rem">Certificate name: <strong id="learner-name-out"></strong> <button type="button" id="name-change" class="card-link text-sm" style="background:none;border:0;cursor:pointer;text-decoration:underline">Change</button></p>
+        <p class="text-muted" id="progress-text">0 of 11 lessons complete</p>
+        <div class="cc-bar" aria-hidden="true"><span id="progress-bar"></span></div>
+        <div class="flex flex-col sm-flex-row gap-4" style="flex-wrap:wrap">
+          <a href="edit-this-website-how-the-website-works.html" id="progress-continue" class="btn-primary">Start Lesson 1</a>
+          <a href="edit-this-website-when-something-goes-wrong.html#course-complete" class="btn-outline">Get Your Certificate</a>
+        </div>
+        </div>
+        <p class="text-xs text-muted" style="margin-top:1rem">Your name, progress, and quiz results are saved in this browser only. Switching browsers or devices, or clearing site data, starts you over.</p>
+      </section>
+
+      <section class="cc-step cc-box" id="readiness">
+        <h2 class="text-2xl font-heading font-bold mb-4">Before You Start</h2>
+        <p class="text-muted mb-4">You need three things in place. Tick each one you've already checked.</p>
+        
+        <label class="cc-check"><input type="checkbox" data-ready="0"><span>I can sign in to github.com and open the MakeBoldSolutions/MakeBoldSolutionsCom repository</span></label>
+        <label class="cc-check"><input type="checkbox" data-ready="1"><span>The Claude desktop app is installed, I'm signed in on a paid plan, and I can open the Code tab</span></label>
+        <label class="cc-check"><input type="checkbox" data-ready="2"><span>The website project folder is on my computer, and I know where it is</span></label>
+        <div class="cc-result" id="ready-pass" hidden>You're ready. Start with Lesson 1.</div>
+        <div class="cc-result" id="ready-fail">
+          <p style="margin-bottom:0.75rem">Start with Setup and Glossary. It walks through all three, and Mark can help with anything that doesn't work.</p>
+          <div class="flex gap-4" style="flex-wrap:wrap">
+            <a href="edit-this-website-setup-and-glossary.html" class="btn-primary text-sm">Open Setup and Glossary</a>
+            
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="section-muted section">
+    <div class="container">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-heading font-bold text-center">Lessons</h2>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Before You Start</h3>
+      <a href="edit-this-website-setup-and-glossary.html" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-left:4px solid var(--primary)">
+        <div style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--fg);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:0.8rem">101</div>
+        <div style="flex-grow:1">
+          <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Setup and Glossary</h4>
+          <p class="text-muted" style="margin-bottom:0.5rem">Get your computer ready, and look up any term you meet in the lessons.</p>
+          <span class="text-xs font-bold uppercase tracking-wider text-primary">Prerequisite &middot; 15 min &middot; Includes glossary &rarr;</span>
+        </div>
+      </a>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Module 1: The Big Picture</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="edit-this-website-how-the-website-works.html" data-lesson="0" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">1</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">How This Website Works</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Where the words live, how they become web pages, and what stands between your edit and the public.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 10 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="edit-this-website-github-and-git.html" data-lesson="1" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">2</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">GitHub and Git in Plain English</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Repositories, branches, commits, push and pull, explained with ideas an accountant already uses.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 10 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="edit-this-website-how-development-works.html" data-lesson="2" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">3</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Pull Requests and How Development Works</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">The cycle developers follow for every change, large or small, and where you fit in it.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 10 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+      </div>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Module 2: Make and Check a Change</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="edit-this-website-working-in-the-code-tab.html" data-lesson="3" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">4</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Working with Claude in the Code Tab</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Start a session, choose how much Claude may do without asking, and write requests that get the right edit the first time.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 15 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="edit-this-website-by-hand-or-with-claude.html" data-lesson="4" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">5</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Edit by Hand, or Let Claude Do It?</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Two ways to make the same edit, what each is good for, and the steps you can't skip either way.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 15 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="edit-this-website-preview-and-test.html" data-lesson="5" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">6</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Preview, Test, and Validate</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Ask Claude to run the site on your computer, check the page with your own eyes, and run the same tests GitHub will run.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 15 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="edit-this-website-hands-on-practice-edit.html" data-lesson="6" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary)">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">7</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Hands-On: Make, Check, and Undo a Change</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Change a real page on your own computer with Claude and by hand, break it on purpose, and put everything back.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Hands-on &middot; 40 min &middot; Quiz &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+      </div>
+      <h3 class="text-xl font-heading font-bold" style="margin:2.5rem 0 1rem">Module 3: Publish</h3>
+      <div style="display:grid;gap:1rem">
+        <a href="edit-this-website-open-and-review-a-pull-request.html" data-lesson="7" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">8</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Open and Review a Pull Request</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Send your change to GitHub, describe it clearly, and review it properly before it's merged.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 15 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="edit-this-website-ci-merge-and-go-live.html" data-lesson="8" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">9</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">CI, Merging, and Going Live</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">What the automatic checks do, how to use the private preview address, and how a merge becomes what the public sees.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 15 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="edit-this-website-hands-on-publish.html" data-lesson="9" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit;border-top:4px solid var(--primary)">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">10</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">Hands-On: Publish a Real Change</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">Choose one small improvement and take it all the way to the public website.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Hands-on &middot; 40 min &middot; Quiz &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+        <a href="edit-this-website-when-something-goes-wrong.html" data-lesson="10" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <div class="cc-num" style="flex-shrink:0;width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;font-weight:700">11</div>
+          <div style="flex-grow:1">
+            <h4 class="text-xl font-heading font-bold" style="margin-bottom:0.35rem">When Something Goes Wrong</h4>
+            <p class="text-muted" style="margin-bottom:0.5rem">How to undo a change at each stage, the problems you're most likely to meet, and when to call Mark.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Reading &middot; 10 min &rarr;</span>
+          </div>
+          <span class="cc-tick" hidden>&#10003; Done</span>
+        </a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-white section">
+    <div class="container">
+      <h2 class="text-3xl font-heading font-bold mb-12 text-center">Your Guide</h2>
+      <div class="grid grid-2 max-w-5xl mx-auto" style="gap:1.5rem">
+          <a href="markhazleton/card/" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+            <img src="contacts/mark-hazleton.jpg" alt="Mark Hazleton" class="leader-avatar" style="width:5.5rem;height:5.5rem;flex-shrink:0">
+            <div>
+              <h3 class="text-xl font-heading font-bold">Mark Hazleton</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-primary" style="margin:0.35rem 0 0.75rem">Website, reviews, and help</p>
+              <p class="text-sm text-muted">Mark looks after the website's code and reviews pull requests. Ask Mark about anything in this course that doesn't match what you see on your screen.</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary" style="display:inline-block;margin-top:0.75rem">View profile &rarr;</span>
+            </div>
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-muted section">
+    <div class="container text-center">
+      <h2 class="text-2xl font-heading font-bold mb-4">Stuck on Something?</h2>
+      <p class="text-muted max-w-2xl mx-auto mb-8">If a lesson is unclear, or a screen doesn't look the way it's described, send a note. Claude and GitHub both change often.</p>
+      <a href="mailto:contact@makeboldsolutions.com?subject=Edit%20This%20Website%20course" class="btn-outline btn-large">Email Us</a>
+      <p class="text-xs text-muted max-w-3xl mx-auto" style="margin-top:2.5rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic or GitHub. Claude is a trademark of Anthropic, PBC. GitHub is a trademark of GitHub, Inc. The features and screens of both products change often, so some labels may differ from what you see.</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="margin-bottom:1rem">
+            <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;width:auto;filter:brightness(0) invert(1)" loading="lazy">
+          </div>
+          <p style="font-size:0.875rem;max-width:20rem;line-height:1.6">Strategic financial leadership for small and midsize businesses, sole proprietors, and nonprofits.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+            <a href="fractional-cfo.html" class="footer-link">Fractional CFO</a>
+            <a href="projects.html" class="footer-link">Projects</a>
+            <a href="interim-cfo.html" class="footer-link">Interim CFO</a>
+            <a href="startup-middle-market.html" class="footer-link">Start-up &amp; Middle Market Support</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <div style="display:flex;gap:1rem;margin-bottom:1.5rem">
+            <a href="https://www.linkedin.com/in/lesleyhazleton" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.linkedin.com/company/makeboldsolutions/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Make Bold Solutions on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a>
+          </div>
+          <p class="text-xs" style="color:rgba(245,241,237,0.5);margin-bottom:1.5rem">Wichita, Kansas</p>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.25rem">
+            <p style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--primary);margin-bottom:0.5rem">Our Technical Division</p>
+            <a href="https://makeboldspark.com" target="_blank" rel="noopener noreferrer" class="footer-link" style="color:rgba(245,241,237,0.9);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>&nbsp;Make Bold Spark ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Make Bold Solutions. All rights reserved.</p>
+        <p>Wichita, Kansas &mdash; Serving businesses across the region</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var boxes = document.querySelectorAll('[data-ready]');
+    function ready() {
+      var all = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+      document.getElementById('ready-pass').hidden = !all;
+      document.getElementById('ready-fail').hidden = all;
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', ready); });
+    ready();
+  })();
+  (function () {
+    var lessons = [{"done":"mbs-edit-website-done-how-the-website-works","quiz":null,"href":"edit-this-website-how-the-website-works.html"},{"done":"mbs-edit-website-done-github-and-git","quiz":null,"href":"edit-this-website-github-and-git.html"},{"done":"mbs-edit-website-done-how-development-works","quiz":null,"href":"edit-this-website-how-development-works.html"},{"done":"mbs-edit-website-done-working-in-the-code-tab","quiz":null,"href":"edit-this-website-working-in-the-code-tab.html"},{"done":"mbs-edit-website-done-by-hand-or-with-claude","quiz":null,"href":"edit-this-website-by-hand-or-with-claude.html"},{"done":"mbs-edit-website-done-preview-and-test","quiz":null,"href":"edit-this-website-preview-and-test.html"},{"done":"mbs-edit-website-done-hands-on-practice-edit","quiz":"mbs-edit-website-quiz-hands-on-practice-edit","href":"edit-this-website-hands-on-practice-edit.html"},{"done":"mbs-edit-website-done-open-and-review-a-pull-request","quiz":null,"href":"edit-this-website-open-and-review-a-pull-request.html"},{"done":"mbs-edit-website-done-ci-merge-and-go-live","quiz":null,"href":"edit-this-website-ci-merge-and-go-live.html"},{"done":"mbs-edit-website-done-hands-on-publish","quiz":"mbs-edit-website-quiz-hands-on-publish","href":"edit-this-website-hands-on-publish.html"},{"done":"mbs-edit-website-done-when-something-goes-wrong","quiz":null,"href":"edit-this-website-when-something-goes-wrong.html"}];
+    function lessonDone(l) { try { return localStorage.getItem(l.done) === '1' || (l.quiz && localStorage.getItem(l.quiz) === 'passed'); } catch (e) { return false; } }
+    var count = 0, next = -1;
+    lessons.forEach(function (l, i) {
+      var d = lessonDone(l);
+      if (d) count++; else if (next < 0) next = i;
+      var card = document.querySelector('[data-lesson="' + i + '"]');
+      if (card && d) { card.querySelector('.cc-tick').hidden = false; card.querySelector('.cc-num').classList.add('is-done'); }
+    });
+    document.getElementById('progress-text').textContent = count + ' of ' + lessons.length + ' lessons complete';
+    document.getElementById('progress-bar').style.width = (100 * count / lessons.length) + '%';
+    var NAME_KEY = 'mbs-edit-website-name';
+    var form = document.getElementById('name-form'), input = document.getElementById('learner-name');
+    function getName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+    function render() {
+      var name = getName();
+      form.hidden = !!name;
+      document.getElementById('progress-area').hidden = !name;
+      document.getElementById('learner-name-out').textContent = name;
+      ['progress-continue', 'hero-continue'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (!name) { btn.textContent = 'Start the Course'; btn.href = '#progress'; }
+        else if (count === lessons.length) { btn.textContent = 'Review the Course'; btn.href = lessons[0].href; }
+        else if (count > 0) { btn.textContent = 'Continue with Lesson ' + (next + 1); btn.href = lessons[next].href; }
+        else { btn.textContent = 'Start Lesson 1'; btn.href = lessons[0].href; }
+      });
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
+      if (count === 0) { window.location.href = lessons[0].href; return; }
+      render();
+    });
+    document.getElementById('name-change').addEventListener('click', function () {
+      input.value = getName();
+      form.hidden = false;
+      document.getElementById('progress-area').hidden = true;
+      input.focus();
+    });
+    document.getElementById('hero-continue').addEventListener('click', function () { if (!getName()) setTimeout(function () { input.focus(); }, 0); });
+    render();
+  })();
+  </script>
+</body>
+</html>

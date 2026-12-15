@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+  <meta name="description" content="What the automatic checks do, how to use the private preview address, and how a merge becomes what the public sees.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://makeboldsolutions.com/edit-this-website-ci-merge-and-go-live.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Make Bold Solutions">
+  <meta property="og:title" content="Lesson 9: CI, Merging, and Going Live | Edit This Website with Claude | Make Bold Solutions">
+  <meta property="og:description" content="What the automatic checks do, how to use the private preview address, and how a merge becomes what the public sees.">
+  <meta property="og:url" content="https://makeboldsolutions.com/edit-this-website-ci-merge-and-go-live.html">
+  <meta property="og:image" content="https://makeboldsolutions.com/logo-nav.png">
+  <meta property="og:image:alt" content="Make Bold Solutions logo">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter/X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lesson 9: CI, Merging, and Going Live | Edit This Website with Claude | Make Bold Solutions">
+  <meta name="twitter:description" content="What the automatic checks do, how to use the private preview address, and how a merge becomes what the public sees.">
+  <meta name="twitter:image" content="https://makeboldsolutions.com/logo-nav.png">
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Make Bold Solutions","description":"Fractional CFO and strategic financial leadership for small businesses, sole proprietors, and nonprofits in Wichita, Kansas.","url":"https://makeboldsolutions.com","email":"contact@makeboldsolutions.com","sameAs":["https://www.linkedin.com/company/makeboldsolutions/"],"address":{"@type":"PostalAddress","addressLocality":"Wichita","addressRegion":"KS","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Wichita"},{"@type":"State","name":"Kansas"}],"founder":[{"@type":"Person","name":"Lesley Hazleton, CPA","jobTitle":"Owner","award":"2023 Wichita Business Journal CFO of the Year","sameAs":["https://www.linkedin.com/in/lesleyhazleton/"]},{"@type":"Person","name":"Mark Hazleton","jobTitle":"Owner","sameAs":["https://www.linkedin.com/in/markhazleton/"]}],"knowsAbout":["Fractional CFO","Financial Leadership","Tax Planning","Corporate Controller","Nonprofit Finance"]}</script>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="theme-color" content="#982407">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Lesson 9: CI, Merging, and Going Live | Edit This Website with Claude | Make Bold Solutions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <style>
+    .cc-step { margin-top:3rem }
+    .cc-box { padding:2rem; box-shadow:0 10px 25px rgba(0,0,0,0.08); border-top:4px solid var(--primary); background:var(--white) }
+    .cc-check { display:flex; gap:0.75rem; align-items:flex-start; padding:0.6rem 0; cursor:pointer }
+    .cc-check input { margin-top:0.3rem; width:1.1rem; height:1.1rem; accent-color:var(--primary) }
+    .cc-result { margin-top:1rem; padding:1rem 1.25rem; border-left:4px solid var(--primary); background:var(--muted) }
+    .cc-q { margin-bottom:1.5rem; border:0 }
+    .cc-q label { display:flex; gap:0.6rem; align-items:flex-start; padding:0.3rem 0; cursor:pointer }
+    .cc-q.correct { border-left:4px solid #2f7d32; padding-left:1rem }
+    .cc-q.wrong { border-left:4px solid var(--primary); padding-left:1rem }
+    .cc-badge { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.15rem 0.5rem; background:var(--primary-light); color:var(--primary) }
+    .cc-cert { display:none; margin-top:2rem; border:6px double var(--primary); padding:3rem 2.5rem; text-align:center; background:var(--white) }
+    .cc-cert.show { display:block }
+    .cc-input { width:100%; max-width:24rem; padding:0.75rem 1rem; border:1px solid var(--border); font-size:1rem }
+    .cc-done { color:#2f7d32; font-weight:700 }
+    .cc-bar { height:0.6rem; background:var(--muted); margin:0.75rem 0 1.25rem; overflow:hidden }
+    .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
+    .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
+    .cc-num.is-done { background:#2f7d32 !important }
+    article, .cc-box { overflow-wrap:anywhere }
+    @media (max-width: 640px) {
+      .container.section { padding-left:1.25rem; padding-right:1.25rem }
+      article .btn-primary, article .btn-outline, .cc-box .btn-primary, .cc-box .btn-outline { white-space:normal; text-align:center }
+    }
+    @media print {
+      body.print-cert > *:not(.cc-print-root) { display:none !important }
+      body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
+      body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
+      body.print-handout .nav, body.print-handout .footer, body.print-handout .no-print { display:none !important }
+    }
+  </style>
+  <nav class="nav" id="site-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <img src="logo-nav.svg" alt="Make Bold Solutions" loading="eager" style="height:3.5rem;width:auto">
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <div class="nav-item">
+              <a href="services-cfo.html" class="nav-link">Services <span class="nav-caret"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></a>
+              <div class="nav-dropdown">
+                <a href="fractional-cfo.html" class="nav-dropdown-link">Fractional CFO</a>
+                <a href="projects.html" class="nav-dropdown-link">Projects</a>
+                <a href="interim-cfo.html" class="nav-dropdown-link">Interim CFO</a>
+                <a href="startup-middle-market.html" class="nav-dropdown-link">Start-up &amp; Middle Market Support</a>
+              </div>
+            </div>
+            <a href="about.html" class="nav-link">Our Firm</a>
+            <a href="contact.html" class="nav-cta">Get in Touch</a>
+        </div>
+        <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-panel" onclick="
+          var nav = document.getElementById('site-nav');
+          var open = nav.classList.toggle('nav-open');
+          this.setAttribute('aria-expanded', open);
+          this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          this.innerHTML = open ? '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M18 6 6 18&quot;/><path d=&quot;m6 6 12 12&quot;/></svg>' : '<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;12&quot; y2=&quot;12&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;6&quot; y2=&quot;6&quot;/><line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;18&quot; y2=&quot;18&quot;/></svg>';
+        "><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <div class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+      <div class="container">
+        <a href="index.html" class="mobile-nav-link">Home <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="services-cfo.html" class="mobile-nav-link">Services <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a href="fractional-cfo.html" class="mobile-nav-sublink">Fractional CFO</a>
+              <a href="projects.html" class="mobile-nav-sublink">Projects</a>
+              <a href="interim-cfo.html" class="mobile-nav-sublink">Interim CFO</a>
+              <a href="startup-middle-market.html" class="mobile-nav-sublink">Start-up &amp; Middle Market Support</a>
+              <a href="about.html" class="mobile-nav-link">Our Firm <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="contact.html" class="mobile-nav-cta">Get in Touch &rarr;</a>
+      </div>
+    </div>
+  </nav>
+  <style>
+    #course-gate { display:none }
+    html.course-locked body > *:not(#course-gate) { display:none !important }
+    html.course-locked #course-gate { display:flex; min-height:100vh; align-items:center; justify-content:center; padding:2rem; background:var(--bg) }
+  </style>
+  <div id="course-gate">
+    <form id="course-gate-form" class="section-white" style="max-width:26rem;width:100%;padding:2.5rem;box-shadow:0 10px 25px rgba(0,0,0,0.1);border-top:4px solid var(--primary);text-align:center">
+      <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
+      <h1 class="text-2xl font-heading font-bold mb-2">Edit This Website with Claude</h1>
+      <p class="text-sm text-muted mb-6">This course is private. Enter the password you were given.</p>
+      <label for="course-gate-pw" class="text-sm font-bold" style="display:block;text-align:left;margin-bottom:0.4rem">Password</label>
+      <input id="course-gate-pw" type="password" autocomplete="current-password" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);font-size:1rem;margin-bottom:1rem">
+      <button type="submit" class="btn-primary" style="width:100%">Open the Course</button>
+      <p id="course-gate-err" class="text-sm" style="color:var(--primary);margin-top:0.75rem" hidden>That password isn't right. Try again.</p>
+      <p class="text-xs text-muted" style="margin-top:1.5rem">Need access? <a href="mailto:contact@makeboldsolutions.com?subject=Edit%20This%20Website%20with%20Claude%20access" class="card-link">Email us</a>.</p>
+    </form>
+  </div>
+  <script>
+  (function () {
+    var KEY = 'mbs-edit-website-access', HASH = 'b8a6cab2f36a36432029e2656683f710161e887fe5f097ad6a4631498e05af1d';
+    try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
+    document.documentElement.classList.add('course-locked');
+    var form = document.getElementById('course-gate-form');
+    var pw = document.getElementById('course-gate-pw');
+    pw.focus();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw.value)).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        if (hex === HASH) {
+          try { localStorage.setItem(KEY, HASH); } catch (e) {}
+          document.documentElement.classList.remove('course-locked');
+        } else {
+          document.getElementById('course-gate-err').hidden = false;
+          pw.select();
+        }
+      });
+    });
+  })();
+  </script>
+  <div class="section-dark header-accent page-header">
+    <div class="container" style="position:relative;z-index:1">
+      <span class="text-primary font-bold tracking-widest uppercase text-sm mb-4" style="display:block"><a href="edit-this-website.html" style="color:inherit;text-decoration:none">Edit This Website with Claude</a> &middot; Module 3: Publish &middot; Lesson 9 of 11</span>
+      <h1 class="text-4xl lg-text-6xl font-heading font-bold mb-6">CI, Merging, and Going Live</h1>
+      <p class="text-xl text-white-80 max-w-2xl">What the automatic checks do, how to use the private preview address, and how a merge becomes what the public sees.</p>
+      <p class="text-sm text-white-70" style="margin-top:1rem">Reading &middot; 15 min &middot; Last verified December 2026</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <article class="max-w-3xl mx-auto">
+      <div class="section-muted" style="padding:1.5rem 2rem;margin-bottom:1rem">
+        <h2 class="text-sm font-bold uppercase tracking-wider mb-2">In this lesson you'll</h2>
+        <ul style="list-style:none">
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span>Explain what CI is and what each check means</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span>Know what to do with a failed check</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span>Merge a pull request</span>
+            </li>
+            <li style="display:flex;align-items:flex-start;gap:0.75rem;padding:0.35rem 0">
+              <span style="flex-shrink:0;margin-top:0.15rem"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+              <span>Confirm the change on the public site</span>
+            </li>
+        </ul>
+      </div>
+
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">What CI is</h2>
+        <p class="text-lg leading-relaxed mb-6">CI stands for continuous integration. Whenever you open or update a pull request, GitHub starts a clean computer, copies your change onto it, and runs a fixed set of checks. Because it starts clean, it catches problems that happen to be hidden on your own machine. It usually takes a minute or two.</p>
+        <ul style="margin:0 0 1.5rem 1.25rem"><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">verify: runs the lint check and the tests, then rebuilds the site and confirms the docs folder matches. If someone forgot to build, this is the check that fails.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Build and Deploy Job: puts a temporary copy of your version on the web, so you can look at it before it's public.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Close Pull Request Job: cleans up the temporary copy when the pull request closes. Until then it shows as skipped, which is normal.</li></ul>
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">The temporary copy</h2>
+        <p class="text-lg leading-relaxed mb-6">The temporary copy is a real web address you can open on your phone or send to Mark. It isn't linked from anywhere, but it isn't password protected either. Ask Claude for it:</p>
+        
+        
+        <div style="margin:1.25rem 0 1.75rem">
+          <div class="text-xs font-bold uppercase tracking-wider text-primary" style="margin-bottom:0.5rem">Example prompt</div>
+          <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">For the pull request we just opened, tell me whether each check passed, failed, or is still running. Then find the temporary preview address in the output of the Build and Deploy Job and give me a link to the page I changed.</pre>
+        </div>
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">If a check fails</h2>
+        <p class="text-lg leading-relaxed mb-6">A red result means stop. It doesn't mean you've broken the website. Ask Claude to read the failure, explain it, and propose a fix. Then review and push the fix like any other change.</p><p class="text-lg leading-relaxed mb-6">One thing to remember: this repository doesn't currently block a merge when a check has failed. GitHub will let you do it. Make it your own rule never to merge until every check is green or skipped.</p>
+        
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Merge</h2>
+        <p class="text-lg leading-relaxed mb-6">Merging is the moment of publication. On the pull request page, scroll to the bottom, click Merge pull request, then Confirm merge. You can then delete the branch, because its work is now part of main.</p><p class="text-lg leading-relaxed mb-6">The app can also offer Merge when ready, which merges for you once GitHub's requirements are met. Since this repository has no required checks, don't rely on it. Click the button yourself after you've looked.</p>
+        
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">What happens next</h2>
+        <p class="text-lg leading-relaxed mb-6">The merge starts the deployment. GitHub copies the docs folder to GitHub Pages, the service that answers when someone visits makeboldsolutions.com. The copying often takes under a minute. Browsers and servers may keep an old copy for about ten minutes, so allow for that before you worry.</p>
+        <ul style="margin:0 0 1.5rem 1.25rem"><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">You merge, and main has a new version</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">GitHub runs the checks once more and copies the docs folder to GitHub Pages</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">A visitor types makeboldsolutions.com, and GitHub Pages sends them the new page</li></ul>
+        
+        <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">Confirm it yourself</h2>
+        <p class="text-lg leading-relaxed mb-6">Open the page on makeboldsolutions.com and find your change. If you see the old version, wait ten minutes and refresh with Ctrl+F5 on Windows or Cmd+Shift+R on a Mac. An edit isn't finished until you've seen it on the public site.</p>
+        
+        
+        <div class="cc-box" style="margin-top:3rem">
+          <h2 class="text-2xl font-heading font-bold mb-4">Try It</h2>
+          <p class="text-muted mb-4">See the machinery at work.</p>
+          <ol style="margin-left:1.25rem"><li class="leading-relaxed" style="margin-bottom:0.6rem">On GitHub, open the repository's Actions tab. Each row is one run of the automatic checks or a deployment.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Open a recent run for main and look at its steps.</li><li class="leading-relaxed" style="margin-bottom:0.6rem">Ask Claude: When was the public website last updated, and which pull request caused it? Don't change anything.</li></ol>
+        </div>
+        <h2 class="text-2xl font-heading font-bold" style="margin:3rem 0 1rem">Check Your Understanding</h2>
+        <p class="text-muted mb-6">Answer each question yourself, then open it to compare.</p>
+        
+        <details class="card" style="margin-bottom:0.75rem">
+          <summary style="cursor:pointer;font-weight:700">1. The verify check fails because docs is out of date. What went wrong, and what's the fix?</summary>
+          <p class="text-muted" style="margin-top:0.75rem">The source was changed without rebuilding the site, or the rebuilt pages weren't committed. Ask Claude to build, then commit and push the result.</p>
+        </details>
+        <details class="card" style="margin-bottom:0.75rem">
+          <summary style="cursor:pointer;font-weight:700">2. GitHub shows a red check, but the Merge button still works. Should you merge?</summary>
+          <p class="text-muted" style="margin-top:0.75rem">No. This repository doesn't enforce the rule, so you have to. Fix the problem first.</p>
+        </details>
+        <details class="card" style="margin-bottom:0.75rem">
+          <summary style="cursor:pointer;font-weight:700">3. You merged two minutes ago and the site looks the same. Is something wrong?</summary>
+          <p class="text-muted" style="margin-top:0.75rem">Probably not. Allow about ten minutes, then do a full refresh. If it still hasn't changed, ask Claude to check the deployment.</p>
+        </details>
+
+        <div class="cc-result" id="lesson-done-box" style="margin-top:3rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <span id="lesson-done-text" style="flex-grow:1">Finished reading? Mark this lesson complete to track your progress.</span>
+          <button type="button" id="lesson-done-btn" class="btn-primary">Mark Lesson Complete</button>
+        </div>
+
+
+        <nav aria-label="Lesson navigation" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(0,0,0,0.1)">
+          <a href="edit-this-website-open-and-review-a-pull-request.html" class="btn-outline">&larr; Lesson 8: Open and Review a Pull Request</a>
+          <a href="edit-this-website-hands-on-publish.html" class="btn-primary">Lesson 10: Hands-On: Publish a Real Change &rarr;</a>
+        </nav>
+    </article>
+  </div>
+
+  <section class="section-muted section">
+    <div class="container text-center">
+      <h2 class="text-2xl font-heading font-bold mb-4">Stuck on Something?</h2>
+      <p class="text-muted max-w-2xl mx-auto mb-8">If a lesson is unclear, or a screen doesn't look the way it's described, send a note. Claude and GitHub both change often.</p>
+      <a href="mailto:contact@makeboldsolutions.com?subject=Edit%20This%20Website%20course" class="btn-outline btn-large">Email Us</a>
+      <p class="text-xs text-muted max-w-3xl mx-auto" style="margin-top:2.5rem">Make Bold Solutions is not affiliated with or endorsed by Anthropic or GitHub. Claude is a trademark of Anthropic, PBC. GitHub is a trademark of GitHub, Inc. The features and screens of both products change often, so some labels may differ from what you see.</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-logo" style="margin-bottom:1rem">
+            <img src="logo-nav.svg" alt="Make Bold Solutions" style="height:3rem;width:auto;filter:brightness(0) invert(1)" loading="lazy">
+          </div>
+          <p style="font-size:0.875rem;max-width:20rem;line-height:1.6">Strategic financial leadership for small and midsize businesses, sole proprietors, and nonprofits.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+            <a href="fractional-cfo.html" class="footer-link">Fractional CFO</a>
+            <a href="projects.html" class="footer-link">Projects</a>
+            <a href="interim-cfo.html" class="footer-link">Interim CFO</a>
+            <a href="startup-middle-market.html" class="footer-link">Start-up &amp; Middle Market Support</a>
+        </div>
+        <div>
+          <h4>Company</h4>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <div style="display:flex;gap:1rem;margin-bottom:1.5rem">
+            <a href="https://www.linkedin.com/in/lesleyhazleton" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.linkedin.com/company/makeboldsolutions/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Make Bold Solutions on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a>
+          </div>
+          <p class="text-xs" style="color:rgba(245,241,237,0.5);margin-bottom:1.5rem">Wichita, Kansas</p>
+          <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:1.25rem">
+            <p style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--primary);margin-bottom:0.5rem">Our Technical Division</p>
+            <a href="https://makeboldspark.com" target="_blank" rel="noopener noreferrer" class="footer-link" style="color:rgba(245,241,237,0.9);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>&nbsp;Make Bold Spark ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Make Bold Solutions. All rights reserved.</p>
+        <p>Wichita, Kansas &mdash; Serving businesses across the region</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var l = {"done":"mbs-edit-website-done-ci-merge-and-go-live","quiz":null};
+    function lessonDone(l) { try { return localStorage.getItem(l.done) === '1' || (l.quiz && localStorage.getItem(l.quiz) === 'passed'); } catch (e) { return false; } }
+    var text = document.getElementById('lesson-done-text');
+    var btn = document.getElementById('lesson-done-btn');
+    function render() {
+      var d = lessonDone(l);
+      if (d) { text.innerHTML = '<span class="cc-done">&#10003; Lesson complete.</span>'; }
+      if (btn) { btn.textContent = d ? 'Mark as Not Complete' : 'Mark Lesson Complete'; btn.className = d ? 'btn-outline' : 'btn-primary'; if (!d) text.textContent = 'Finished reading? Mark this lesson complete to track your progress.'; }
+    }
+    if (btn) btn.addEventListener('click', function () {
+      try { if (lessonDone(l)) localStorage.removeItem(l.done); else localStorage.setItem(l.done, '1'); } catch (e) {}
+      render();
+    });
+    window.addEventListener('cc-quiz-passed', render);
+    render();
+  })();
+  </script>
+</body>
+</html>

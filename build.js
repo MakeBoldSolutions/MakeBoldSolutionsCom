@@ -5,7 +5,8 @@ import QRCode from 'qrcode';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const content = JSON.parse(readFileSync(join(__dirname, 'content.json'), 'utf-8'));
-const course = JSON.parse(readFileSync(join(__dirname, 'claude-for-cpas.json'), 'utf-8'));
+const courses = ['claude-for-cpas.json', 'edit-this-website.json']
+  .map(file => JSON.parse(readFileSync(join(__dirname, file), 'utf-8')));
 const docsDir = join(__dirname, 'docs');
 
 // Ensure docs directory exists
@@ -1698,15 +1699,20 @@ ${page.video ? `
   </section>` + footer() + closePage();
 }
 
-// ─── Claude for CPAs course ──────────────────────────────────────────────────
+// ─── Private courses ─────────────────────────────────────────────────────────
 // Unlisted: not in nav, footer, or sitemap, and every page is noindex, nofollow.
+// Returns the pages for one course. All content comes from the course's JSON file.
+// (The body is not indented: its template strings are written to docs/ verbatim.)
+
+function coursePages(course) {
+const courseName = course.header.heading;
 
 const coursePageFile = () => `${course.slug}.html`;
 const lessonFile = (lesson) => `${course.slug}-${lesson.slug}.html`;
 
 // Shared-password screen for every course page. This keeps out casual
 // visitors only: the content is still in the page source. To change the
-// password, put the SHA-256 hex of the new one in claude-for-cpas.json
+// password, put the SHA-256 hex of the new one in the course's JSON file
 // (accessPasswordSha256), e.g.
 //   node -e "console.log(require('crypto').createHash('sha256').update('NEW').digest('hex'))"
 function courseGate() {
@@ -1719,18 +1725,18 @@ function courseGate() {
   <div id="course-gate">
     <form id="course-gate-form" class="section-white" style="max-width:26rem;width:100%;padding:2.5rem;box-shadow:0 10px 25px rgba(0,0,0,0.1);border-top:4px solid var(--primary);text-align:center">
       <img src="${escapeAttr(content.site.logoNav)}" alt="Make Bold Solutions" style="height:3rem;margin:0 auto 1.5rem">
-      <h1 class="text-2xl font-heading font-bold mb-2">Claude for CPAs</h1>
+      <h1 class="text-2xl font-heading font-bold mb-2">${escapeHtml(courseName)}</h1>
       <p class="text-sm text-muted mb-6">This course is private. Enter the password you were given.</p>
       <label for="course-gate-pw" class="text-sm font-bold" style="display:block;text-align:left;margin-bottom:0.4rem">Password</label>
       <input id="course-gate-pw" type="password" autocomplete="current-password" style="width:100%;padding:0.75rem 1rem;border:1px solid var(--border);font-size:1rem;margin-bottom:1rem">
       <button type="submit" class="btn-primary" style="width:100%">Open the Course</button>
       <p id="course-gate-err" class="text-sm" style="color:var(--primary);margin-top:0.75rem" hidden>That password isn't right. Try again.</p>
-      <p class="text-xs text-muted" style="margin-top:1.5rem">Need access? <a href="mailto:${escapeAttr(content.site.email)}?subject=Claude%20for%20CPAs%20access" class="card-link">Email us</a>.</p>
+      <p class="text-xs text-muted" style="margin-top:1.5rem">Need access? <a href="mailto:${escapeAttr(content.site.email)}?subject=${encodeURIComponent(courseName + ' access')}" class="card-link">Email us</a>.</p>
     </form>
   </div>
   <script>
   (function () {
-    var KEY = 'mbs-claude-cpas-access', HASH = '${course.accessPasswordSha256}';
+    var KEY = '${course.storagePrefix}-access', HASH = '${course.accessPasswordSha256}';
     try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
     document.documentElement.classList.add('course-locked');
     var form = document.getElementById('course-gate-form');
@@ -1784,6 +1790,11 @@ const courseCss = `
     .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
     .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
     .cc-num.is-done { background:#2f7d32 !important }
+    article, .cc-box { overflow-wrap:anywhere }
+    @media (max-width: 640px) {
+      .container.section { padding-left:1.25rem; padding-right:1.25rem }
+      article .btn-primary, article .btn-outline, .cc-box .btn-primary, .cc-box .btn-outline { white-space:normal; text-align:center }
+    }
     @media print {
       body.print-cert > *:not(.cc-print-root) { display:none !important }
       body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
@@ -1792,9 +1803,9 @@ const courseCss = `
     }
   </style>`;
 
-const quizKey = (lesson) => `mbs-claude-cpas-quiz-${lesson.slug}`;
-const doneKey = (lesson) => `mbs-claude-cpas-done-${lesson.slug}`;
-const NAME_KEY = 'mbs-claude-cpas-name';
+const quizKey = (lesson) => `${course.storagePrefix}-quiz-${lesson.slug}`;
+const doneKey = (lesson) => `${course.storagePrefix}-done-${lesson.slug}`;
+const NAME_KEY = `${course.storagePrefix}-name`;
 // Progress map for client scripts: one entry per lesson, in order.
 const progressData = () => JSON.stringify(course.lessons.map(l => ({ done: doneKey(l), quiz: l.type === 'handsOn' ? quizKey(l) : null, href: lessonFile(l) })));
 const progressFn = `
@@ -2069,9 +2080,9 @@ function handsOnBody(m) {
               : `<p class="text-sm text-muted">${c.accounts.map(escapeHtml).join(' &middot; ')}</p>`}
           </div>
         </div>
-        <div class="flex flex-col sm-flex-row gap-4" style="margin-top:1.5rem;flex-wrap:wrap">
+        ${c.files ? `<div class="flex flex-col sm-flex-row gap-4" style="margin-top:1.5rem;flex-wrap:wrap">
           ${c.files.map(f => `<a href="${escapeAttr(f.href)}" download class="btn-primary">${escapeHtml(f.label)}</a>`).join('')}
-        </div>
+        </div>` : ''}
       </section>`;
 
   const s = m.steps;
@@ -2088,7 +2099,7 @@ function handsOnBody(m) {
   const k = m.answerKey;
   const answerKey = `
       <details class="cc-step card">
-        <summary style="cursor:pointer" class="text-xl font-heading font-bold">${escapeHtml(k.heading)} (open after your own review)</summary>
+        <summary style="cursor:pointer" class="text-xl font-heading font-bold">${escapeHtml(k.heading)} (${escapeHtml(k.openHint)})</summary>
         <p class="text-muted" style="margin:1rem 0">${escapeHtml(k.intro)}</p>
         <ol style="margin-left:1.25rem">${k.items.map(it => `<li style="margin-bottom:0.75rem"><strong>${escapeHtml(it.title)}.</strong> ${escapeHtml(it.detail)}</li>`).join('')}</ol>
         ${k.trap ? `<h3 class="font-bold" style="margin:1.25rem 0 0.5rem">${escapeHtml(k.trapHeading)}</h3><p class="text-sm">${escapeHtml(k.trap)}</p>` : ''}
@@ -2286,17 +2297,17 @@ function buildLesson(lesson, index) {
         </nav>`;
 
   return htmlHead(
-    `Lesson ${index + 1}: ${lesson.title} | Claude for CPAs`,
+    `Lesson ${index + 1}: ${lesson.title} | ${courseName}`,
     lesson.summary,
     lessonFile(lesson),
     { robots: 'noindex, nofollow' }
   ) + courseCss + navigation('') + courseGate()
     + courseHeader(
-      `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; ${escapeHtml(part.title)} &middot; Lesson ${index + 1} of ${total}`,
+      `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">${escapeHtml(courseName)}</a> &middot; ${escapeHtml(part.title)} &middot; Lesson ${index + 1} of ${total}`,
       lesson.title,
       lesson.summary,
       `
-      <p class="text-sm text-white-70" style="margin-top:1rem">${lessonMeta(lesson)}${isHandsOn ? ' &middot; Fictional data only' : ''} &middot; Last verified ${escapeHtml(course.verifiedOn)}</p>`
+      <p class="text-sm text-white-70" style="margin-top:1rem">${lessonMeta(lesson)}${isHandsOn ? ` &middot; ${escapeHtml(course.handsOnNote)}` : ''} &middot; Last verified ${escapeHtml(course.verifiedOn)}</p>`
     ) + `
 
   <div class="container section">
@@ -2323,10 +2334,10 @@ function buildPrimer() {
               <span style="flex-shrink:0;margin-top:0.15rem">${icon('check-circle', 18)}</span>
               <span>${escapeHtml(o)}</span>
             </li>`).join('');
-  return htmlHead(`${p.title} | Claude for CPAs`, p.summary, lessonFile(p), { robots: 'noindex, nofollow' })
+  return htmlHead(`${p.title} | ${courseName}`, p.summary, lessonFile(p), { robots: 'noindex, nofollow' })
     + courseCss + navigation('') + courseGate()
     + courseHeader(
-      `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">Claude for CPAs</a> &middot; Before You Start`,
+      `<a href="${coursePageFile()}" style="color:inherit;text-decoration:none">${escapeHtml(courseName)}</a> &middot; Before You Start`,
       p.title,
       p.summary,
       `
@@ -2354,15 +2365,15 @@ function buildLessonHandout(lesson) {
   const h = lesson.handout;
   const n = lessonNumber(lesson);
   const prompts = lesson.steps.items.filter(it => it.prompt);
-  return htmlHead(h.title + ' | Claude for CPAs', `Prompts and a checklist from Lesson ${n} of the Claude for CPAs course.`, handoutFile(lesson), { robots: 'noindex, nofollow' })
+  return htmlHead(`${h.title} | ${courseName}`, `Prompts and a checklist from Lesson ${n} of the ${courseName} course.`, handoutFile(lesson), { robots: 'noindex, nofollow' })
     + courseCss
     + navigation('') + courseGate() + `
 
   <div class="container section">
     <article class="max-w-3xl mx-auto">
-      <p class="text-xs uppercase tracking-widest text-primary font-bold">Claude for CPAs &middot; Lesson ${n}</p>
+      <p class="text-xs uppercase tracking-widest text-primary font-bold">${escapeHtml(courseName)} &middot; Lesson ${n}</p>
       <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0 1.5rem">${escapeHtml(h.title)}</h1>
-      <div class="no-print flex gap-4" style="margin-bottom:2rem">
+      <div class="no-print flex gap-4" style="margin-bottom:2rem;flex-wrap:wrap">
         <button type="button" class="btn-primary" onclick="document.body.classList.add('print-handout');window.print();document.body.classList.remove('print-handout')">Print or Save as PDF</button>
         <a href="${lessonFile(lesson)}" class="btn-outline">&larr; Back to Lesson ${n}</a>
       </div>
@@ -2374,6 +2385,14 @@ function buildLessonHandout(lesson) {
     </article>
   </div>
 ` + footer() + closePage();
+}
+
+return [
+  { file: coursePageFile(), builder: buildCourseHome },
+  { file: lessonFile(course.primer), builder: buildPrimer },
+  ...course.lessons.map((lesson, i) => ({ file: lessonFile(lesson), builder: () => buildLesson(lesson, i) })),
+  ...handsOnLessons().map(lesson => ({ file: handoutFile(lesson), builder: () => buildLessonHandout(lesson) })),
+];
 }
 
 function buildAbout() {
@@ -2810,10 +2829,7 @@ const pages = [
   { file: 'about.html', builder: buildAbout },
   { file: 'cfo-of-the-year.html', builder: buildCfoOfTheYear },
   { file: 'contact.html', builder: buildContact },
-  { file: coursePageFile(), builder: buildCourseHome },
-  { file: lessonFile(course.primer), builder: buildPrimer },
-  ...course.lessons.map((lesson, i) => ({ file: lessonFile(lesson), builder: () => buildLesson(lesson, i) })),
-  ...handsOnLessons().map(lesson => ({ file: handoutFile(lesson), builder: () => buildLessonHandout(lesson) })),
+  ...courses.flatMap(coursePages),
   { file: '404.html', builder: buildNotFound },
   ...cards.map(person => ({ file: `${person.slug}/card/index.html`, builder: () => buildCard(person) })),
 ];

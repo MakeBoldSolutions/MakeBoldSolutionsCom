@@ -75,3 +75,31 @@ test('internal links point to files that exist in docs/', () => {
     }
   }
 });
+
+for (const slug of ['claude-for-cpas', 'edit-this-website']) {
+  test(`${slug} course pages are private, unlisted, and link only to real files`, () => {
+    const course = JSON.parse(readFileSync(join(rootDir, `${slug}.json`), 'utf-8'));
+    const files = [
+      `${slug}.html`,
+      ...[course.primer, ...course.lessons].map((l) => `${slug}-${l.slug}.html`),
+      ...course.lessons.filter((l) => l.handout).map((l) => `${slug}-${l.handout.slug}.html`),
+    ];
+    const sitemap = readFileSync(join(docsDir, 'sitemap.xml'), 'utf-8');
+    assert.ok(!sitemap.includes(slug), `${slug} should not be in the sitemap`);
+
+    for (const file of files) {
+      const filePath = join(docsDir, file);
+      const html = readFileSync(filePath, 'utf-8');
+      assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${file} should be noindex`);
+      assert.ok(html.includes('id="course-gate"') && html.includes(course.accessPasswordSha256), `${file} should have the password screen`);
+      for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+        if (/^(https?:|mailto:|tel:)/.test(href)) continue;
+        const target = resolveLink(href, filePath);
+        assert.ok(!target || existsSync(target), `broken internal link "${href}" on ${file}`);
+      }
+    }
+    for (const page of pages) {
+      assert.ok(!readFileSync(join(docsDir, page), 'utf-8').includes(slug), `${page} should not link to ${slug}`);
+    }
+  });
+}
