@@ -1873,7 +1873,39 @@ const courseCss = `
       .cc-flow-down { grid-column:1; grid-row:2 / span 3; min-height:2.5rem; align-items:flex-end; padding-bottom:1rem }
       .cc-flow-exit { margin-bottom:1.25rem }
     }
+    .cc-map-end { display:flex; align-items:center; gap:0.85rem; padding:0.85rem 1.1rem; background:var(--fg); color:#fff; line-height:1.4 }
+    .cc-map-end:hover { color:#fff; text-decoration:underline }
+    .cc-map-end > b { flex-shrink:0; font-family:'Be Vietnam Pro',sans-serif }
+    .cc-map-down { width:0; height:0; margin:0.7rem auto; border:8px solid transparent; border-top:12px solid var(--fg); border-bottom:0 }
+    .cc-map .cc-col { border-top-color:var(--primary) }
+    .cc-map .cc-col ol { list-style:none; margin:0.9rem 0 0 }
+    .cc-map .cc-col li { margin:0 }
+    .cc-stop-link { position:relative; display:flex; gap:0.75rem; align-items:flex-start; padding:0.45rem 0; color:inherit; line-height:1.35 }
+    .cc-stop-link:hover .cc-stop-name { text-decoration:underline }
+    .cc-stop-link small { display:block; color:var(--muted-fg); font-size:0.8rem }
+    .cc-stop-n { position:relative; z-index:1; flex-shrink:0; width:1.75rem; height:1.75rem; border:2px solid var(--fg); border-radius:50%; background:var(--white); display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700 }
+    .cc-col li:not(:last-child) .cc-stop-link::before { content:""; position:absolute; left:calc(0.875rem - 1px); top:1rem; bottom:-1rem; border-left:2px solid var(--fg) }
+    .is-hands .cc-stop-n { border-radius:0.2rem; background:var(--primary); border-color:var(--primary); color:#fff }
+    .is-done .cc-stop-n { background:#2f7d32; border-color:#2f7d32; color:#fff }
+    .cc-stop-next { display:inline-block; margin-top:0.2rem; padding:0.05rem 0.45rem; border-radius:0.2rem; background:#f2c230; color:#1e1e1e; font-size:0.75rem; font-weight:700 }
+    .cc-key { display:flex; flex-wrap:wrap; gap:0.4rem 1.25rem; margin-top:1.25rem; font-size:0.85rem }
+    .cc-key span { display:inline-flex; align-items:center; gap:0.45rem }
+    .cc-key i { width:0.95rem; height:0.95rem; border:2px solid var(--fg); border-radius:50% }
+    .cc-key i.is-hands { border-color:var(--primary); background:var(--primary); border-radius:0.15rem } .cc-key i.is-done { border-color:#2f7d32; background:#2f7d32 }
+    .cc-sheet { columns:2; column-gap:1rem; font-size:0.9rem; line-height:1.45 }
+    .cc-sheet-block { break-inside:avoid; margin-bottom:1rem; padding:0.9rem 1.1rem; background:var(--white); border:1px solid var(--border); border-top:4px solid var(--fg) }
+    .cc-sheet-block h2 { font-size:1.05rem; font-weight:700; margin-bottom:0.4rem }
+    .cc-sheet-block ol, .cc-sheet-block ul { margin-left:1.15rem } .cc-sheet-block ul { list-style:disc }
+    .cc-sheet-block li { margin-bottom:0.2rem }
+    .cc-sheet-block p + dl { margin-top:0.4rem }
+    .cc-sheet-block dt { font-weight:700 } .cc-sheet-block dd { margin:0 0 0.3rem }
+    .cc-sheet-block pre { white-space:pre-wrap; margin-top:0.4rem; padding:0.6rem 0.75rem; background:var(--bg); border-left:3px solid var(--primary); font-family:ui-monospace,Consolas,monospace; font-size:0.78rem; line-height:1.45 }
+    .cc-sheet-block.cc-care { border-top-color:#e0a800 } .cc-sheet-block.cc-stop { border-top-color:var(--primary) }
     @media screen and (max-width: 760px) {
+      .cc-sheet { columns:1 }
+      [data-lesson] { flex-wrap:wrap; min-width:0 }
+      [data-lesson] > :nth-child(2) { flex:1 1 calc(100% - 5rem); min-width:0 }
+      [data-lesson] .cc-tick { flex-basis:100%; margin-left:0; padding-left:4rem }
       .cc-cols, .cc-cols.is-path { grid-auto-flow:row; grid-auto-columns:auto }
       .cc-cols.is-path > .cc-col:not(:last-child)::after { right:auto; left:calc(50% - 8px); top:auto; bottom:-1.6rem; border:8px solid transparent; border-top:12px solid var(--fg); border-bottom:0 }
       .cc-marked { grid-template-columns:minmax(0,1fr) }
@@ -1912,6 +1944,42 @@ function lessonMeta(lesson) {
   return lesson.type === 'handsOn'
     ? `Hands-on &middot; ${lesson.minutes} min &middot; Quiz`
     : `Reading &middot; ${lesson.minutes} min`;
+}
+
+const cheatSheetFile = () => `${course.slug}-cheat-sheet.html`;
+
+// The course on one picture: the primer, each part with its lessons as stops,
+// then the certificate. The home page script marks finished lessons and the
+// next one. part.goal is the line under each part; lesson.short is a shorter
+// title for the map.
+function courseMap() {
+  const c = course;
+  const parts = c.parts.map((pt, pi) => {
+    const lessons = c.lessons.filter(l => l.part === pi);
+    const minutes = lessons.reduce((sum, l) => sum + l.minutes, 0);
+    return `
+            <div class="cc-col"><strong>${escapeHtml(pt.title)}</strong>
+              <p>${escapeHtml(pt.goal)}</p>
+              <ol>${lessons.map(l => `
+                <li><a href="${lessonFile(l)}" data-stop="${lessonNumber(l) - 1}" class="cc-stop-link${l.type === 'handsOn' ? ' is-hands' : ''}">
+                  <span class="cc-stop-n">${lessonNumber(l)}</span>
+                  <span><span class="cc-stop-name">${escapeHtml(l.short ?? l.title)}</span><small>${l.type === 'handsOn' ? 'Hands-on, ' : ''}${l.minutes} min<span data-stop-status></span></small></span>
+                </a></li>`).join('')}
+              </ol>
+              <p class="text-sm text-muted">${minutes} minutes in all</p>
+            </div>`;
+  }).join('');
+  return `
+      <figure class="cc-visual cc-map" id="course-map">
+        <figcaption><span class="text-xl font-heading font-bold">Course Map</span></figcaption>
+        <a href="${lessonFile(c.primer)}" class="cc-map-end"><b>Before you start</b><span>${escapeHtml(c.primer.title)}, ${c.primer.minutes} min</span></a>
+        <div class="cc-map-down"></div>
+        <div class="cc-cols is-path">${parts}
+        </div>
+        <div class="cc-map-down"></div>
+        <a href="${lessonFile(c.lessons[c.lessons.length - 1])}#course-complete" class="cc-map-end"><b>Finish</b><span>Pass the ${handsOnLessons().length} hands-on quizzes and print your certificate</span></a>
+        <div class="cc-key" aria-hidden="true"><span><i></i>Reading</span><span><i class="is-hands"></i>Hands-on</span><span><i class="is-done"></i>Finished</span></div>
+      </figure>`;
 }
 
 function buildCourseHome() {
@@ -1969,7 +2037,18 @@ function buildCourseHome() {
       if (d) count++; else if (next < 0) next = i;
       var card = document.querySelector('[data-lesson="' + i + '"]');
       if (card && d) { card.querySelector('.cc-tick').hidden = false; card.querySelector('.cc-num').classList.add('is-done'); }
+      if (d) {
+        var stop = document.querySelector('[data-stop="' + i + '"]');
+        stop.classList.add('is-done');
+        stop.querySelector('[data-stop-status]').textContent = ', finished';
+      }
     });
+    if (count && next >= 0) {
+      var tag = document.createElement('span');
+      tag.className = 'cc-stop-next';
+      tag.textContent = 'Next';
+      document.querySelector('[data-stop="' + next + '"]').lastElementChild.appendChild(tag);
+    }
     document.getElementById('progress-text').textContent = count + ' of ' + lessons.length + ' lessons complete';
     document.getElementById('progress-bar').style.width = (100 * count / lessons.length) + '%';
     var NAME_KEY = '${NAME_KEY}';
@@ -2022,6 +2101,8 @@ function buildCourseHome() {
       <div class="grid grid-4" style="gap:1rem;margin-top:2rem">${facts}
       </div>
       <p class="text-xs text-muted" style="margin-top:1rem">Content last verified ${escapeHtml(c.verifiedOn)}.</p>
+${courseMap()}
+      <p><a href="${cheatSheetFile()}" class="btn-outline" style="white-space:normal;text-align:center">Open the One-Page Cheat Sheet</a></p>
 
       <section class="cc-step cc-box" id="progress">
         <form id="name-form">
@@ -2414,6 +2495,7 @@ function completionSection() {
               <span data-quiz-status="${i}" class="text-muted">Not yet passed</span>
             </li>`).join('')}
           </ul>
+          <p style="margin-top:1.25rem"><a href="${cheatSheetFile()}" class="btn-outline">Open the One-Page Cheat Sheet</a></p>
           <p id="cert-locked" class="text-sm text-muted" style="margin-top:1rem">Finish the quizzes above, then come back here.</p>
         </section>
         <section id="cert-area" class="cc-print-root" hidden>
@@ -2581,8 +2663,54 @@ function buildLessonHandout(lesson) {
 ` + footer() + closePage();
 }
 
+// One printed page. Blocks: { title, tone, text, list, steps, terms: [{ tone,
+// term, text }], prompt }. Print it after editing: it must stay one page.
+function buildCheatSheet() {
+  const sheet = course.cheatSheet;
+  const blocks = sheet.blocks.map(b => `
+        <section class="cc-sheet-block${toneClass(b)}">
+          <h2 class="font-heading">${escapeHtml(b.title)}</h2>${textP(b.text)}${b.steps ? `
+          <ol>${b.steps.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ol>` : ''}${b.list ? `
+          <ul>${b.list.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}${b.terms ? `
+          <dl>${b.terms.map(t => `<dt${t.tone ? ` class="cc-term-${t.tone}"` : ''}>${escapeHtml(t.term)}</dt><dd>${escapeHtml(t.text)}</dd>`).join('')}</dl>` : ''}${b.prompt ? `
+          <pre>${escapeHtml(b.prompt)}</pre>` : ''}
+        </section>`).join('');
+  return htmlHead(`Cheat Sheet | ${courseName}`, `The ${courseName} course on one printable page.`, cheatSheetFile(), { robots: 'noindex, nofollow' })
+    + courseCss + `
+  <style>
+    .cc-sheet dt[class]::before { content:""; display:inline-block; width:0.7rem; height:0.7rem; margin-right:0.4rem; border-radius:2px; background:var(--tone) }
+    .cc-term-go { --tone:#2f7d32 } .cc-term-care { --tone:#e0a800 } .cc-term-stop { --tone:var(--primary) }
+    @page { size:letter; margin:0.4in }
+    @media print {
+      .nav, .footer, .no-print { display:none !important }
+      .container.section { padding:0; max-width:none }
+      .cc-sheet-page { max-width:none; zoom:0.79; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+      .cc-sheet-page h1 { font-size:1.6rem; margin:0.1rem 0 0.2rem !important }
+      .cc-sheet-block { padding:0.6rem 0.85rem; margin-bottom:0.7rem }
+    }
+  </style>`
+    + navigation('') + courseGate() + `
+
+  <div class="container section">
+    <article class="max-w-4xl mx-auto cc-sheet-page">
+      <p class="text-xs uppercase tracking-widest text-primary font-bold">${escapeHtml(courseName)}</p>
+      <h1 class="text-3xl font-heading font-bold" style="margin:0.5rem 0">${escapeHtml(sheet.title)}</h1>
+      <p class="text-muted" style="margin-bottom:1rem">${escapeHtml(sheet.intro)}</p>
+      <div class="no-print flex gap-4" style="margin-bottom:2rem;flex-wrap:wrap">
+        <button type="button" class="btn-primary" onclick="window.print()">Print or Save as PDF</button>
+        <a href="${coursePageFile()}" class="btn-outline">&larr; Back to Course Home</a>
+      </div>
+      <div class="cc-sheet">${blocks}
+      </div>
+      <p class="text-xs text-muted" style="margin-top:0.5rem">Last verified ${escapeHtml(course.verifiedOn)}. ${escapeHtml(sheet.note)}</p>
+    </article>
+  </div>
+` + footer() + closePage();
+}
+
 return [
   { file: coursePageFile(), builder: buildCourseHome },
+  { file: cheatSheetFile(), builder: buildCheatSheet },
   { file: lessonFile(course.primer), builder: buildPrimer },
   ...course.lessons.map((lesson, i) => ({ file: lessonFile(lesson), builder: () => buildLesson(lesson, i) })),
   ...handsOnLessons().map(lesson => ({ file: handoutFile(lesson), builder: () => buildLessonHandout(lesson) })),

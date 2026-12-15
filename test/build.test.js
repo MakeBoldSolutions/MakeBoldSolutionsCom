@@ -91,11 +91,23 @@ test('every course visual in the JSON appears on its lesson page', () => {
   }
 });
 
+test('the course map links to every lesson, and every course has a cheat sheet', () => {
+  for (const slug of ['claude-for-cpas', 'edit-this-website']) {
+    const course = JSON.parse(readFileSync(join(rootDir, `${slug}.json`), 'utf-8'));
+    const home = readFileSync(join(docsDir, `${slug}.html`), 'utf-8');
+    course.lessons.forEach((l, i) => assert.ok(home.includes(`<a href="${slug}-${l.slug}.html" data-stop="${i}"`), `${slug}: ${l.slug}`));
+    assert.ok(course.parts.every((p) => p.goal), `${slug}: every part needs a goal for the map`);
+    const sheet = readFileSync(join(docsDir, `${slug}-cheat-sheet.html`), 'utf-8');
+    assert.equal(sheet.split('<section class="cc-sheet-block').length - 1, course.cheatSheet.blocks.length);
+  }
+});
+
 for (const slug of ['claude-for-cpas', 'edit-this-website']) {
   test(`${slug} course pages are private, unlisted, and link only to real files`, () => {
     const course = JSON.parse(readFileSync(join(rootDir, `${slug}.json`), 'utf-8'));
     const files = [
       `${slug}.html`,
+      `${slug}-cheat-sheet.html`,
       ...[course.primer, ...course.lessons].map((l) => `${slug}-${l.slug}.html`),
       ...course.lessons.filter((l) => l.handout).map((l) => `${slug}-${l.handout.slug}.html`),
     ];

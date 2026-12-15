@@ -126,9 +126,9 @@
     ]
   },
   "parts": [
-    { "title": "Module 1: The Big Picture" },
-    { "title": "Module 2: Make and Check a Change" },
-    { "title": "Module 3: Publish" }
+    { "title": "Module 1: The Big Picture", "goal": "Know where the words live, and how a change reaches the public." },
+    { "title": "Module 2: Make and Check a Change", "goal": "Edit a real page, check it, and undo it, all on your own computer." },
+    { "title": "Module 3: Publish", "goal": "Send a change for review, put it live, and fix it if it's wrong." }
   ],
   "lessons": [
     {
@@ -256,6 +256,7 @@
     {
       "slug": "github-and-git",
       "title": "GitHub and Git in Plain English",
+      "short": "GitHub and Git",
       "type": "reading",
       "part": 0,
       "minutes": 10,
@@ -377,6 +378,7 @@
     {
       "slug": "how-development-works",
       "title": "Pull Requests and How Development Works",
+      "short": "Pull Requests and the Cycle",
       "type": "reading",
       "part": 0,
       "minutes": 10,
@@ -512,6 +514,7 @@
     {
       "slug": "working-in-the-code-tab",
       "title": "Working with Claude in the Code Tab",
+      "short": "Claude in the Code Tab",
       "type": "reading",
       "part": 1,
       "minutes": 15,
@@ -656,6 +659,7 @@
     {
       "slug": "by-hand-or-with-claude",
       "title": "Edit by Hand, or Let Claude Do It?",
+      "short": "By Hand, or with Claude?",
       "type": "reading",
       "part": 1,
       "minutes": 15,
@@ -938,6 +942,7 @@
     {
       "slug": "hands-on-practice-edit",
       "title": "Hands-On: Make, Check, and Undo a Change",
+      "short": "Make, Check, and Undo a Change",
       "type": "handsOn",
       "part": 1,
       "minutes": 40,
@@ -1453,6 +1458,7 @@
     {
       "slug": "hands-on-publish",
       "title": "Hands-On: Publish a Real Change",
+      "short": "Publish a Real Change",
       "type": "handsOn",
       "part": 2,
       "minutes": 40,
@@ -1847,6 +1853,140 @@
         "profile": "markhazleton/card/",
         "role": "Website, reviews, and help",
         "bio": "Mark looks after the website's code and reviews pull requests. Ask Mark about anything in this course that doesn't match what you see on your screen."
+      }
+    ]
+  },
+  "cheatSheet": {
+    "title": "Edit This Website on One Page",
+    "intro": "Nothing is public until you merge. Until then, you can always stop.",
+    "note": "The features and screens of Claude and GitHub change often, so some labels may differ.",
+    "blocks": [
+      {
+        "title": "The routine",
+        "steps": [
+          "Open a new Local session in the project folder, in Manual mode.",
+          "Start from the latest main, on a new branch.",
+          "Make one change, then build the site.",
+          "Read the diff, then read the page at desktop and phone size.",
+          "Run the lint check and the tests.",
+          "Commit, push, and open a pull request.",
+          "Wait for the checks, and open the temporary preview.",
+          "Click Merge pull request, then Confirm merge.",
+          "Find your change on makeboldsolutions.com. Allow ten minutes."
+        ]
+      },
+      {
+        "title": "Prompt: start the whole routine",
+        "prompt": "I'd like to make a small change to the website: [describe it]. Start from the latest main on a new branch. Make only that change, build the site, show me what changed, and open a preview. Stop there and wait for me to check it. After I approve, run the tests, commit, push, and open a pull request. Don't merge it. I'll do that myself."
+      },
+      {
+        "title": "Before you say yes",
+        "list": [
+          "Is it true, and spelled correctly?",
+          "Does it sound like the firm?",
+          "Did only what I asked for change?",
+          "Does it look right on a phone?",
+          "Would I be comfortable with a client reading it?"
+        ]
+      },
+      {
+        "title": "The checks on a pull request",
+        "terms": [
+          {
+            "term": "verify",
+            "text": "The tests pass and the site was built."
+          },
+          {
+            "term": "Build and Deploy Job",
+            "text": "Puts up the temporary preview."
+          },
+          {
+            "term": "Close Pull Request Job",
+            "text": "Skipped until you merge. That's normal."
+          }
+        ],
+        "text": "Never merge with a red check, even though GitHub allows it."
+      },
+      {
+        "title": "How to undo it",
+        "terms": [
+          {
+            "tone": "care",
+            "term": "Not committed",
+            "text": "Ask Claude to show the changes, then discard them. This can't be recovered, so look first."
+          },
+          {
+            "tone": "go",
+            "term": "In an open pull request",
+            "text": "Correct it, or close it without merging. The public never saw it."
+          },
+          {
+            "tone": "care",
+            "term": "Already merged",
+            "text": "Click Revert on the pull request, check the new one, and merge it."
+          }
+        ]
+      },
+      {
+        "title": "Stop and call Mark",
+        "tone": "stop",
+        "list": [
+          "Something confidential was added, even briefly",
+          "The public site is down, or a revert didn't fix it",
+          "Claude wants to force push, rewrite history, or change GitHub settings",
+          "You've tried the same fix twice"
+        ]
+      },
+      {
+        "title": "Ask Mark to review first",
+        "tone": "care",
+        "list": [
+          "Design, code, or a new page",
+          "The contact cards",
+          "Any claim about credentials, awards, or results"
+        ]
+      },
+      {
+        "title": "Words you'll see",
+        "terms": [
+          {
+            "term": "main",
+            "text": "The official version. The website is made from it."
+          },
+          {
+            "term": "Branch",
+            "text": "Your working copy."
+          },
+          {
+            "term": "Commit",
+            "text": "A posted entry: the change, recorded with an explanation."
+          },
+          {
+            "term": "Push and pull",
+            "text": "Send your commits to GitHub; bring other people's to you."
+          },
+          {
+            "term": "Pull request",
+            "text": "A proposed change, waiting for sign-off."
+          }
+        ]
+      },
+      {
+        "title": "If something looks odd",
+        "terms": [
+          {
+            "term": "The preview shows the old words",
+            "text": "Build the site, then refresh."
+          },
+          {
+            "term": "The build fails with a JSON error",
+            "text": "A quotation mark or comma was lost in content.json."
+          },
+          {
+            "term": "The live page shows the old words",
+            "text": "Wait ten minutes, then press Ctrl+F5, or Cmd+Shift+R on a Mac."
+          }
+        ]
       }
     ]
   },
