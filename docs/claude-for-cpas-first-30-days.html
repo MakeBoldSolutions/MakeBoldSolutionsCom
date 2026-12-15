@@ -56,6 +56,11 @@
     .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
     .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
     .cc-num.is-done { background:#2f7d32 !important }
+    article, .cc-box { overflow-wrap:anywhere }
+    @media (max-width: 640px) {
+      .container.section { padding-left:1.25rem; padding-right:1.25rem }
+      article .btn-primary, article .btn-outline, .cc-box .btn-primary, .cc-box .btn-outline { white-space:normal; text-align:center }
+    }
     @media print {
       body.print-cert > *:not(.cc-print-root) { display:none !important }
       body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
