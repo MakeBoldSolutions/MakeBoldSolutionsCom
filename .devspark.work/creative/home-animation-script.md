@@ -1,21 +1,21 @@
 # Home Page Animation — Script & Storyboard
 
-**Working title:** *Big Firm Expertise. Small Firm Heart.*
+**Working title:** *Strong Foundations. Bold Decisions.*
 **Runtime:** ~75 seconds
 **Format:** Motion-graphics / kinetic-typography brand summary for the home page hero
 **Voice:** Warm, confident, plain-spoken. One narrator (Lesley's voice or a close match).
-**Palette / type:** Pull from the site design system — brand navy + accent, logo animation on entry and exit.
+**Palette / type:** The brand guide palette: Brand Red `#982407` (highlights, "Bold," the logo peak), Charcoal `#1E1E1E` (dark backgrounds, body type), Off-White `#F8F6F2` (light backgrounds, type on dark), and Accent Orange `#C6620C` (sparingly, secondary highlights only, never the logo or headlines). Be Vietnam Pro for headlines, Inter Tight for body text. Logo animation on entry and exit.
 **Music:** Understated, building. Soft piano/strings under; lands on a confident final chord at the logo.
 
 ---
 
 ## SCENE 1 — The Hook (0:00–0:09)
 
-**On screen:** Black. A single cursor-blink of light, then bold kinetic type fades up, one line replacing the next.
-> *Big Firm Expertise.*
-> *Small Firm Heart.*
+**On screen:** Charcoal (`#1E1E1E`). A single cursor-blink of light, then bold kinetic type fades up, one line replacing the next.
+> *Strong Foundations.*
+> *Bold Decisions.*
 
-**Motion:** Words scale in with weight; the two lines settle side by side, the accent color underlining "Bold."
+**Motion:** Words scale in with weight; the two lines settle side by side, Brand Red underlining "Bold."
 
 **VO:**
 "Every business deserves a great CFO. Not just the ones big enough to be on a typical firm's radar."
@@ -37,7 +37,7 @@
 
 ## SCENE 3 — The Idea: Fractional (0:22–0:34)
 
-**On screen:** A full "CFO" title block splits into a clean fraction — a portion lights up in the accent color. Icon: a dial scaling up and down.
+**On screen:** A full "CFO" title block splits into a clean fraction — a portion lights up in Brand Red. Icon: a dial scaling up and down.
 
 **Motion:** The dial scales with the phrase "the scope you need."
 
@@ -67,12 +67,12 @@
 ## SCENE 5 — Why Us / The Proof (0:50–1:03)
 
 **On screen:** Proof stats count up rapidly, one after another:
-`30+ Years` · `CPA` · `PwC Alumni` · **`2023 CFO of the Year`** (accent highlight, small award ribbon)
+**`30+ Years`** (Brand Red highlight) · `CPA` · `PwC Alumni` · `2023 WBJ CFO Award`
 
-**Motion:** The award ribbon presses in with a subtle shine sweep.
+**Motion:** "30+ Years" counts up first and holds in Brand Red; the other three land in quick succession in Off-White.
 
 **VO:**
-"Behind the work: over thirty years of experience. A licensed CPA and PwC alumni. And Lesley Hazleton — the Wichita Business Journal's 2023 CFO of the Year. Big-firm rigor. Owner-level care. Outcomes you can see — not billable hours."
+"Behind the work: over thirty years of experience. A licensed CPA and PwC alumni. And Lesley Hazleton — CFO and senior finance leader for organizations from eleven-million-dollar start-ups to seven-hundred-million-dollar global divisions. Big-firm rigor. Owner-level care. Outcomes you can see — not billable hours."
 
 **On-screen text:** *Direct senior-level access. Every time.*
 
@@ -100,14 +100,14 @@
 
 ## SCENE 8 — Close / CTA (1:17–1:15… → 1:25)
 
-**On screen:** Everything clears to brand navy. Logo animates in. Tagline underneath, then the CTA button pulses once.
+**On screen:** Everything clears to Brand Red (`#982407`). The white logo animates in (white on red is an approved pairing in the brand guide). Tagline underneath, then the CTA button pulses once.
 
 > **Make Bold Solutions**
-> *Bold decisions. Rooted in strategy.*
+> *Strong foundations. Bold decisions.*
 > **[ Get in Touch ]**
 
 **VO:**
-"Make Bold Solutions. Bold decisions, rooted in strategy. The first step is a conversation — no obligation, no pressure."
+"Make Bold Solutions. Strong foundations, bold decisions. The first step is a conversation — no obligation, no pressure."
 
 **Music:** Resolves on final chord as the logo locks.
 

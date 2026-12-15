@@ -39,10 +39,11 @@ and serve commands must stay simple enough for any contributor to run locally.
 ### VI. Ownership Boundary
 
 DevSpark framework files live in `.devspark/` and may be refreshed by upgrade
-flows. Project artifacts, specifications, decisions, and team overrides live in
-`.documentation/` and must not be overwritten by DevSpark upgrades. Existing
-project documentation in `documentation/` remains part of the website source and
-brand/project reference material.
+flows. Active work and team overrides live in `.devspark.work/`, durable project
+knowledge and decisions live in `.knowledge/`, and completed work is retained in
+`.archive/`. These locations must not be overwritten by DevSpark upgrades.
+Existing project documentation in `documentation/` remains part of the website
+source and brand/project reference material.
 
 ## Technology
 
@@ -66,7 +67,7 @@ brand/project reference material.
 ## Governance
 
 This constitution guides planning, implementation, and review for this
-repository. Amendments should be documented in `.documentation/decisions/` when
+repository. Amendments should be documented in `.knowledge/governance/decisions/` when
 they materially change project rules or review expectations.
 
 **Version**: 0.1.0 | **Ratified**: 2026-06-28 | **Last Amended**: 2026-06-28

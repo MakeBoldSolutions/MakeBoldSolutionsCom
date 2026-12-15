@@ -19,7 +19,8 @@
   "mimeTypes": {
     ".vcf": "text/vcard",
     ".webmanifest": "application/manifest+json",
-    ".mp4": "video/mp4"
+    ".mp4": "video/mp4",
+    ".csv": "text/csv"
   },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
