@@ -76,6 +76,21 @@ test('internal links point to files that exist in docs/', () => {
   }
 });
 
+test('every course visual in the JSON appears on its lesson page', () => {
+  for (const slug of ['claude-for-cpas', 'edit-this-website']) {
+    const course = JSON.parse(readFileSync(join(rootDir, `${slug}.json`), 'utf-8'));
+    let count = 0;
+    for (const lesson of course.lessons) {
+      const visuals = [lesson.client, lesson.answerKey, ...(lesson.sections ?? [])].flatMap((s) => s?.visual ?? []);
+      const html = readFileSync(join(docsDir, `${slug}-${lesson.slug}.html`), 'utf-8');
+      assert.equal(html.split('<figure class="cc-visual">').length - 1, visuals.length, `${slug}: ${lesson.slug}`);
+      assert.ok(visuals.length > 0, `${slug}: ${lesson.slug} should have a visual`);
+      count += visuals.length;
+    }
+    assert.ok(count > 0, `${slug} should have at least one diagram`);
+  }
+});
+
 for (const slug of ['claude-for-cpas', 'edit-this-website']) {
   test(`${slug} course pages are private, unlisted, and link only to real files`, () => {
     const course = JSON.parse(readFileSync(join(rootDir, `${slug}.json`), 'utf-8'));
