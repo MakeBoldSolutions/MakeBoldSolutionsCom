@@ -1790,12 +1790,106 @@ const courseCss = `
     .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
     .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
     .cc-num.is-done { background:#2f7d32 !important }
+    .cc-visual { margin:2rem 0 2.5rem; padding:1.75rem; background:var(--white); border:1px solid var(--border); border-top:4px solid var(--primary); print-color-adjust:exact; -webkit-print-color-adjust:exact }
+    .cc-visual figcaption { margin-bottom:1.5rem }
+    .cc-visual ul { list-style:disc; margin:0.5rem 0 0 1.1rem }
+    .cc-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    .cc-flow { list-style:none; margin:0; padding:0 }
+    .cc-flow li { display:grid; grid-template-columns:minmax(0,1fr) 4.5rem minmax(0,1fr) }
+    .cc-flow-node, .cc-flow-exit { padding:0.9rem 1.1rem; border-radius:0.5rem; line-height:1.45; display:flex; flex-direction:column; justify-content:center; align-items:flex-start }
+    .cc-flow-node { grid-column:1; border:2px solid var(--fg); background:var(--white) }
+    .cc-flow-node p, .cc-flow-exit p { font-size:0.875rem; margin-top:0.25rem }
+    .cc-flow-start { background:var(--fg); color:#fff }
+    .cc-flow-question { border-style:dashed; background:var(--bg) }
+    .cc-flow-exit { grid-column:3; border-left:6px solid; background:var(--muted) }
+    .cc-tag { display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:0.1rem 0.5rem; margin-bottom:0.35rem; border-radius:0.2rem; background:var(--fg); color:#fff }
+    .cc-go { border-color:#2f7d32; background:#e9f3ea } .cc-go .cc-tag { background:#2f7d32; color:#fff }
+    .cc-care { border-color:#e0a800; background:#fdf5da } .cc-care .cc-tag { background:#f2c230; color:#1e1e1e }
+    .cc-stop { border-color:var(--primary); background:#f9e9e5 } .cc-stop .cc-tag { background:var(--primary); color:#fff }
+    .cc-flow-node.cc-go, .cc-flow-node.cc-care { border-width:2px }
+    .cc-flow-across, .cc-flow-down { position:relative; display:flex; align-items:center; justify-content:center }
+    .cc-flow-across { grid-column:2 }
+    .cc-flow-down { grid-column:1; min-height:3.25rem }
+    .cc-flow-across::before { content:""; position:absolute; left:0; right:8px; top:50%; border-top:2px solid var(--fg) }
+    .cc-flow-across::after { content:""; position:absolute; right:0; top:calc(50% - 5px); border:6px solid transparent; border-left-color:var(--fg); border-right:0 }
+    .cc-flow-down::before { content:""; position:absolute; top:0; bottom:8px; left:50%; border-left:2px solid var(--fg) }
+    .cc-flow-down::after { content:""; position:absolute; bottom:0; left:calc(50% - 5px); border:6px solid transparent; border-top-color:var(--fg); border-bottom:0 }
+    .cc-flow-answer { position:relative; z-index:1; white-space:nowrap; font-size:0.8rem; font-weight:700; background:var(--white); padding:0 0.4rem; border:1px solid var(--fg); border-radius:1rem; line-height:1.5 }
+    .cc-visual-note { font-size:0.875rem; color:var(--muted-fg); margin-top:1.5rem }
+    .cc-flow li { break-inside:avoid }
+    .cc-cols { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:1rem }
+    .cc-cols.is-path { gap:2rem }
+    .cc-col { position:relative; padding:1rem 1.1rem; border:1px solid var(--border); border-top:6px solid var(--fg); background:var(--bg); font-size:0.9rem; line-height:1.5 }
+    .cc-col > strong { display:block; font-size:1rem; line-height:1.35 }
+    .cc-col p { margin-top:0.35rem }
+    .cc-col ol { margin:0.6rem 0 0 1.1rem } .cc-col li { margin-bottom:0.45rem }
+    .cc-col.cc-go { border-color:#2f7d32 } .cc-col.cc-care { border-color:#e0a800 } .cc-col.cc-stop { border-color:var(--primary) }
+    .cc-cols.is-path > .cc-col:not(:last-child)::after { content:""; position:absolute; right:-1.55rem; top:calc(50% - 8px); border:8px solid transparent; border-left:12px solid var(--fg); border-right:0 }
+    .cc-table { width:100%; border-collapse:collapse; font-size:0.9rem; line-height:1.5 }
+    .cc-table th, .cc-table td { text-align:left; vertical-align:top; padding:0.7rem 0.8rem; border-bottom:1px solid var(--border) }
+    .cc-table thead th { background:var(--fg); color:#fff; font-size:0.8rem }
+    .cc-table tbody th { font-weight:700 }
+    .cc-table tbody tr:nth-child(even) { background:var(--bg) }
+    .cc-marked { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:1.5rem; align-items:start }
+    .cc-doc { padding:1.1rem 1.25rem; background:var(--bg); border:1px solid var(--border); font-size:0.95rem; line-height:1.9; white-space:pre-wrap }
+    .cc-doc.is-code { font-family:ui-monospace,Consolas,monospace; font-size:0.875rem }
+    .cc-doc mark { color:inherit; padding:0.1rem 0.2rem; border-bottom:2px solid var(--fg); background:#e9e6df }
+    .cc-doc mark.cc-go { background:#e0efe1; border-color:#2f7d32 } .cc-doc mark.cc-care { background:#fbedbd; border-color:#e0a800 } .cc-doc mark.cc-stop { background:#f6dcd5; border-color:var(--primary) }
+    .cc-n { display:inline-block; min-width:1.35rem; height:1.35rem; border-radius:1rem; background:var(--fg); color:#fff; font:700 0.75rem/1.35rem 'Inter Tight', sans-serif; text-align:center; white-space:nowrap }
+    .cc-doc .cc-n { margin-left:0.25rem }
+    .cc-notes { list-style:none; margin:0; padding:0; font-size:0.9rem; line-height:1.5 }
+    .cc-notes li { display:grid; grid-template-columns:1.35rem minmax(0,1fr); gap:0.7rem; margin-bottom:0.9rem }
+    .cc-notes p { margin-top:0.1rem }
+    .cc-diff { font-family:ui-monospace,Consolas,monospace; font-size:0.875rem; line-height:1.6; border:1px solid var(--border) }
+    .cc-diff div { display:grid; grid-template-columns:6rem minmax(0,1fr); gap:0.75rem; padding:0.5rem 0.8rem }
+    .cc-diff .is-out { background:#f9e9e5 } .cc-diff .is-in { background:#e9f3ea }
+    .cc-diff b { font-family:'Inter Tight', sans-serif }
+    .cc-legend { display:flex; flex-wrap:wrap; gap:0.4rem 1.25rem; margin-bottom:1rem; font-size:0.875rem }
+    .cc-legend i { display:inline-block; width:0.8rem; height:0.8rem; border-radius:2px; margin-right:0.4rem; vertical-align:-0.05rem }
+    .cc-fill-main { background:var(--primary) } .cc-fill-base { background:#6f8190 }
+    .cc-bars { display:grid; gap:0.9rem }
+    .cc-bars-row { display:grid; grid-template-columns:12rem minmax(0,1fr); gap:1rem; align-items:center; font-size:0.9rem; line-height:1.35 }
+    .cc-bars-row small { display:block; color:var(--muted-fg); font-size:0.8rem }
+    .cc-bars-plot { display:grid; gap:2px; border-left:1px solid #a39e96; padding-right:5.5rem }
+    .cc-bars-bar { position:relative; height:1.1rem; border-radius:0 4px 4px 0; min-width:2px }
+    .cc-bars-bar span { position:absolute; left:calc(100% + 0.4rem); top:50%; transform:translateY(-50%); font-size:0.8rem; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums }
+    .cc-bars-plot.is-split { position:relative; border:0; padding:0; margin:0 5.5rem; height:1.1rem }
+    .cc-bars-plot.is-split::before { content:""; position:absolute; left:var(--zero); top:-0.45rem; bottom:-0.45rem; border-left:1px solid #a39e96 }
+    .cc-bars-plot.is-split .cc-bars-bar { position:absolute; top:0 }
+    .cc-bars-bar.is-neg { border-radius:4px 0 0 4px } .cc-bars-bar.is-neg span { left:auto; right:calc(100% + 0.4rem) }
     article, .cc-box { overflow-wrap:anywhere }
     @media (max-width: 640px) {
       .container.section { padding-left:1.25rem; padding-right:1.25rem }
       article .btn-primary, article .btn-outline, .cc-box .btn-primary, .cc-box .btn-outline { white-space:normal; text-align:center }
     }
+    @media screen and (max-width: 640px) {
+      .cc-visual { padding:1.25rem 1rem }
+      .cc-flow li { grid-template-columns:3rem minmax(0,1fr) }
+      .cc-flow-node { grid-column:1 / -1 }
+      .cc-flow-across { grid-column:2; justify-self:start; min-height:2.25rem; padding-left:1rem }
+      .cc-flow-across::before { left:1.9rem; right:auto; top:0; bottom:8px; border-top:0; border-left:2px solid var(--fg) }
+      .cc-flow-across::after { left:calc(1.9rem - 5px); right:auto; top:auto; bottom:0; border:6px solid transparent; border-top-color:var(--fg); border-bottom:0 }
+      .cc-flow-exit { grid-column:2 }
+      .cc-flow-down { grid-column:1; grid-row:2 / span 3; min-height:2.5rem; align-items:flex-end; padding-bottom:1rem }
+      .cc-flow-exit { margin-bottom:1.25rem }
+    }
+    @media screen and (max-width: 760px) {
+      .cc-cols, .cc-cols.is-path { grid-auto-flow:row; grid-auto-columns:auto }
+      .cc-cols.is-path > .cc-col:not(:last-child)::after { right:auto; left:calc(50% - 8px); top:auto; bottom:-1.6rem; border:8px solid transparent; border-top:12px solid var(--fg); border-bottom:0 }
+      .cc-marked { grid-template-columns:minmax(0,1fr) }
+      .cc-table, .cc-table tbody, .cc-table tr, .cc-table th, .cc-table td { display:block }
+      .cc-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+      .cc-table tr { padding:0.8rem 0.9rem; border:1px solid var(--border); margin-bottom:0.75rem }
+      .cc-table tbody th, .cc-table td { border:0; padding:0.2rem 0 }
+      .cc-table tbody th { font-size:1rem }
+      .cc-table td::before { content:attr(data-label); display:block; font-size:0.75rem; font-weight:700; color:var(--muted-fg) }
+      .cc-bars-row { grid-template-columns:minmax(0,1fr); gap:0.35rem }
+      .cc-diff div { grid-template-columns:minmax(0,1fr); gap:0 }
+    }
     @media print {
+      .cc-visual { zoom:0.8; break-inside:avoid; margin:0; padding:1rem 1.5rem }
+      .cc-flow-down { min-height:2.25rem }
+      .cc-flow-node, .cc-flow-exit { padding:0.6rem 1rem }
       body.print-cert > *:not(.cc-print-root) { display:none !important }
       body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
       body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
@@ -1845,7 +1939,7 @@ function buildCourseHome() {
       </div>`).join('');
 
   const people = c.instructors.people.map(p => `
-          <a href="${escapeAttr(p.profile)}" class="card card-lift" style="display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
+          <a href="${escapeAttr(p.profile)}" class="card card-lift" style="display:flex;min-width:0;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit">
             <img src="${escapeAttr(p.photo)}" alt="${escapeAttr(p.name)}" class="leader-avatar" style="width:5.5rem;height:5.5rem;flex-shrink:0">
             <div>
               <h3 class="text-xl font-heading font-bold">${escapeHtml(p.name)}</h3>
@@ -2014,12 +2108,111 @@ const promptBlock = (text) => `
           <pre style="white-space:pre-wrap;word-break:break-word;background:var(--muted);border-left:4px solid var(--primary);padding:1.25rem 1.5rem;font-family:ui-monospace,Consolas,monospace;font-size:0.875rem;line-height:1.6">${escapeHtml(text)}</pre>
         </div>`;
 
+// Teaching visuals. A "visual" in a course file is one object, or a list of
+// them, with a title, an optional intro and note, and a type. They are ordinary
+// text in reading order, so they work with screen readers, on phones, in print.
+//   flow     nodes: [{ kind, text, detail, tone, tag, next, exit }]: a path down
+//            the page. kind: start | step | question | end. A question needs
+//            next (the answer that continues down) and
+//            exit: { answer, tone, tag, text, detail }
+//   columns  columns: [{ tone, tag, title, text, items, start }]. path: true
+//            puts arrows between them; start numbers the items from that number
+//   table    headers: [...], rows: [[...]]. The first cell names the row
+//   marked   doc: [text or { text, n, tone }] (n is optional), notes: [{ n, title, text }].
+//            code: true for a fixed-width example
+//   diff     lines: [{ was }, { now }]
+//   bars     rows: [{ label, detail, values: [{ value, series }] }], legend:
+//            [{ series, label }]. series: main | base. split: true for amounts
+//            on both sides of zero
+// tone: go | care | stop.
+const toneClass = (x) => x.tone ? ` cc-${x.tone}` : '';
+const tagHtml = (x) => x.tag ? `<span class="cc-tag">${escapeHtml(x.tag)}</span>` : '';
+const textP = (t) => t ? `<p>${escapeHtml(t)}</p>` : '';
+
+const visualTypes = {
+  flow(v) {
+    const last = v.nodes.length - 1;
+    return `<ol class="cc-flow">${v.nodes.map((n, i) => {
+      if (n.kind === 'question' && !(n.exit && n.next)) throw new Error(`"${v.title}": the question "${n.text}" needs both "next" and "exit"`);
+      return `
+            <li>
+              <div class="cc-flow-node cc-flow-${n.kind}${toneClass(n)}">${tagHtml(n)}<strong>${escapeHtml(n.text)}</strong>${textP(n.detail)}</div>${n.exit ? `
+              <div class="cc-flow-across"><span class="cc-flow-answer">${escapeHtml(n.exit.answer)}</span></div>
+              <div class="cc-flow-exit${toneClass(n.exit)}">${tagHtml(n.exit)}<strong>${escapeHtml(n.exit.text)}</strong>${textP(n.exit.detail)}</div>` : ''}${i < last ? `
+              <div class="cc-flow-down">${n.next ? `<span class="cc-flow-answer">${escapeHtml(n.next)}</span>` : ''}</div>` : ''}
+            </li>`;
+    }).join('')}
+          </ol>`;
+  },
+  columns(v) {
+    return `<div class="cc-cols${v.path ? ' is-path' : ''}">${v.columns.map(c => {
+      const items = c.items ? c.items.map(it => `<li>${escapeHtml(it)}</li>`).join('') : '';
+      return `
+            <div class="cc-col${toneClass(c)}">${tagHtml(c)}<strong>${escapeHtml(c.title)}</strong>${textP(c.text)}${!items ? '' : c.start ? `<ol start="${c.start}">${items}</ol>` : `<ul>${items}</ul>`}</div>`;
+    }).join('')}
+          </div>`;
+  },
+  table(v) {
+    return `<table class="cc-table">
+            <thead><tr>${v.headers.map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr></thead>
+            <tbody>${v.rows.map(row => `
+              <tr>${row.map((cell, i) => i === 0 ? `<th scope="row">${escapeHtml(cell)}</th>` : `<td data-label="${escapeAttr(v.headers[i])}">${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>`;
+  },
+  marked(v) {
+    const num = (n) => `<span class="cc-n">${n}</span>`;
+    return `<div class="cc-marked">
+            <div class="cc-doc${v.code ? ' is-code' : ''}">${v.doc.map(d => typeof d === 'string' ? escapeHtml(d) : `<mark class="${toneClass(d).trim()}">${escapeHtml(d.text)}</mark>${d.n ? num(d.n) : ''}`).join('')}</div>
+            <ol class="cc-notes">${v.notes.map(n => `
+              <li>${num(n.n)}<div><strong>${escapeHtml(n.title)}</strong>${textP(n.text)}</div></li>`).join('')}
+            </ol>
+          </div>`;
+  },
+  diff(v) {
+    return `<div class="cc-diff">${v.lines.map(l => l.was
+      ? `<div class="is-out"><b>&minus; Removed</b><span>${escapeHtml(l.was)}</span></div>`
+      : `<div class="is-in"><b>+ Added</b><span>${escapeHtml(l.now)}</span></div>`).join('')}</div>`;
+  },
+  bars(v) {
+    const money = (n) => `${v.split ? (n < 0 ? '\u2212' : '+') : ''}$${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: v.cents ? 2 : 0, maximumFractionDigits: v.cents ? 2 : 0 })}`;
+    const all = v.rows.flatMap(row => row.values.map(x => x.value));
+    const low = Math.min(0, ...all), span = Math.max(0, ...all) - low;
+    const pct = (n) => `${(n / span * 100).toFixed(2)}%`;
+    const series = Object.fromEntries((v.legend ?? []).map(l => [l.series, l.label]));
+    const bar = (x) => {
+      const place = v.split ? `left:${pct(Math.min(x.value, 0) - low)};` : '';
+      return `<div class="cc-bars-bar cc-fill-${x.series}${x.value < 0 ? ' is-neg' : ''}" style="${place}width:${pct(Math.abs(x.value))}"><span>${series[x.series] ? `<b class="cc-hidden">${escapeHtml(series[x.series])}: </b>` : ''}${money(x.value)}</span></div>`;
+    };
+    return `${v.legend ? `<div class="cc-legend">${v.legend.map(l => `<span><i class="cc-fill-${l.series}"></i>${escapeHtml(l.label)}</span>`).join('')}</div>` : ''}
+          <div class="cc-bars">${v.rows.map(row => `
+            <div class="cc-bars-row">
+              <div><strong>${escapeHtml(row.label)}</strong>${row.detail ? `<small>${escapeHtml(row.detail)}</small>` : ''}</div>
+              <div class="cc-bars-plot${v.split ? ' is-split' : ''}"${v.split ? ` style="--zero:${pct(-low)}"` : ''}>${row.values.map(bar).join('')}</div>
+            </div>`).join('')}
+          </div>`;
+  },
+};
+
+const visualHtml = (visual) => [visual ?? []].flat().map(v => {
+  if (!visualTypes[v.type]) throw new Error(`"${v.title}": unknown visual type "${v.type}"`);
+  return `
+        <figure class="cc-visual">
+          <figcaption>
+            <span class="text-xl font-heading font-bold">${escapeHtml(v.title)}</span>
+            ${v.intro ? `<p class="text-muted">${escapeHtml(v.intro)}</p>` : ''}
+          </figcaption>
+          ${visualTypes[v.type](v)}
+          ${v.note ? `<p class="cc-visual-note">${escapeHtml(v.note)}</p>` : ''}
+        </figure>`;
+}).join('');
+
 function readingBody(lesson) {
   const sections = lesson.sections.map(s => `
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">${escapeHtml(s.heading)}</h2>
         ${s.paragraphs.map(p => `<p class="text-lg leading-relaxed mb-6">${escapeHtml(p)}</p>`).join('')}
         ${s.list ? `<ul style="margin:0 0 1.5rem 1.25rem">${s.list.map(li => `<li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">${escapeHtml(li)}</li>`).join('')}</ul>` : ''}
-        ${s.prompt ? promptBlock(s.prompt) : ''}`).join('');
+        ${s.prompt ? promptBlock(s.prompt) : ''}${visualHtml(s.visual)}`).join('');
 
   const glossary = lesson.glossary ? `
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem" id="glossary">Glossary</h2>
@@ -2080,6 +2273,7 @@ function handsOnBody(m) {
               : `<p class="text-sm text-muted">${c.accounts.map(escapeHtml).join(' &middot; ')}</p>`}
           </div>
         </div>
+        ${visualHtml(c.visual)}
         ${c.files ? `<div class="flex flex-col sm-flex-row gap-4" style="margin-top:1.5rem;flex-wrap:wrap">
           ${c.files.map(f => `<a href="${escapeAttr(f.href)}" download class="btn-primary">${escapeHtml(f.label)}</a>`).join('')}
         </div>` : ''}
@@ -2104,7 +2298,7 @@ function handsOnBody(m) {
         <ol style="margin-left:1.25rem">${k.items.map(it => `<li style="margin-bottom:0.75rem"><strong>${escapeHtml(it.title)}.</strong> ${escapeHtml(it.detail)}</li>`).join('')}</ol>
         ${k.trap ? `<h3 class="font-bold" style="margin:1.25rem 0 0.5rem">${escapeHtml(k.trapHeading)}</h3><p class="text-sm">${escapeHtml(k.trap)}</p>` : ''}
         <h3 class="font-bold" style="margin:1.25rem 0 0.5rem">${escapeHtml(k.checkHeading)}</h3>
-        <ul style="margin-left:1.25rem">${k.check.map(x => `<li class="text-sm" style="margin-bottom:0.4rem">${escapeHtml(x)}</li>`).join('')}</ul>
+        <ul style="margin-left:1.25rem">${k.check.map(x => `<li class="text-sm" style="margin-bottom:0.4rem">${escapeHtml(x)}</li>`).join('')}</ul>${visualHtml(k.visual)}
       </details>`;
 
   const w = m.wrapUp;

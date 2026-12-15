@@ -146,6 +146,28 @@
       "sections": [
         {
           "heading": "Source and finished pages",
+          "visual": {
+            "type": "columns",
+            "path": true,
+            "title": "The website as a set of books",
+            "columns": [
+              {
+                "tag": "The ledger",
+                "title": "content.json",
+                "text": "The words. Corrections go here."
+              },
+              {
+                "tag": "The report writer",
+                "title": "build.js",
+                "text": "Turns the words into pages."
+              },
+              {
+                "tag": "The statements",
+                "title": "docs folder",
+                "text": "The finished pages the public receives. Don't edit these."
+              }
+            ]
+          },
           "paragraphs": [
             "Think of a financial statement. You don't type a new number onto the printed statement. You correct the ledger and print the statement again. This website works the same way.",
             "The words are kept in a source file. A program reads that file and produces the finished pages. If you change a finished page directly, the next build overwrites your change, just as the next printed statement would replace a handwritten correction."
@@ -158,6 +180,41 @@
         },
         {
           "heading": "From your computer to the public",
+          "visual": {
+            "type": "columns",
+            "path": true,
+            "title": "Where your change is, and who can see it",
+            "columns": [
+              {
+                "tag": "Your computer",
+                "title": "Only you can see it",
+                "items": [
+                  "Edit",
+                  "Build and preview"
+                ],
+                "start": 1
+              },
+              {
+                "tag": "GitHub",
+                "tone": "care",
+                "title": "Proposed, but not on the website",
+                "items": [
+                  "Pull request"
+                ],
+                "start": 3
+              },
+              {
+                "tag": "Public site",
+                "tone": "go",
+                "title": "Everyone can see it",
+                "items": [
+                  "Merge",
+                  "Deploy"
+                ],
+                "start": 4
+              }
+            ]
+          },
           "paragraphs": [
             "A change passes through five stages. The rest of the course takes them one at a time."
           ],
@@ -224,6 +281,37 @@
         },
         {
           "heading": "A branch is a working copy",
+          "visual": {
+            "type": "table",
+            "title": "Git words for an accountant",
+            "headers": [
+              "Git word",
+              "In accounting",
+              "What it means here"
+            ],
+            "rows": [
+              [
+                "Repository",
+                "The books",
+                "The files, plus a record of every change"
+              ],
+              [
+                "Commit",
+                "A posted entry",
+                "Saved changes with a date, an author, and an explanation"
+              ],
+              [
+                "main",
+                "The official books",
+                "The version the website is made from"
+              ],
+              [
+                "Branch",
+                "A working copy",
+                "Your own version, to change without touching main"
+              ]
+            ]
+          },
           "paragraphs": [
             "The official version is a branch called main. You don't work on main directly. You create your own branch, make changes there, and ask for them to be added to main when they're ready. If an idea doesn't work out, you abandon the branch and main never knew about it.",
             "Give each piece of work its own branch with a name that describes it, such as update-lesley-bio. Claude will create and name it for you."
@@ -231,6 +319,30 @@
         },
         {
           "heading": "Push and pull",
+          "visual": {
+            "type": "columns",
+            "path": true,
+            "title": "Saved, committed, pushed",
+            "columns": [
+              {
+                "tag": "Your computer",
+                "title": "Saved",
+                "text": "The file has changed. Nothing is recorded yet."
+              },
+              {
+                "tag": "Your computer",
+                "title": "Committed",
+                "text": "The change is recorded in the history."
+              },
+              {
+                "tag": "GitHub",
+                "tone": "go",
+                "title": "Pushed",
+                "text": "Your commits are in the shared copy."
+              }
+            ],
+            "note": "Pulling goes the other way: it brings other people's commits from GitHub to your computer. Do that first, every time."
+          },
           "paragraphs": [
             "Saving a file changes it on your computer. Committing records the change, still on your computer. Pushing sends your commits to GitHub. Pulling brings other people's commits from GitHub to you.",
             "The most useful habit in this course is to begin every new edit from the latest version of main. It prevents most of the confusing problems:"
@@ -277,6 +389,44 @@
       "sections": [
         {
           "heading": "The same cycle every time",
+          "visual": {
+            "type": "columns",
+            "path": true,
+            "title": "Seven steps, three places",
+            "columns": [
+              {
+                "tag": "Your computer",
+                "title": "Make the change",
+                "items": [
+                  "Start from the latest main, on a new branch",
+                  "Make one change",
+                  "Build, preview, and test"
+                ],
+                "start": 1
+              },
+              {
+                "tag": "GitHub",
+                "tone": "care",
+                "title": "Propose the change",
+                "items": [
+                  "Commit and push",
+                  "Open a pull request",
+                  "Checks run, and someone reviews"
+                ],
+                "start": 4
+              },
+              {
+                "tag": "Public site",
+                "tone": "go",
+                "title": "Publish the change",
+                "items": [
+                  "Merge, then confirm it on the public site"
+                ],
+                "start": 7
+              }
+            ],
+            "note": "The next edit starts again at step 1."
+          },
           "paragraphs": [
             "Professional developers use the same loop for a one-word fix and for a month of work. Only the size changes."
           ],
@@ -299,6 +449,34 @@
         },
         {
           "heading": "Who does what",
+          "visual": {
+            "type": "columns",
+            "title": "Claude's job and yours",
+            "columns": [
+              {
+                "tag": "Claude",
+                "title": "Does the work",
+                "items": [
+                  "Finds the right file",
+                  "Makes the edit",
+                  "Runs the build",
+                  "Writes the description",
+                  "Explains errors"
+                ]
+              },
+              {
+                "tag": "You",
+                "tone": "go",
+                "title": "Make the decisions",
+                "items": [
+                  "Are the words accurate?",
+                  "Does the page look right?",
+                  "Did Claude change only what I asked?",
+                  "Should this be public?"
+                ]
+              }
+            ]
+          },
           "paragraphs": [
             "Claude is good at finding the right file, making the edit, running the build, writing the description, and explaining errors. It can also misread what you meant, change more than you asked, or state something that isn't true.",
             "You decide whether the words are accurate, whether the page looks right, and whether it should be public. That matters most for claims about credentials, awards, client results, and services. The project's own rules require those to be accurate and reviewed."
@@ -353,19 +531,79 @@
         },
         {
           "heading": "Choose how much Claude asks",
+          "visual": {
+            "type": "table",
+            "title": "The permission modes",
+            "headers": [
+              "Mode",
+              "What Claude does",
+              "When to use it"
+            ],
+            "rows": [
+              [
+                "Manual",
+                "Asks before editing files or running commands",
+                "Start here, while you're learning"
+              ],
+              [
+                "Plan",
+                "Looks around and proposes a plan before it changes anything",
+                "When you're not sure what an edit involves"
+              ],
+              [
+                "Accept edits",
+                "Edits files without asking, but still asks before most commands",
+                "Once you trust the routine"
+              ],
+              [
+                "Auto",
+                "Works without routine prompts, with a separate safety check",
+                "Later, if it's available on your account"
+              ],
+              [
+                "Bypass permissions",
+                "Never asks",
+                "Don't use this for the website"
+              ]
+            ]
+          },
           "paragraphs": [
             "The permission mode, in the row under the message box, controls when Claude stops for your approval. Begin with Manual. You'll see each proposed change before it happens, which is also a good way to learn."
-          ],
-          "list": [
-            "Manual: Claude asks before editing files or running commands. Recommended while you're learning.",
-            "Plan: Claude looks around and proposes a plan before it changes anything. Useful when you're not sure what an edit involves.",
-            "Accept edits: Claude edits files without asking, but still asks before most commands. Comfortable once you trust the routine.",
-            "Auto: Claude works without routine prompts, with a separate safety check on its actions. It may not be available on your account.",
-            "Bypass permissions: no prompts at all. Don't use this for the website."
           ]
         },
         {
           "heading": "When Claude asks for permission",
+          "visual": {
+            "type": "columns",
+            "title": "Does the request fit a wording change?",
+            "columns": [
+              {
+                "tone": "go",
+                "tag": "Fits",
+                "title": "Approve",
+                "items": [
+                  "Edit content.json",
+                  "Build the site",
+                  "Run the tests"
+                ]
+              },
+              {
+                "tone": "care",
+                "tag": "Not sure",
+                "title": "Decline and ask",
+                "text": "What does this do, and why do you need it?"
+              },
+              {
+                "tone": "stop",
+                "tag": "Doesn't fit",
+                "title": "Decline",
+                "items": [
+                  "Delete files",
+                  "Push straight to main"
+                ]
+              }
+            ]
+          },
           "paragraphs": [
             "Read the request and ask yourself whether it fits what you asked for. Building the site, running tests, and editing content.json fit a wording change. Deleting files, or pushing straight to main, do not. If you don't understand a request, decline it and ask: What does this do, and why do you need it?"
           ]
@@ -430,6 +668,61 @@
       "sections": [
         {
           "heading": "Editing by hand",
+          "visual": {
+            "type": "marked",
+            "code": true,
+            "title": "What you can touch in content.json",
+            "intro": "A made-up line, so you can see the parts.",
+            "doc": [
+              {
+                "text": "\"title\"",
+                "n": 1,
+                "tone": "stop"
+              },
+              ": ",
+              {
+                "text": "\"",
+                "n": 2,
+                "tone": "stop"
+              },
+              {
+                "text": "Owner",
+                "n": 3,
+                "tone": "go"
+              },
+              {
+                "text": "\"",
+                "tone": "stop"
+              },
+              {
+                "text": ",",
+                "n": 4,
+                "tone": "stop"
+              }
+            ],
+            "notes": [
+              {
+                "n": 1,
+                "title": "The label: leave it",
+                "text": "The program looks for this exact word."
+              },
+              {
+                "n": 2,
+                "title": "The quotation marks: leave them",
+                "text": "One on each side. If either is missing, the build fails."
+              },
+              {
+                "n": 3,
+                "title": "The words: change these",
+                "text": "This is the part visitors read."
+              },
+              {
+                "n": 4,
+                "title": "The comma: leave it",
+                "text": "It separates this line from the next."
+              }
+            ]
+          },
           "paragraphs": [
             "You can change the words yourself. In a Local session, open content.json in the app's file pane, search for a few words of the sentence, and type your change. The pane saves as you type unless you turn off Auto save in its menu.",
             "content.json has strict punctuation. Every label and every piece of text sits inside straight double quotation marks, and items are separated by commas:"
@@ -456,13 +749,37 @@
         },
         {
           "heading": "Which to choose",
+          "visual": {
+            "type": "columns",
+            "title": "Three ways to make the same edit",
+            "columns": [
+              {
+                "title": "By hand",
+                "items": [
+                  "One sentence or a typo",
+                  "You know exactly where it is",
+                  "You know what it should say"
+                ]
+              },
+              {
+                "title": "With Claude",
+                "items": [
+                  "Wording on several pages",
+                  "Anything you can't find",
+                  "Links, lists, or layout",
+                  "Any time you're unsure"
+                ]
+              },
+              {
+                "tone": "go",
+                "tag": "Often best",
+                "title": "Together",
+                "text": "You write the words, and Claude puts them in. Good for a bio or a service description."
+              }
+            ]
+          },
           "paragraphs": [
             "Both produce the same result, and both need the same checks. Pick whichever is less trouble."
-          ],
-          "list": [
-            "By hand: one sentence or a typo, when you know exactly where it is and what it should say",
-            "With Claude: wording that appears on several pages, anything you can't find, anything involving links, lists, or layout, and any time you're unsure",
-            "Together: you write the words, and Claude puts them in. This is often the best choice for a bio or a service description"
           ]
         },
         {
@@ -516,6 +833,20 @@
         },
         {
           "heading": "Look at what changed",
+          "visual": {
+            "type": "diff",
+            "title": "How to read a diff",
+            "intro": "A changed line appears twice: the old version, then the new one. This example is made up.",
+            "lines": [
+              {
+                "was": "We reply to most messages within two business days."
+              },
+              {
+                "now": "We reply to most messages within one business day."
+              }
+            ],
+            "note": "Read both lines, word by word. If anything differs that you didn't ask for, send it back."
+          },
           "paragraphs": [
             "Before you judge the page, check the change itself. The session shows a count of lines added and removed, such as +2 -2. Click it to open the diff, where red lines were removed and green lines were added. To ask for a correction, hover over a line, click the + beside its number, and type your comment.",
             "For a simple wording change, expect to see content.json and the finished page or pages in the docs folder that show those words. If you see files you didn't expect, ask Claude to explain each one."
@@ -543,6 +874,37 @@
         },
         {
           "heading": "Testing and validating are different",
+          "visual": {
+            "type": "table",
+            "title": "Two different questions",
+            "headers": [
+              "",
+              "Testing",
+              "Validating"
+            ],
+            "rows": [
+              [
+                "It asks",
+                "Does the site work?",
+                "Is it right?"
+              ],
+              [
+                "Who does it",
+                "The computer",
+                "You"
+              ],
+              [
+                "It catches",
+                "Broken links, pages that don't build, untidy code",
+                "Wrong facts, a wrong tone, an awkward page"
+              ],
+              [
+                "A wrong phone number",
+                "Passes",
+                "Caught, if you look"
+              ]
+            ]
+          },
           "paragraphs": [
             "Tests ask whether the site works. Validation asks whether it's right. A page with the wrong phone number passes every test. Only a person who knows the business can validate it, and that's you."
           ]
@@ -588,6 +950,28 @@
       ],
       "client": {
         "heading": "Step 1: Get Ready",
+        "visual": {
+          "type": "columns",
+          "title": "How far this exercise goes",
+          "columns": [
+            {
+              "tag": "Your computer",
+              "tone": "go",
+              "title": "Everything happens here",
+              "text": "Edit, build, break, fix, and throw away."
+            },
+            {
+              "tag": "GitHub",
+              "title": "Nothing is sent",
+              "text": "You never push or open a pull request."
+            },
+            {
+              "tag": "Public site",
+              "title": "Nothing changes",
+              "text": "Visitors see the same Contact page throughout."
+            }
+          ]
+        },
         "paragraphs": [
           "In this exercise you'll change the sentence under your name on the Contact page. Everything stays on your computer. You won't push anything to GitHub, so nothing here can reach the public site."
         ],
@@ -832,6 +1216,45 @@
         },
         {
           "heading": "Who should review yours",
+          "visual": {
+            "type": "flow",
+            "title": "Does this one need Mark?",
+            "nodes": [
+              {
+                "kind": "start",
+                "text": "Your change is ready to review"
+              },
+              {
+                "kind": "question",
+                "text": "Does it touch design, code, or add a new page?",
+                "next": "No",
+                "exit": {
+                  "answer": "Yes",
+                  "tone": "care",
+                  "tag": "Ask Mark",
+                  "text": "Request Mark's review before you merge"
+                }
+              },
+              {
+                "kind": "question",
+                "text": "Does it make a claim about credentials, awards, or results?",
+                "next": "No",
+                "exit": {
+                  "answer": "Yes",
+                  "tone": "care",
+                  "tag": "Ask Mark",
+                  "text": "Request Mark's review before you merge"
+                }
+              },
+              {
+                "kind": "end",
+                "tone": "go",
+                "tag": "Your call",
+                "text": "Read it carefully and wait for the checks to pass",
+                "detail": "That's enough for a typo or a simple rewording."
+              }
+            ]
+          },
           "paragraphs": [
             "GitHub doesn't let you approve your own pull request, though an owner of the project can merge without an approval. We suggest this rule: ask Mark to review anything that touches design, code, a new page, or a claim about credentials, awards, or results. For a typo or a simple rewording, your own careful read and passing checks are enough.",
             "To request a review, use the Reviewers section of the pull request, or just send Mark the link."
@@ -879,6 +1302,80 @@
         "Confirm the change on the public site"
       ],
       "sections": [
+        {
+          "heading": "The whole path at a glance",
+          "paragraphs": [
+            "Here is everything this lesson covers on one page. The sections below explain each step."
+          ],
+          "visual": {
+            "type": "flow",
+            "title": "From pull request to public site",
+            "intro": "Follow the path down. If you reach a colored box along the way, deal with it before you go on.",
+            "nodes": [
+              {
+                "kind": "start",
+                "text": "You open or update a pull request"
+              },
+              {
+                "kind": "step",
+                "text": "GitHub runs the checks",
+                "detail": "It tests your change and puts a temporary copy on the web. This usually takes a minute or two."
+              },
+              {
+                "kind": "question",
+                "text": "Is every check green or skipped?",
+                "next": "Yes",
+                "exit": {
+                  "answer": "No",
+                  "tone": "stop",
+                  "tag": "Stop",
+                  "text": "Don't merge",
+                  "detail": "The public site is still fine. Ask Claude to explain the failure and propose a fix. Review it, push it, and the checks run again."
+                }
+              },
+              {
+                "kind": "question",
+                "text": "Does the temporary copy look right?",
+                "next": "Yes",
+                "exit": {
+                  "answer": "No",
+                  "tone": "care",
+                  "tag": "Fix first",
+                  "text": "Ask Claude for a correction",
+                  "detail": "Push it to the same pull request, and the checks run again."
+                }
+              },
+              {
+                "kind": "step",
+                "text": "You merge",
+                "detail": "Click Merge pull request, then Confirm merge. This is the moment of publication."
+              },
+              {
+                "kind": "step",
+                "text": "GitHub copies the docs folder to GitHub Pages",
+                "detail": "This often takes under a minute."
+              },
+              {
+                "kind": "question",
+                "text": "Can you see your change on makeboldsolutions.com?",
+                "next": "Yes",
+                "exit": {
+                  "answer": "Not yet",
+                  "tone": "care",
+                  "tag": "Wait",
+                  "text": "Give it ten minutes, then do a full refresh",
+                  "detail": "If it still hasn't changed, ask Claude to check the deployment."
+                }
+              },
+              {
+                "kind": "end",
+                "tone": "go",
+                "tag": "Done",
+                "text": "Your edit is live"
+              }
+            ]
+          }
+        },
         {
           "heading": "What CI is",
           "paragraphs": [
@@ -967,6 +1464,30 @@
       ],
       "client": {
         "heading": "Step 1: Choose a Change",
+        "visual": {
+          "type": "columns",
+          "path": true,
+          "title": "Two looks before the public sees it",
+          "columns": [
+            {
+              "tag": "First look",
+              "title": "On your computer",
+              "text": "A localhost address. Only you can open it."
+            },
+            {
+              "tag": "Second look",
+              "tone": "care",
+              "title": "The temporary copy",
+              "text": "A real web address, so you can send it to Mark or open it on your phone."
+            },
+            {
+              "tag": "After you merge",
+              "tone": "go",
+              "title": "makeboldsolutions.com",
+              "text": "Everyone can see it. Confirm it yourself."
+            }
+          ]
+        },
         "paragraphs": [
           "This one is real. Pick something small that you'd be glad to see on the website today, and write the exact new wording before you start. If you can't think of one, read the Contact and About pages aloud. You'll find a sentence you'd say differently."
         ],
@@ -1187,6 +1708,60 @@
       "sections": [
         {
           "heading": "Almost everything can be undone",
+          "visual": {
+            "type": "flow",
+            "title": "How do I undo this?",
+            "intro": "It depends on how far the change got.",
+            "nodes": [
+              {
+                "kind": "start",
+                "text": "Something needs to be undone"
+              },
+              {
+                "kind": "question",
+                "text": "Does it include anything confidential?",
+                "next": "No",
+                "exit": {
+                  "answer": "Yes",
+                  "tone": "stop",
+                  "tag": "Call Mark",
+                  "text": "Don't wait, and don't just delete it",
+                  "detail": "The history keeps it even after it's removed."
+                }
+              },
+              {
+                "kind": "question",
+                "text": "Has it been merged?",
+                "next": "No",
+                "exit": {
+                  "answer": "Yes",
+                  "tone": "care",
+                  "tag": "Revert",
+                  "text": "Click Revert on the pull request",
+                  "detail": "GitHub makes a new pull request that undoes it. Check that one, then merge it."
+                }
+              },
+              {
+                "kind": "question",
+                "text": "Has it been committed?",
+                "next": "No",
+                "exit": {
+                  "answer": "Yes",
+                  "tone": "go",
+                  "tag": "Not public yet",
+                  "text": "Correct it, or close the pull request",
+                  "detail": "The website never changed."
+                }
+              },
+              {
+                "kind": "end",
+                "tone": "care",
+                "tag": "Look first",
+                "text": "Ask Claude to show the changes, then discard them",
+                "detail": "This is the one step that can't be recovered."
+              }
+            ]
+          },
           "paragraphs": [
             "The history keeps every committed version, so a mistake on the website is rarely permanent. How you undo it depends on how far it got."
           ],

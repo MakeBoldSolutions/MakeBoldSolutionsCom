@@ -56,12 +56,106 @@
     .cc-bar > span { display:block; height:100%; width:0; background:var(--primary); transition:width .3s }
     .cc-tick { flex-shrink:0; margin-left:auto; align-self:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#2f7d32 }
     .cc-num.is-done { background:#2f7d32 !important }
+    .cc-visual { margin:2rem 0 2.5rem; padding:1.75rem; background:var(--white); border:1px solid var(--border); border-top:4px solid var(--primary); print-color-adjust:exact; -webkit-print-color-adjust:exact }
+    .cc-visual figcaption { margin-bottom:1.5rem }
+    .cc-visual ul { list-style:disc; margin:0.5rem 0 0 1.1rem }
+    .cc-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    .cc-flow { list-style:none; margin:0; padding:0 }
+    .cc-flow li { display:grid; grid-template-columns:minmax(0,1fr) 4.5rem minmax(0,1fr) }
+    .cc-flow-node, .cc-flow-exit { padding:0.9rem 1.1rem; border-radius:0.5rem; line-height:1.45; display:flex; flex-direction:column; justify-content:center; align-items:flex-start }
+    .cc-flow-node { grid-column:1; border:2px solid var(--fg); background:var(--white) }
+    .cc-flow-node p, .cc-flow-exit p { font-size:0.875rem; margin-top:0.25rem }
+    .cc-flow-start { background:var(--fg); color:#fff }
+    .cc-flow-question { border-style:dashed; background:var(--bg) }
+    .cc-flow-exit { grid-column:3; border-left:6px solid; background:var(--muted) }
+    .cc-tag { display:inline-block; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:0.1rem 0.5rem; margin-bottom:0.35rem; border-radius:0.2rem; background:var(--fg); color:#fff }
+    .cc-go { border-color:#2f7d32; background:#e9f3ea } .cc-go .cc-tag { background:#2f7d32; color:#fff }
+    .cc-care { border-color:#e0a800; background:#fdf5da } .cc-care .cc-tag { background:#f2c230; color:#1e1e1e }
+    .cc-stop { border-color:var(--primary); background:#f9e9e5 } .cc-stop .cc-tag { background:var(--primary); color:#fff }
+    .cc-flow-node.cc-go, .cc-flow-node.cc-care { border-width:2px }
+    .cc-flow-across, .cc-flow-down { position:relative; display:flex; align-items:center; justify-content:center }
+    .cc-flow-across { grid-column:2 }
+    .cc-flow-down { grid-column:1; min-height:3.25rem }
+    .cc-flow-across::before { content:""; position:absolute; left:0; right:8px; top:50%; border-top:2px solid var(--fg) }
+    .cc-flow-across::after { content:""; position:absolute; right:0; top:calc(50% - 5px); border:6px solid transparent; border-left-color:var(--fg); border-right:0 }
+    .cc-flow-down::before { content:""; position:absolute; top:0; bottom:8px; left:50%; border-left:2px solid var(--fg) }
+    .cc-flow-down::after { content:""; position:absolute; bottom:0; left:calc(50% - 5px); border:6px solid transparent; border-top-color:var(--fg); border-bottom:0 }
+    .cc-flow-answer { position:relative; z-index:1; white-space:nowrap; font-size:0.8rem; font-weight:700; background:var(--white); padding:0 0.4rem; border:1px solid var(--fg); border-radius:1rem; line-height:1.5 }
+    .cc-visual-note { font-size:0.875rem; color:var(--muted-fg); margin-top:1.5rem }
+    .cc-flow li { break-inside:avoid }
+    .cc-cols { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:1rem }
+    .cc-cols.is-path { gap:2rem }
+    .cc-col { position:relative; padding:1rem 1.1rem; border:1px solid var(--border); border-top:6px solid var(--fg); background:var(--bg); font-size:0.9rem; line-height:1.5 }
+    .cc-col > strong { display:block; font-size:1rem; line-height:1.35 }
+    .cc-col p { margin-top:0.35rem }
+    .cc-col ol { margin:0.6rem 0 0 1.1rem } .cc-col li { margin-bottom:0.45rem }
+    .cc-col.cc-go { border-color:#2f7d32 } .cc-col.cc-care { border-color:#e0a800 } .cc-col.cc-stop { border-color:var(--primary) }
+    .cc-cols.is-path > .cc-col:not(:last-child)::after { content:""; position:absolute; right:-1.55rem; top:calc(50% - 8px); border:8px solid transparent; border-left:12px solid var(--fg); border-right:0 }
+    .cc-table { width:100%; border-collapse:collapse; font-size:0.9rem; line-height:1.5 }
+    .cc-table th, .cc-table td { text-align:left; vertical-align:top; padding:0.7rem 0.8rem; border-bottom:1px solid var(--border) }
+    .cc-table thead th { background:var(--fg); color:#fff; font-size:0.8rem }
+    .cc-table tbody th { font-weight:700 }
+    .cc-table tbody tr:nth-child(even) { background:var(--bg) }
+    .cc-marked { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:1.5rem; align-items:start }
+    .cc-doc { padding:1.1rem 1.25rem; background:var(--bg); border:1px solid var(--border); font-size:0.95rem; line-height:1.9; white-space:pre-wrap }
+    .cc-doc.is-code { font-family:ui-monospace,Consolas,monospace; font-size:0.875rem }
+    .cc-doc mark { color:inherit; padding:0.1rem 0.2rem; border-bottom:2px solid var(--fg); background:#e9e6df }
+    .cc-doc mark.cc-go { background:#e0efe1; border-color:#2f7d32 } .cc-doc mark.cc-care { background:#fbedbd; border-color:#e0a800 } .cc-doc mark.cc-stop { background:#f6dcd5; border-color:var(--primary) }
+    .cc-n { display:inline-block; min-width:1.35rem; height:1.35rem; border-radius:1rem; background:var(--fg); color:#fff; font:700 0.75rem/1.35rem 'Inter Tight', sans-serif; text-align:center; white-space:nowrap }
+    .cc-doc .cc-n { margin-left:0.25rem }
+    .cc-notes { list-style:none; margin:0; padding:0; font-size:0.9rem; line-height:1.5 }
+    .cc-notes li { display:grid; grid-template-columns:1.35rem minmax(0,1fr); gap:0.7rem; margin-bottom:0.9rem }
+    .cc-notes p { margin-top:0.1rem }
+    .cc-diff { font-family:ui-monospace,Consolas,monospace; font-size:0.875rem; line-height:1.6; border:1px solid var(--border) }
+    .cc-diff div { display:grid; grid-template-columns:6rem minmax(0,1fr); gap:0.75rem; padding:0.5rem 0.8rem }
+    .cc-diff .is-out { background:#f9e9e5 } .cc-diff .is-in { background:#e9f3ea }
+    .cc-diff b { font-family:'Inter Tight', sans-serif }
+    .cc-legend { display:flex; flex-wrap:wrap; gap:0.4rem 1.25rem; margin-bottom:1rem; font-size:0.875rem }
+    .cc-legend i { display:inline-block; width:0.8rem; height:0.8rem; border-radius:2px; margin-right:0.4rem; vertical-align:-0.05rem }
+    .cc-fill-main { background:var(--primary) } .cc-fill-base { background:#6f8190 }
+    .cc-bars { display:grid; gap:0.9rem }
+    .cc-bars-row { display:grid; grid-template-columns:12rem minmax(0,1fr); gap:1rem; align-items:center; font-size:0.9rem; line-height:1.35 }
+    .cc-bars-row small { display:block; color:var(--muted-fg); font-size:0.8rem }
+    .cc-bars-plot { display:grid; gap:2px; border-left:1px solid #a39e96; padding-right:5.5rem }
+    .cc-bars-bar { position:relative; height:1.1rem; border-radius:0 4px 4px 0; min-width:2px }
+    .cc-bars-bar span { position:absolute; left:calc(100% + 0.4rem); top:50%; transform:translateY(-50%); font-size:0.8rem; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums }
+    .cc-bars-plot.is-split { position:relative; border:0; padding:0; margin:0 5.5rem; height:1.1rem }
+    .cc-bars-plot.is-split::before { content:""; position:absolute; left:var(--zero); top:-0.45rem; bottom:-0.45rem; border-left:1px solid #a39e96 }
+    .cc-bars-plot.is-split .cc-bars-bar { position:absolute; top:0 }
+    .cc-bars-bar.is-neg { border-radius:4px 0 0 4px } .cc-bars-bar.is-neg span { left:auto; right:calc(100% + 0.4rem) }
     article, .cc-box { overflow-wrap:anywhere }
     @media (max-width: 640px) {
       .container.section { padding-left:1.25rem; padding-right:1.25rem }
       article .btn-primary, article .btn-outline, .cc-box .btn-primary, .cc-box .btn-outline { white-space:normal; text-align:center }
     }
+    @media screen and (max-width: 640px) {
+      .cc-visual { padding:1.25rem 1rem }
+      .cc-flow li { grid-template-columns:3rem minmax(0,1fr) }
+      .cc-flow-node { grid-column:1 / -1 }
+      .cc-flow-across { grid-column:2; justify-self:start; min-height:2.25rem; padding-left:1rem }
+      .cc-flow-across::before { left:1.9rem; right:auto; top:0; bottom:8px; border-top:0; border-left:2px solid var(--fg) }
+      .cc-flow-across::after { left:calc(1.9rem - 5px); right:auto; top:auto; bottom:0; border:6px solid transparent; border-top-color:var(--fg); border-bottom:0 }
+      .cc-flow-exit { grid-column:2 }
+      .cc-flow-down { grid-column:1; grid-row:2 / span 3; min-height:2.5rem; align-items:flex-end; padding-bottom:1rem }
+      .cc-flow-exit { margin-bottom:1.25rem }
+    }
+    @media screen and (max-width: 760px) {
+      .cc-cols, .cc-cols.is-path { grid-auto-flow:row; grid-auto-columns:auto }
+      .cc-cols.is-path > .cc-col:not(:last-child)::after { right:auto; left:calc(50% - 8px); top:auto; bottom:-1.6rem; border:8px solid transparent; border-top:12px solid var(--fg); border-bottom:0 }
+      .cc-marked { grid-template-columns:minmax(0,1fr) }
+      .cc-table, .cc-table tbody, .cc-table tr, .cc-table th, .cc-table td { display:block }
+      .cc-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+      .cc-table tr { padding:0.8rem 0.9rem; border:1px solid var(--border); margin-bottom:0.75rem }
+      .cc-table tbody th, .cc-table td { border:0; padding:0.2rem 0 }
+      .cc-table tbody th { font-size:1rem }
+      .cc-table td::before { content:attr(data-label); display:block; font-size:0.75rem; font-weight:700; color:var(--muted-fg) }
+      .cc-bars-row { grid-template-columns:minmax(0,1fr); gap:0.35rem }
+      .cc-diff div { grid-template-columns:minmax(0,1fr); gap:0 }
+    }
     @media print {
+      .cc-visual { zoom:0.8; break-inside:avoid; margin:0; padding:1rem 1.5rem }
+      .cc-flow-down { min-height:2.25rem }
+      .cc-flow-node, .cc-flow-exit { padding:0.6rem 1rem }
       body.print-cert > *:not(.cc-print-root) { display:none !important }
       body.print-cert .cc-print-root > *:not(.cc-cert) { display:none !important }
       body.print-cert .cc-cert { display:block !important; border-width:8px; margin:0; page-break-inside:avoid }
@@ -183,6 +277,40 @@
         <p class="text-lg leading-relaxed mb-6">The history keeps every committed version, so a mistake on the website is rarely permanent. How you undo it depends on how far it got.</p>
         <ul style="margin:0 0 1.5rem 1.25rem"><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Not committed: ask Claude to show the changes and then discard them. This is the one step that can't be recovered, so look first.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Committed or in an open pull request: make a correction, or close the pull request without merging. The public never saw it.</li><li class="text-lg leading-relaxed" style="margin-bottom:0.4rem">Merged: open the pull request on GitHub and click Revert near the bottom. GitHub creates a new pull request that undoes the first. Check it and merge it, and the site returns to the earlier wording.</li></ul>
         
+        <figure class="cc-visual">
+          <figcaption>
+            <span class="text-xl font-heading font-bold">How do I undo this?</span>
+            <p class="text-muted">It depends on how far the change got.</p>
+          </figcaption>
+          <ol class="cc-flow">
+            <li>
+              <div class="cc-flow-node cc-flow-start"><strong>Something needs to be undone</strong></div>
+              <div class="cc-flow-down"></div>
+            </li>
+            <li>
+              <div class="cc-flow-node cc-flow-question"><strong>Does it include anything confidential?</strong></div>
+              <div class="cc-flow-across"><span class="cc-flow-answer">Yes</span></div>
+              <div class="cc-flow-exit cc-stop"><span class="cc-tag">Call Mark</span><strong>Don't wait, and don't just delete it</strong><p>The history keeps it even after it's removed.</p></div>
+              <div class="cc-flow-down"><span class="cc-flow-answer">No</span></div>
+            </li>
+            <li>
+              <div class="cc-flow-node cc-flow-question"><strong>Has it been merged?</strong></div>
+              <div class="cc-flow-across"><span class="cc-flow-answer">Yes</span></div>
+              <div class="cc-flow-exit cc-care"><span class="cc-tag">Revert</span><strong>Click Revert on the pull request</strong><p>GitHub makes a new pull request that undoes it. Check that one, then merge it.</p></div>
+              <div class="cc-flow-down"><span class="cc-flow-answer">No</span></div>
+            </li>
+            <li>
+              <div class="cc-flow-node cc-flow-question"><strong>Has it been committed?</strong></div>
+              <div class="cc-flow-across"><span class="cc-flow-answer">Yes</span></div>
+              <div class="cc-flow-exit cc-go"><span class="cc-tag">Not public yet</span><strong>Correct it, or close the pull request</strong><p>The website never changed.</p></div>
+              <div class="cc-flow-down"><span class="cc-flow-answer">No</span></div>
+            </li>
+            <li>
+              <div class="cc-flow-node cc-flow-end cc-care"><span class="cc-tag">Look first</span><strong>Ask Claude to show the changes, then discard them</strong><p>This is the one step that can't be recovered.</p></div>
+            </li>
+          </ol>
+          
+        </figure>
         <h2 class="text-2xl font-heading font-bold" style="margin:2.5rem 0 1rem">If the public site is wrong right now</h2>
         <p class="text-lg leading-relaxed mb-6">Use Revert first and work out the cause afterward. Reverting is quick and safe, and you can redo the edit properly later. If you can't find the Revert button, ask Claude:</p>
         
