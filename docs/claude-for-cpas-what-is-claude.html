@@ -139,7 +139,39 @@
       .cc-flow-down { grid-column:1; grid-row:2 / span 3; min-height:2.5rem; align-items:flex-end; padding-bottom:1rem }
       .cc-flow-exit { margin-bottom:1.25rem }
     }
+    .cc-map-end { display:flex; align-items:center; gap:0.85rem; padding:0.85rem 1.1rem; background:var(--fg); color:#fff; line-height:1.4 }
+    .cc-map-end:hover { color:#fff; text-decoration:underline }
+    .cc-map-end > b { flex-shrink:0; font-family:'Be Vietnam Pro',sans-serif }
+    .cc-map-down { width:0; height:0; margin:0.7rem auto; border:8px solid transparent; border-top:12px solid var(--fg); border-bottom:0 }
+    .cc-map .cc-col { border-top-color:var(--primary) }
+    .cc-map .cc-col ol { list-style:none; margin:0.9rem 0 0 }
+    .cc-map .cc-col li { margin:0 }
+    .cc-stop-link { position:relative; display:flex; gap:0.75rem; align-items:flex-start; padding:0.45rem 0; color:inherit; line-height:1.35 }
+    .cc-stop-link:hover .cc-stop-name { text-decoration:underline }
+    .cc-stop-link small { display:block; color:var(--muted-fg); font-size:0.8rem }
+    .cc-stop-n { position:relative; z-index:1; flex-shrink:0; width:1.75rem; height:1.75rem; border:2px solid var(--fg); border-radius:50%; background:var(--white); display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700 }
+    .cc-col li:not(:last-child) .cc-stop-link::before { content:""; position:absolute; left:calc(0.875rem - 1px); top:1rem; bottom:-1rem; border-left:2px solid var(--fg) }
+    .is-hands .cc-stop-n { border-radius:0.2rem; background:var(--primary); border-color:var(--primary); color:#fff }
+    .is-done .cc-stop-n { background:#2f7d32; border-color:#2f7d32; color:#fff }
+    .cc-stop-next { display:inline-block; margin-top:0.2rem; padding:0.05rem 0.45rem; border-radius:0.2rem; background:#f2c230; color:#1e1e1e; font-size:0.75rem; font-weight:700 }
+    .cc-key { display:flex; flex-wrap:wrap; gap:0.4rem 1.25rem; margin-top:1.25rem; font-size:0.85rem }
+    .cc-key span { display:inline-flex; align-items:center; gap:0.45rem }
+    .cc-key i { width:0.95rem; height:0.95rem; border:2px solid var(--fg); border-radius:50% }
+    .cc-key i.is-hands { border-color:var(--primary); background:var(--primary); border-radius:0.15rem } .cc-key i.is-done { border-color:#2f7d32; background:#2f7d32 }
+    .cc-sheet { columns:2; column-gap:1rem; font-size:0.9rem; line-height:1.45 }
+    .cc-sheet-block { break-inside:avoid; margin-bottom:1rem; padding:0.9rem 1.1rem; background:var(--white); border:1px solid var(--border); border-top:4px solid var(--fg) }
+    .cc-sheet-block h2 { font-size:1.05rem; font-weight:700; margin-bottom:0.4rem }
+    .cc-sheet-block ol, .cc-sheet-block ul { margin-left:1.15rem } .cc-sheet-block ul { list-style:disc }
+    .cc-sheet-block li { margin-bottom:0.2rem }
+    .cc-sheet-block p + dl { margin-top:0.4rem }
+    .cc-sheet-block dt { font-weight:700 } .cc-sheet-block dd { margin:0 0 0.3rem }
+    .cc-sheet-block pre { white-space:pre-wrap; margin-top:0.4rem; padding:0.6rem 0.75rem; background:var(--bg); border-left:3px solid var(--primary); font-family:ui-monospace,Consolas,monospace; font-size:0.78rem; line-height:1.45 }
+    .cc-sheet-block.cc-care { border-top-color:#e0a800 } .cc-sheet-block.cc-stop { border-top-color:var(--primary) }
     @media screen and (max-width: 760px) {
+      .cc-sheet { columns:1 }
+      [data-lesson] { flex-wrap:wrap; min-width:0 }
+      [data-lesson] > :nth-child(2) { flex:1 1 calc(100% - 5rem); min-width:0 }
+      [data-lesson] .cc-tick { flex-basis:100%; margin-left:0; padding-left:4rem }
       .cc-cols, .cc-cols.is-path { grid-auto-flow:row; grid-auto-columns:auto }
       .cc-cols.is-path > .cc-col:not(:last-child)::after { right:auto; left:calc(50% - 8px); top:auto; bottom:-1.6rem; border:8px solid transparent; border-top:12px solid var(--fg); border-bottom:0 }
       .cc-marked { grid-template-columns:minmax(0,1fr) }

@@ -242,6 +242,7 @@
     {
       "slug": "getting-set-up",
       "title": "Choosing the Right Plan and Settings",
+      "short": "Plans and Settings",
       "summary": "The difference between consumer and business plans, why that matters for client data, and the settings to check before anyone at the firm uses Claude for work.",
       "minutes": 20,
       "objectives": [
@@ -349,6 +350,7 @@
     {
       "slug": "prompting-basics",
       "title": "Prompting Like a Reviewer",
+      "short": "Prompting Like a Reviewer",
       "summary": "A simple structure for prompts that produce usable first drafts, with accounting examples and techniques for iterating rather than starting over.",
       "minutes": 25,
       "objectives": [
@@ -474,6 +476,7 @@
     {
       "slug": "documents-and-spreadsheets",
       "title": "Working with Documents and Spreadsheets",
+      "short": "Documents and Spreadsheets",
       "summary": "Uploading PDFs and workbooks, extracting and summarizing information, using Claude inside Excel, and the tie-out habits that keep the numbers trustworthy.",
       "minutes": 25,
       "objectives": [
@@ -593,6 +596,7 @@
     {
       "slug": "hands-on-bookkeeping-review",
       "title": "Hands-On: Claude Drafts, the CPA Signs Off",
+      "short": "Review a Month of Books",
       "summary": "Put the basics to work: review one month of a fictional client's books with Claude, find five seeded errors, catch what Claude misses, and tie out the totals yourself.",
       "minutes": 55,
       "objectives": [
@@ -888,6 +892,7 @@
     {
       "slug": "projects-and-skills",
       "title": "Projects and Skills: Making Work Repeatable",
+      "short": "Projects and Skills",
       "summary": "How Projects keep standing context for a client or workflow, how Skills save a procedure Claude can follow every time, and how to write your first of each.",
       "minutes": 20,
       "objectives": [
@@ -990,6 +995,7 @@
     {
       "slug": "everyday-workflows",
       "title": "Five Everyday Accounting Workflows",
+      "short": "Five Everyday Workflows",
       "summary": "Step-by-step patterns for variance commentary, reconciliation support, research memos, client communication, and review checklists, each with a built-in review step.",
       "minutes": 25,
       "objectives": [
@@ -1127,6 +1133,7 @@
     {
       "slug": "hands-on-month-end-close",
       "title": "Hands-On: Close the Month, Keep Control",
+      "short": "Close the Month",
       "summary": "Close Prairie Bloom's November books on the accrual basis with Claude: reconcile the bank, review cutoff, and draft adjusting entries for your approval. Five seeded errors and one trap.",
       "minutes": 60,
       "objectives": [
@@ -2038,13 +2045,16 @@
   ],
   "parts": [
     {
-      "title": "Part 1: The Basics"
+      "title": "Part 1: The Basics",
+      "goal": "Choose the right plan, write a prompt that works, and catch what Claude gets wrong."
     },
     {
-      "title": "Part 2: Everyday Work"
+      "title": "Part 2: Everyday Work",
+      "goal": "Turn one good result into a routine, and run a month-end close with it."
     },
     {
-      "title": "Part 3: Protect Your Clients and Get Started"
+      "title": "Part 3: Protect Your Clients and Get Started",
+      "goal": "Set the rules for client data, then bring Claude into the firm."
     }
   ],
   "readiness": {
@@ -2302,6 +2312,116 @@
       {
         "q": "Claude cites an IRS revenue ruling you've never heard of. What do you do?",
         "a": "Check it against the primary source before relying on it. Claude can produce plausible citations that don't exist."
+      }
+    ]
+  },
+  "cheatSheet": {
+    "title": "Claude for CPAs on One Page",
+    "intro": "Keep this beside your keyboard. Claude drafts, the CPA signs off.",
+    "note": "The data tiers are the course's example. Your firm's own policy comes first. This is not legal, tax, or ethics advice.",
+    "blocks": [
+      {
+        "title": "Every prompt has four parts",
+        "terms": [
+          {
+            "term": "Context",
+            "text": "Who the client is, what's going on, what you already know."
+          },
+          {
+            "term": "Task",
+            "text": "Exactly what you want produced."
+          },
+          {
+            "term": "Format",
+            "text": "Length, structure, tone, and audience."
+          },
+          {
+            "term": "Constraints",
+            "text": "What to avoid, what to assume, what to flag."
+          }
+        ]
+      },
+      {
+        "title": "Can it go into Claude?",
+        "terms": [
+          {
+            "tone": "go",
+            "term": "Green: any approved tool",
+            "text": "Public information, made-up data, your own blank templates."
+          },
+          {
+            "tone": "care",
+            "term": "Yellow: the firm's business plan only",
+            "text": "Client information, kept to the minimum, with names and numbers removed where you can."
+          },
+          {
+            "tone": "stop",
+            "term": "Red: stop",
+            "text": "Logins and Social Security numbers: never. Tax return or health information: only once your firm's condition is met, such as a separate signed consent."
+          }
+        ]
+      },
+      {
+        "title": "Never",
+        "tone": "stop",
+        "list": [
+          "Put client information in a personal account: Free, Pro, Max, or Ultra",
+          "Rate a conversation that has client information in it, up or down",
+          "Send a citation you haven't looked up",
+          "Let Claude post an entry or send a client email on its own"
+        ]
+      },
+      {
+        "title": "Tie out every set of numbers",
+        "steps": [
+          "Ask for beginning balance, total in, total out, and ending balance.",
+          "Compare all four to the source document yourself.",
+          "If they don't match, don't rely on any line yet.",
+          "If they do match, still check the coding, cutoff, and duplicates. A tie-out won't find those."
+        ]
+      },
+      {
+        "title": "Review it like a junior's workpaper",
+        "list": [
+          "Trace every number to something you supplied",
+          "Look up every citation, date, and threshold",
+          "Strike any explanation nobody gave you",
+          "Ask what's missing",
+          "Read client-facing documents in full before they go out"
+        ]
+      },
+      {
+        "title": "Prompt: show me where to look",
+        "prompt": "Before your answer, list any assumptions you made. After your answer, list anything that should be verified against a primary source, with what to check."
+      },
+      {
+        "title": "Prompt: prove the numbers",
+        "prompt": "After the table, add a reconciliation: beginning balance, total deposits, total withdrawals, and calculated ending balance, compared to the ending balance printed on the statement. Show the difference. List any lines you could not read clearly."
+      },
+      {
+        "title": "Prompt: flag, don't fix",
+        "prompt": "Do not change anything. Return a table of only the items you think may be wrong, with your reason. If you aren't sure, say so."
+      },
+      {
+        "title": "Make it repeatable",
+        "terms": [
+          {
+            "term": "Project",
+            "text": "A workspace. Holds instructions and files for ongoing work."
+          },
+          {
+            "term": "Skill",
+            "text": "A procedure. Holds the steps for one task you do the same way each time."
+          }
+        ]
+      },
+      {
+        "title": "When it goes off track",
+        "list": [
+          "Reply with specific corrections, as you'd mark up a draft",
+          "Paste in one good example and say: match this style",
+          "Still muddled? Start a new conversation"
+        ]
       }
     ]
   }
