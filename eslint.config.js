@@ -3,7 +3,7 @@ import globals from 'globals';
 
 export default [
   {
-    ignores: ['docs/**', 'node_modules/**', 'attached_assets/**', '.devspark/**', 'documentation/**', '.documentation/**'],
+    ignores: ['docs/**', 'node_modules/**', 'attached_assets/**', '.devspark/**', '.devspark.work/**', '.knowledge/**', '.archive/**', 'documentation/**'],
   },
   js.configs.recommended,
   {
