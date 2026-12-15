@@ -862,7 +862,6 @@ Object.assign(window, {
 const RUST = '#982407';
 const RUST_DEEP = '#841e05';
 const EMBER = '#c6620c';
-const EMBER_SOFT = '#e88f3d';
 const INK = '#1e1e1e';
 const INK_2 = '#2c2c2b';
 const CREAM = '#f8f6f2';
@@ -870,7 +869,6 @@ const CREAM_DEEP = '#efece4';
 const WHITE = '#ffffff';
 const MUTED_DARK = '#9b988f';   // muted on dark
 const MUTED_LIGHT = '#76736c';  // muted on cream
-const ROSE = '#f4d2c8';         // light rust tint (for mark on rust bg)
 
 const DISPLAY = '"Be Vietnam Pro", system-ui, sans-serif';
 const BODY = '"Inter Tight", system-ui, sans-serif';
@@ -910,6 +908,25 @@ function PeakMarkSprite({ start, end, ...rest }) {
         return <div style={{ opacity: (1 - outP) }}><PeakMark p={inP} drift={drift} {...rest} /></div>;
       }}
     </Sprite>
+  );
+}
+
+// Logo colors per background, from the brand guide's "Logo Color Variations".
+const LOGO_COLORS = {
+  cream: { make: RUST, bold: INK, solutions: INK },
+  red: { make: WHITE, bold: INK, solutions: WHITE },
+  ink: { make: WHITE, bold: RUST, solutions: WHITE },
+};
+
+function PeakLockup({ start, end, y, on }) {
+  const c = LOGO_COLORS[on];
+  return (
+    <React.Fragment>
+      <PeakMarkSprite start={start} end={end} height={290} x={CX} y={y} rust={c.make} ink={c.bold} />
+      <Line start={start + 0.7} end={end} y={y + 312} size={118}
+        text={<React.Fragment><span style={{ color: c.make }}>Make</span><span style={{ color: c.bold }}>Bold</span></React.Fragment>} />
+      <Line start={start + 1.3} end={end} text={'SOLUTIONS'} x={CX + 20} y={y + 455} size={44} weight={500} color={c.solutions} font={BODY} ls="0.92em" />
+    </React.Fragment>
   );
 }
 
@@ -1106,15 +1123,13 @@ function ClimbSequence() {
 
       {/* B0 — Brand cold open (0–5.4) */}
       <Sprite start={0} end={5.4}><Watermark color={RUST} x={1180} y={420} size={1000} /></Sprite>
-      <PeakMarkSprite start={0.2} end={5.4} height={210} x={CX} y={250} />
-      <Line start={0.9} end={5.4} text="Make Bold" y={530} size={132} weight={800} color={INK} />
-      <Eyebrow start={1.5} end={5.4} text="S O L U T I O N S" y={700} color={EMBER} size={36} />
-      <Line start={2.3} end={5.4} text="Big firm expertise. Small firm heart." y={800} size={42} weight={500} color={MUTED_LIGHT} font={BODY} ls="-0.005em" entry={Easing.easeOutCubic} />
+      <PeakLockup start={0.2} end={5.4} y={170} on="cream" />
+      <Line start={2.3} end={5.4} text="Strong foundations. Bold decisions." y={800} size={42} weight={500} color={MUTED_LIGHT} font={BODY} ls="-0.005em" entry={Easing.easeOutCubic} />
 
       {/* B1 — The premise (5.4–10.6) */}
-      <Eyebrow start={5.7} end={10.6} text="EVERY BUSINESS DESERVES ONE" y={300} color={EMBER_SOFT} />
+      <Eyebrow start={5.7} end={10.6} text="EVERY BUSINESS DESERVES ONE" y={300} color={EMBER} />
       <Line start={6.0} end={10.6} text="A great CFO" y={470} size={150} weight={800} color={CREAM} />
-      <Line start={6.4} end={10.6} text="shouldn't be a luxury." y={620} size={96} weight={700} color={EMBER_SOFT} />
+      <Line start={6.4} end={10.6} text="shouldn't be a luxury." y={650} size={96} weight={700} color={CREAM} />
       <Line start={8.3} end={10.6} text="Yet a full-time hire is out of reach for most." y={820} size={40} weight={500} color={MUTED_DARK} font={BODY} ls="0" entry={Easing.easeOutCubic} />
 
       {/* B2 — The fractional model (10.6–16.2) */}
@@ -1125,11 +1140,11 @@ function ClimbSequence() {
       <Line start={14.6} end={16.2} text="At the scope and pace your business actually needs." y={880} size={38} weight={500} color={MUTED_LIGHT} align="left" x={300} font={BODY} ls="0" entry={Easing.easeOutCubic} />
 
       {/* B3 — The Make Bold advantage (16.2–22.4) */}
-      <Eyebrow start={16.5} end={22.4} text="WHO YOU PARTNER WITH" y={300} color={EMBER_SOFT} />
+      <Eyebrow start={16.5} end={22.4} text="WHO YOU PARTNER WITH" y={300} color={EMBER} />
       <Line start={16.8} end={22.4} text="Lesley Hazleton, CPA" y={420} size={104} weight={800} color={CREAM} />
-      <Sprite start={17.8} end={22.4}><Chip label="CFO of the Year — 2023" x={385} y={620} variant="filled" accent={RUST} /></Sprite>
-      <Sprite start={18.2} end={22.4}><Chip label="PwC alumna" x={930} y={620} variant="outline" /></Sprite>
-      <Sprite start={18.6} end={22.4}><Chip label="30+ years" x={1210} y={620} variant="outline" /></Sprite>
+      <Sprite start={17.8} end={22.4}><Chip label="30+ years" x={476} y={620} variant="filled" accent={RUST} /></Sprite>
+      <Sprite start={18.2} end={22.4}><Chip label="PwC alumna" x={748} y={620} variant="outline" /></Sprite>
+      <Sprite start={18.6} end={22.4}><Chip label="2023 WBJ CFO Award" x={1060} y={620} variant="outline" /></Sprite>
       <Line start={19.6} end={22.4} text="Fortune-500 financial discipline — delivered alongside you." y={790} size={40} weight={500} color={MUTED_DARK} font={BODY} ls="0" entry={Easing.easeOutCubic} />
 
       {/* B4 — Outcomes / the climb (22.4–27.6) */}
@@ -1141,10 +1156,10 @@ function ClimbSequence() {
 
       {/* B5 — CTA (27.6–31) */}
       <Sprite start={27.6} end={31}><Watermark color={CREAM} x={-150} y={420} size={1100} /></Sprite>
-      <PeakMarkSprite start={27.9} end={31} height={130} x={CX} y={250} rust={WHITE} ink={ROSE} />
+      <PeakMarkSprite start={27.9} end={31} height={130} x={CX} y={250} rust={WHITE} ink={INK} />
       <Line start={28.2} end={31} text="Start your climb to value." y={460} size={112} weight={800} color={CREAM} />
       <Line start={28.9} end={31} text="makeboldsolutions.com" y={650} size={44} weight={600} color="rgba(248,246,242,0.92)" font={BODY} ls="0.01em" entry={Easing.easeOutCubic} />
-      <Eyebrow start={29.4} end={31} text="BIG FIRM EXPERTISE.  SMALL FIRM HEART." y={960} color="rgba(248,246,242,0.7)" size={26} />
+      <Eyebrow start={29.4} end={31} text="STRONG FOUNDATIONS.  BOLD DECISIONS." y={960} color="rgba(248,246,242,0.7)" size={26} />
     </React.Fragment>
   );
 }
@@ -1167,14 +1182,14 @@ function BriefSequence() {
       <BgLayer segments={segs} />
 
       {/* B0 — Brand (0–4.6) on rust */}
-      <PeakMarkSprite start={0.1} end={4.6} height={170} x={CX} y={250} rust={WHITE} ink={ROSE} />
+      <PeakMarkSprite start={0.1} end={4.6} height={170} x={CX} y={250} rust={WHITE} ink={INK} />
       <Line start={0.7} end={4.6} text="Make Bold Solutions" y={510} size={118} weight={800} color={CREAM} />
       <Eyebrow start={1.4} end={4.6} text="FRACTIONAL CFO  ·  STRATEGIC FINANCE" y={680} color="rgba(248,246,242,0.85)" size={30} />
-      <Line start={2.0} end={4.6} text="Big firm expertise. Small firm heart." y={780} size={40} weight={500} color="rgba(248,246,242,0.78)" font={BODY} ls="0" entry={Easing.easeOutCubic} />
+      <Line start={2.0} end={4.6} text="Strong foundations. Bold decisions." y={780} size={40} weight={500} color="rgba(248,246,242,0.78)" font={BODY} ls="0" entry={Easing.easeOutCubic} />
 
       {/* B1 — Premise (4.6–9.0) ink */}
       <Line start={4.9} end={9.0} text="Every business" y={400} size={150} weight={800} color={CREAM} />
-      <Line start={5.2} end={9.0} text="deserves a great CFO." y={560} size={150} weight={800} color={EMBER_SOFT} />
+      <Line start={5.2} end={9.0} text="deserves a great CFO." y={580} size={150} weight={800} color={CREAM} />
       <Line start={6.8} end={9.0} text="Few can afford one full-time." y={780} size={44} weight={500} color={MUTED_DARK} font={BODY} ls="0" entry={Easing.easeOutCubic} />
 
       {/* B2 — Fractional (9.0–13.4) cream */}
@@ -1186,12 +1201,12 @@ function BriefSequence() {
       {/* B3 — Credibility (13.4–18.0) rust */}
       <Eyebrow start={13.7} end={18.0} text="WHO YOU PARTNER WITH" y={300} color="rgba(248,246,242,0.85)" />
       <Line start={14.0} end={18.0} text="Lesley Hazleton, CPA" y={440} size={104} weight={800} color={CREAM} />
-      <Sprite start={15.0} end={18.0}><Chip label="CFO of the Year — 2023" x={420} y={640} variant="filled" accent={INK} /></Sprite>
-      <Sprite start={15.4} end={18.0}><Chip label="PwC alumna" x={980} y={640} variant="outline" /></Sprite>
-      <Sprite start={15.8} end={18.0}><Chip label="30+ years" x={1260} y={640} variant="outline" /></Sprite>
+      <Sprite start={15.0} end={18.0}><Chip label="30+ years" x={476} y={640} variant="filled" accent={INK} /></Sprite>
+      <Sprite start={15.4} end={18.0}><Chip label="PwC alumna" x={748} y={640} variant="outline" /></Sprite>
+      <Sprite start={15.8} end={18.0}><Chip label="2023 WBJ CFO Award" x={1060} y={640} variant="outline" /></Sprite>
 
       {/* B4 — Proof / stats (18.0–23.2) ink */}
-      <Eyebrow start={18.3} end={23.2} text="FORTUNE-500 DISCIPLINE, MADE PERSONAL" y={280} color={EMBER_SOFT} />
+      <Eyebrow start={18.3} end={23.2} text="FORTUNE-500 DISCIPLINE, MADE PERSONAL" y={280} color={EMBER} />
       <Sprite start={18.7} end={23.2}><Outcome label="Cash flow clarity" x={560} y={480} color={CREAM} /></Sprite>
       <Sprite start={19.1} end={23.2}><Outcome label="A budget you can use" x={560} y={620} color={CREAM} /></Sprite>
       <Sprite start={19.5} end={23.2}><Outcome label="Books you can trust" x={560} y={760} color={CREAM} /></Sprite>
@@ -1203,10 +1218,10 @@ function BriefSequence() {
       <Line start={25.4} end={27.6} text="Direct senior-level access — no junior hand-offs." y={780} size={40} weight={500} color={MUTED_LIGHT} font={BODY} ls="0" entry={Easing.easeOutCubic} />
 
       {/* B6 — CTA (27.6–31) rust */}
-      <PeakMarkSprite start={27.8} end={31} height={120} x={CX} y={250} rust={WHITE} ink={ROSE} />
+      <PeakMarkSprite start={27.8} end={31} height={120} x={CX} y={250} rust={WHITE} ink={INK} />
       <Line start={28.1} end={31} text="Start your climb to value." y={460} size={108} weight={800} color={CREAM} />
       <Line start={28.8} end={31} text="makeboldsolutions.com" y={650} size={44} weight={600} color="rgba(248,246,242,0.92)" font={BODY} ls="0.01em" entry={Easing.easeOutCubic} />
-      <Eyebrow start={29.3} end={31} text="BIG FIRM EXPERTISE.  SMALL FIRM HEART." y={960} color="rgba(248,246,242,0.7)" size={26} />
+      <Eyebrow start={29.3} end={31} text="STRONG FOUNDATIONS.  BOLD DECISIONS." y={960} color="rgba(248,246,242,0.7)" size={26} />
     </React.Fragment>
   );
 }
@@ -1222,3 +1237,9 @@ function MBSIntroVideo({ direction = 'climb' }) {
 }
 
 window.MBSIntroVideo = MBSIntroVideo;
+
+// Shared with home-intro.jsx
+Object.assign(window, {
+  PeakLockup, BgLayer, Eyebrow, Line,
+  MBS: { RUST, EMBER, INK, CREAM, CREAM_DEEP, WHITE, MUTED_DARK, MUTED_LIGHT, DISPLAY, BODY, W, H, CX },
+});
