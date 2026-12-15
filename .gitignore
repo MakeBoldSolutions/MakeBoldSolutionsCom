@@ -31,4 +31,4 @@ yarn-error.log*
 *.tmp
 
 # DevSpark - personal overrides (never commit)
-.documentation/*/commands/
+.devspark.work/*/commands/
