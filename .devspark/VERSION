@@ -1,4 +1,6 @@
-version: 2.7.0
-installed: 2026-06-29
+product: DevSpark
+edition: Make-Bold
+version: 9.10.3
+installed: 2026-12-15
 method: codex-quickstart
-migrated-from: fresh
+migrated-from: documentation-defaults
